@@ -20,6 +20,7 @@
       --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
     * { box-sizing: border-box; }
+    [hidden] { display:none!important; }
     html { scroll-behavior: smooth; }
     body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); line-height: 1.55; }
     a { color: inherit; }
@@ -34,7 +35,7 @@
     .navlinks { display:flex; align-items:center; gap:26px; }
     .navlinks a { text-decoration:none; font-size:.83rem; font-weight:600; color:#38535a; }
     .navlinks a:hover { color:var(--green); }
-    .nav-cta, .button { display:inline-flex; justify-content:center; align-items:center; border:0; border-radius:999px; padding:12px 19px; background:var(--green); color:white!important; text-decoration:none; font:700 .83rem var(--sans); transition:transform .18s, background .18s; }
+    .nav-cta, .button { display:inline-flex; justify-content:center; align-items:center; border:0; border-radius:999px; padding:12px 19px; background:var(--green); color:white!important; text-decoration:none; font:700 .83rem var(--sans); transition:transform .18s, background .18s; cursor:pointer; }
     .nav-cta:hover, .button:hover { transform:translateY(-2px); background:#155548; }
     .menu-button { display:none; border:1px solid var(--line); background:var(--white); color:var(--ink); padding:9px 12px; border-radius:999px; font:600 .8rem var(--sans); }
     .hero { padding:76px 0 68px; overflow:hidden; }
@@ -138,6 +139,30 @@
     .cta h2 { max-width:670px; margin:17px auto 12px; font:500 clamp(2.5rem,5vw,4.4rem)/1 var(--serif); letter-spacing:-.045em; }
     .cta p { max-width:500px; margin:0 auto 24px; color:#513b2c; font-size:.91rem; }
     .cta .button { background:var(--ink); }
+    .apply-dialog { width:min(780px,calc(100% - 28px)); max-width:none; max-height:calc(100dvh - 28px); padding:0; border:0; border-radius:24px; background:var(--white); color:var(--ink); box-shadow:0 28px 90px #102c3640; }
+    .apply-dialog::backdrop { background:#102c3688; backdrop-filter:blur(5px); }
+    .apply-shell { padding:clamp(24px,5vw,48px); overflow:auto; max-height:calc(100dvh - 28px); }
+    .apply-top { display:flex; justify-content:space-between; align-items:flex-start; gap:20px; }
+    .apply-top h2 { margin:0 0 7px; font:500 clamp(2rem,5vw,2.8rem)/1.05 var(--serif); letter-spacing:-.04em; }
+    .apply-top p { max-width:540px; margin:0 0 25px; color:var(--muted); font-size:.9rem; }
+    .dialog-close { flex:none; width:38px; height:38px; border:1px solid var(--line); border-radius:50%; background:#fff; color:var(--ink); font-size:1.2rem; cursor:pointer; }
+    .apply-tabs { display:grid; grid-template-columns:1fr 1fr; gap:5px; padding:5px; margin-bottom:24px; border-radius:999px; background:#edf1ee; }
+    .apply-tabs button { min-height:48px; border:0; border-radius:999px; background:transparent; color:var(--muted); font:700 .85rem var(--sans); cursor:pointer; }
+    .apply-tabs button[aria-pressed="true"] { background:var(--green); color:white; box-shadow:0 8px 22px #1e695b30; }
+    .apply-fields { display:grid; grid-template-columns:1fr 1fr; gap:15px 18px; }
+    .apply-field { display:grid; gap:6px; font-size:.8rem; font-weight:700; }
+    .apply-field.wide { grid-column:1/-1; }
+    .apply-field input,.apply-field select,.apply-field textarea { width:100%; min-height:47px; padding:11px 13px; border:1px solid #d7e0dc; border-radius:12px; background:white; color:var(--ink); font:400 .9rem var(--sans); box-shadow:0 2px 6px #102c360c; }
+    .apply-field textarea { min-height:105px; resize:vertical; }
+    .apply-field input::placeholder,.apply-field textarea::placeholder { color:#879498; }
+    .apply-footer { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-top:20px; }
+    .apply-privacy { max-width:390px; margin:0; color:var(--muted); font-size:.72rem; }
+    .apply-result { display:none; margin-top:20px; padding:18px; border:1px solid #a8cbb9; border-radius:14px; background:#eff9f1; }
+    .apply-result.visible { display:block; }
+    .apply-result h3 { margin:0 0 6px; font:500 1.3rem var(--serif); }
+    .apply-result p { margin:0; color:var(--muted); font-size:.8rem; }
+    .apply-result pre { max-height:190px; overflow:auto; margin:12px 0; white-space:pre-wrap; font:400 .78rem/1.5 var(--sans); }
+    .apply-result button { padding:8px 12px; border:1px solid #a8cbb9; border-radius:999px; background:white; color:var(--green); font:700 .75rem var(--sans); cursor:pointer; }
     footer { padding:26px 0; background:var(--ink); color:#d9e6df; font-size:.75rem; }
     footer .wrap { display:flex; justify-content:space-between; gap:20px; }
     footer a { color:#c7dece; text-decoration:none; }
@@ -186,6 +211,9 @@
       .timeline-grid { grid-template-columns:1fr 1fr; row-gap:25px; }
       .time-item { padding-right:12px; }
       .cta { padding:60px 0; }
+      .apply-fields { grid-template-columns:1fr; gap:12px; }
+      .apply-field.wide { grid-column:auto; }
+      .apply-footer { align-items:flex-start; flex-direction:column; }
       footer .wrap { flex-direction:column; }
     }
   </style>
@@ -198,7 +226,7 @@
       <button class="menu-button" aria-expanded="false" aria-controls="navlinks">Menu</button>
       <div class="navlinks" id="navlinks">
         <a href="#majors">Bachelor majors</a><a href="#deadlines">Deadlines</a><a href="#scholarships">Scholarships</a><a href="#steps">How to apply</a><a href="#documents">Documents</a>
-        <a class="nav-cta" href="#steps">Plan your application <span aria-hidden="true">↗</span></a>
+        <button class="nav-cta js-apply-open" type="button">Apply Now <span aria-hidden="true">↗</span></button>
       </div>
     </nav>
   </header>
@@ -209,7 +237,7 @@
           <div class="eyebrow">Your guide to higher education in China</div>
           <h1>Make room for a <em>world of possibility.</em></h1>
           <p class="hero-copy">Explore undergraduate, master's and PhD opportunities, prepare your documents, and find scholarship options for your next step in China.</p>
-          <div class="hero-actions"><a class="button" href="#deadlines">Explore application dates <span aria-hidden="true">&nbsp;↗</span></a><a class="button secondary" href="#documents">View document checklist</a></div>
+          <div class="hero-actions"><button class="button js-apply-open" type="button">Apply Now <span aria-hidden="true">&nbsp;↗</span></button><a class="button secondary" href="#majors">Explore bachelor's majors</a></div>
           <p class="hero-note">Start early. Some programs and supervisors may stop reviewing applications once places are filled.</p>
         </div>
         <div class="hero-art" role="img" aria-label="Illustration of a university building among green hills">
@@ -359,8 +387,35 @@
         <p class="fineprint" style="color:#b9ccca;margin-top:22px">The supplied guide lists an RMB 800 application fee for graduate programs. Check the fee and payment instructions with your university.</p>
       </div>
     </section>
-    <section class="cta"><div class="wrap"><div class="eyebrow">Take your next step</div><h2>Start with your shortlist and your documents.</h2><p>Choose a program, check its requirements, and work through the checklist before the application window closes.</p><a class="button" href="#documents">Open my checklist <span aria-hidden="true">&nbsp;↗</span></a></div></section>
+    <section class="cta"><div class="wrap"><div class="eyebrow">Take your next step</div><h2>Start with your shortlist and your documents.</h2><p>Choose a program, check its requirements, and work through the checklist before the application window closes.</p><button class="button js-apply-open" type="button">Apply Now <span aria-hidden="true">&nbsp;↗</span></button></div></section>
   </main>
+  <dialog class="apply-dialog" id="apply-dialog" aria-labelledby="apply-title">
+    <div class="apply-shell">
+      <div class="apply-top"><div><h2 id="apply-title">Start your application</h2><p>Tell us a little about your plans and prepare an enquiry summary.</p></div><button class="dialog-close" type="button" aria-label="Close application form">×</button></div>
+      <div class="apply-tabs" role="group" aria-label="Application type"><button type="button" data-apply-type="student" aria-pressed="true">♧ &nbsp; Apply as a Student</button><button type="button" data-apply-type="partner" aria-pressed="false">↔ &nbsp; Apply as a Partner</button></div>
+      <form id="apply-form">
+        <div class="apply-fields" id="student-fields">
+          <label class="apply-field">Full name<input name="fullName" autocomplete="name" placeholder="Your full name" required></label>
+          <label class="apply-field">Email address<input name="email" type="email" autocomplete="email" placeholder="you@email.com" required></label>
+          <label class="apply-field">WhatsApp / phone number<input name="phone" type="tel" autocomplete="tel" placeholder="Country code and number"></label>
+          <label class="apply-field">Country of origin<input name="country" autocomplete="country-name" placeholder="Your country" required></label>
+          <label class="apply-field">Target degree level<select name="degree" required><option value="">Select degree level</option><option>Bachelor's</option><option>Master's</option><option>PhD</option><option>Language study</option></select></label>
+          <label class="apply-field">Target intake<select name="intake" required><option value="">Select intake</option><option>2027</option><option>2028</option><option>Not sure yet</option></select></label>
+          <label class="apply-field wide">Preferred university or major<input name="major" placeholder="e.g. Southeast University — Civil Engineering"></label>
+          <label class="apply-field wide">Tell us about your goals<textarea name="goals" placeholder="Share your study goals, background, or questions."></textarea></label>
+        </div>
+        <div class="apply-fields" id="partner-fields" hidden>
+          <label class="apply-field">Organization name<input name="organization" autocomplete="organization" placeholder="Your school or organization" disabled></label>
+          <label class="apply-field">Contact person<input name="contact" autocomplete="name" placeholder="Full name" disabled></label>
+          <label class="apply-field">Email address<input name="partnerEmail" type="email" autocomplete="email" placeholder="you@organization.com" disabled></label>
+          <label class="apply-field">Country<input name="partnerCountry" autocomplete="country-name" placeholder="Your country" disabled></label>
+          <label class="apply-field wide">How would you like to partner?<textarea name="partnership" placeholder="Tell us about your organization and partnership idea." disabled></textarea></label>
+        </div>
+        <div class="apply-footer"><p class="apply-privacy">Your details stay in this browser. This form prepares a summary on your device; it does not send or save your information.</p><button class="button" type="submit">Prepare my enquiry <span aria-hidden="true">↗</span></button></div>
+      </form>
+      <div class="apply-result" id="apply-result" role="status" aria-live="polite"><h3>Your enquiry summary is ready</h3><p>Copy this summary and send it to your admissions contact when you are ready.</p><pre id="apply-summary"></pre><button type="button" id="copy-summary">Copy summary</button></div>
+    </div>
+  </dialog>
   <footer><div class="wrap"><span>CHIMWEMWE CONNECT · UNIVERSITY APPLICATION GUIDE</span><a href="#home">Back to top ↑</a><span>Information based on the supplied application document.</span></div></footer>
   <script>
     const boxes = [...document.querySelectorAll('#checklist input[type="checkbox"]')];
@@ -383,6 +438,44 @@
       menu.setAttribute('aria-expanded', 'false');
       navlinks.classList.remove('open');
     }));
+    const applyDialog = document.getElementById('apply-dialog');
+    const applyForm = document.getElementById('apply-form');
+    const studentFields = document.getElementById('student-fields');
+    const partnerFields = document.getElementById('partner-fields');
+    const applyResult = document.getElementById('apply-result');
+    document.querySelectorAll('.js-apply-open').forEach(button => button.addEventListener('click', () => {
+      menu.setAttribute('aria-expanded', 'false');
+      navlinks.classList.remove('open');
+      applyDialog.showModal();
+    }));
+    document.querySelector('.dialog-close').addEventListener('click', () => applyDialog.close());
+    applyDialog.addEventListener('click', event => { if (event.target === applyDialog) applyDialog.close(); });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape' && applyDialog.open) applyDialog.close(); });
+    document.querySelectorAll('[data-apply-type]').forEach(button => button.addEventListener('click', () => {
+      const studentMode = button.dataset.applyType === 'student';
+      document.querySelectorAll('[data-apply-type]').forEach(tab => tab.setAttribute('aria-pressed', String(tab === button)));
+      studentFields.hidden = !studentMode;
+      partnerFields.hidden = studentMode;
+      studentFields.querySelectorAll('input,select,textarea').forEach(field => { field.disabled = !studentMode; field.required = studentMode && ['fullName','email','country','degree','intake'].includes(field.name); });
+      partnerFields.querySelectorAll('input,select,textarea').forEach(field => { field.disabled = studentMode; field.required = !studentMode && ['organization','contact','partnerEmail','partnerCountry'].includes(field.name); });
+      applyResult.classList.remove('visible');
+    }));
+    applyForm.addEventListener('submit', event => {
+      event.preventDefault();
+      const formData = new FormData(applyForm);
+      const partnerMode = !partnerFields.hidden;
+      const entries = partnerMode
+        ? [['Organization', formData.get('organization')], ['Contact person', formData.get('contact')], ['Email', formData.get('partnerEmail')], ['Country', formData.get('partnerCountry')], ['Partnership idea', formData.get('partnership')]]
+        : [['Name', formData.get('fullName')], ['Email', formData.get('email')], ['Phone', formData.get('phone')], ['Country', formData.get('country')], ['Degree', formData.get('degree')], ['Intake', formData.get('intake')], ['Preferred university / major', formData.get('major')], ['Goals', formData.get('goals')]];
+      const summary = `Chimwemwe Connect — ${partnerMode ? 'Partner' : 'Student'} enquiry\n\n` + entries.filter(([,value]) => value).map(([label,value]) => `${label}: ${value}`).join('\n');
+      document.getElementById('apply-summary').textContent = summary;
+      applyResult.classList.add('visible');
+      applyResult.scrollIntoView({behavior:'smooth', block:'nearest'});
+    });
+    document.getElementById('copy-summary').addEventListener('click', async event => {
+      try { await navigator.clipboard.writeText(document.getElementById('apply-summary').textContent); event.currentTarget.textContent = 'Copied'; }
+      catch { event.currentTarget.textContent = 'Select and copy the summary above'; }
+    });
   </script>
 </body>
 </html>
