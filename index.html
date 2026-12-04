@@ -82,6 +82,21 @@
     .date-card span { color:var(--green); font-size:.7rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; }
     .date-card strong { display:block; margin:7px 0 3px; font:500 1.45rem var(--serif); }
     .date-card p { margin:0; color:var(--muted); font-size:.8rem; }
+    .majors-section { background:#fbfaf6; }
+    .university-list { display:grid; gap:16px; }
+    .university-card { border:1px solid var(--line); border-radius:18px; background:var(--white); overflow:hidden; }
+    .university-card details > summary { display:grid; grid-template-columns:1fr auto; gap:18px; align-items:center; padding:23px 25px; cursor:pointer; list-style:none; }
+    .university-card details > summary::-webkit-details-marker { display:none; }
+    .university-card details > summary:after { content:"+"; display:grid; width:34px; height:34px; place-items:center; border:1px solid #b6c8bd; border-radius:50%; color:var(--green); font-size:1.25rem; }
+    .university-card details[open] > summary:after { content:"−"; }
+    .university-card h3 { margin:0 0 4px; font:500 1.5rem var(--serif); }
+    .university-card summary p { margin:0; color:var(--muted); font-size:.82rem; }
+    .major-content { padding:0 25px 24px; border-top:1px solid #e9ede8; }
+    .major-note { margin:17px 0; color:var(--muted); font-size:.8rem; }
+    .major-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px 22px; padding:0; margin:0; list-style:none; }
+    .major-list li { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; padding:9px 0; border-bottom:1px solid #edf0eb; font-size:.82rem; }
+    .language-tag { flex:none; color:var(--green); font-size:.68rem; font-weight:800; }
+    .source-link { display:inline-block; margin-top:18px; color:var(--green); font-size:.77rem; font-weight:750; text-underline-offset:3px; }
     .scholarship-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
     .scholarship { min-height:228px; padding:23px; border:1px solid var(--line); border-radius:16px; background:var(--white); display:flex; flex-direction:column; }
     .scholarship .number { color:var(--orange); font:500 1rem var(--serif); }
@@ -131,8 +146,14 @@
       .hero-grid { gap:28px; }
       .hero-art { min-height:370px; }
       .scholarship-grid { grid-template-columns:1fr 1fr; }
+      .major-list { grid-template-columns:1fr; }
       .steps { grid-template-columns:repeat(3,1fr); row-gap:30px; }
       .docs-grid { gap:28px; }
+    }
+    @media(min-width:651px) and (max-width:1020px) {
+      .navlinks { gap:10px; }
+      .navlinks a { font-size:.74rem; }
+      .nav-cta { padding:10px 12px; }
     }
     @media(max-width:650px) {
       .wrap { width:min(100% - 32px, 540px); }
@@ -176,7 +197,7 @@
       <a class="brand" href="#home"><span class="brand-mark">中</span><span>CHIMWEMWE CONNECT<br><small style="font-weight:500;color:#6a7b7e">UNIVERSITY ADMISSIONS</small></span></a>
       <button class="menu-button" aria-expanded="false" aria-controls="navlinks">Menu</button>
       <div class="navlinks" id="navlinks">
-        <a href="#deadlines">Deadlines</a><a href="#scholarships">Scholarships</a><a href="#steps">How to apply</a><a href="#documents">Documents</a>
+        <a href="#majors">Bachelor majors</a><a href="#deadlines">Deadlines</a><a href="#scholarships">Scholarships</a><a href="#steps">How to apply</a><a href="#documents">Documents</a>
         <a class="nav-cta" href="#steps">Plan your application <span aria-hidden="true">↗</span></a>
       </div>
     </nav>
@@ -201,6 +222,81 @@
       <div class="stat"><strong>3 scholarship paths</strong><span>Chinese Government, Beijing and Tsinghua</span></div>
       <div class="stat"><strong>One clear plan</strong><span>Dates, steps and documents in one place</span></div>
     </div></div>
+    <section class="majors-section" id="majors">
+      <div class="wrap">
+        <div class="section-head"><div><div class="eyebrow">Bachelor's programs</div><h2>Find a major that fits your next step.</h2></div><p>Program lists are for international applicants. Teaching language is shown for each university; confirm availability and entry requirements in the latest official admissions notice.</p></div>
+        <div class="university-list">
+          <article class="university-card"><details>
+            <summary><div><h3>Hohai University</h3><p>2027 international undergraduate majors · Chinese-taught</p></div></summary>
+            <div class="major-content"><p class="major-note">Hohai's current 2027 international undergraduate major list is published as Chinese-taught. The list below follows that 2027 catalogue.</p>
+              <ul class="major-list">
+                <li>Hydrology and Water Resources Engineering <span class="language-tag">Chinese</span></li><li>Water Engineering <span class="language-tag">Chinese</span></li>
+                <li>Water Conservancy and Hydropower Engineering <span class="language-tag">Chinese</span></li><li>Safety Engineering <span class="language-tag">Chinese</span></li>
+                <li>Harbor, Waterway and Coastal Engineering <span class="language-tag">Chinese</span></li><li>Marine Resources Development Technology <span class="language-tag">Chinese</span></li>
+                <li>Naval Architecture and Ocean Engineering <span class="language-tag">Chinese</span></li><li>Civil Engineering <span class="language-tag">Chinese</span></li>
+                <li>Traffic Engineering <span class="language-tag">Chinese</span></li><li>Intelligent Construction <span class="language-tag">Chinese</span></li>
+                <li>Environmental Engineering <span class="language-tag">Chinese</span></li><li>Environmental Science <span class="language-tag">Chinese</span></li>
+                <li>Water Supply and Drainage Science and Engineering <span class="language-tag">Chinese</span></li><li>Environmental Eco-Engineering <span class="language-tag">Chinese</span></li>
+                <li>Electrical Engineering and Automation <span class="language-tag">Chinese</span></li><li>Energy and Power Engineering <span class="language-tag">Chinese</span></li>
+                <li>Computer Science and Technology <span class="language-tag">Chinese</span></li><li>Software Engineering <span class="language-tag">Chinese</span></li>
+                <li>Engineering Mechanics <span class="language-tag">Chinese</span></li><li>Applied Physics <span class="language-tag">Chinese</span></li>
+                <li>Geological Engineering <span class="language-tag">Chinese</span></li><li>Geodesy and Geomatics Engineering <span class="language-tag">Chinese</span></li>
+                <li>Agricultural Water Conservancy Engineering <span class="language-tag">Chinese</span></li><li>Water and Soil Conservation and Desertification Control <span class="language-tag">Chinese</span></li>
+                <li>Mechanical Engineering <span class="language-tag">Chinese</span></li><li>Robotics Engineering <span class="language-tag">Chinese</span></li><li>Intelligent Manufacturing Engineering <span class="language-tag">Chinese</span></li><li>Communication Engineering <span class="language-tag">Chinese</span></li><li>Internet of Things Engineering <span class="language-tag">Chinese</span></li>
+                <li>Electronic Information Engineering <span class="language-tag">Chinese</span></li><li>Intelligent Science and Technology <span class="language-tag">Chinese</span></li>
+                <li>Artificial Intelligence <span class="language-tag">Chinese</span></li><li>Automation <span class="language-tag">Chinese</span></li>
+                <li>New Energy Science and Engineering <span class="language-tag">Chinese</span></li><li>Materials Science and Engineering <span class="language-tag">Chinese</span></li>
+                <li>Marine Science <span class="language-tag">Chinese</span></li><li>Marine Technology <span class="language-tag">Chinese</span></li>
+                <li>Physical Geography and Resource &amp; Environment <span class="language-tag">Chinese</span></li><li>Geographic Information Science <span class="language-tag">Chinese</span></li>
+                <li>Surveying Engineering <span class="language-tag">Chinese</span></li><li>Mathematics and Applied Mathematics <span class="language-tag">Chinese</span></li>
+                <li>Information and Computational Science <span class="language-tag">Chinese</span></li><li>Engineering Management <span class="language-tag">Chinese</span></li>
+                <li>Information Management and Information Systems <span class="language-tag">Chinese</span></li><li>Accounting <span class="language-tag">Chinese</span></li>
+                <li>Marketing <span class="language-tag">Chinese</span></li><li>Human Resources Management <span class="language-tag">Chinese</span></li>
+                <li>Big Data Management and Application <span class="language-tag">Chinese</span></li><li>Financial Engineering <span class="language-tag">Chinese</span></li>
+                <li>Labor and Social Security <span class="language-tag">Chinese</span></li><li>Sociology <span class="language-tag">Chinese</span></li>
+                <li>Law <span class="language-tag">Chinese</span></li><li>Ideological and Political Education <span class="language-tag">Chinese</span></li><li>English <span class="language-tag">Chinese</span></li>
+              </ul>
+              <a class="source-link" href="https://cie.hhu.edu.cn/2025/1009/c16489a308219/page.htm" target="_blank" rel="noopener">Hohai official 2027 major list ↗</a>
+            </div>
+          </details></article>
+          <article class="university-card"><details>
+            <summary><div><h3>Zhejiang A&amp;F University</h3><p>2026 autumn international undergraduate intake · English-taught</p></div></summary>
+            <div class="major-content"><p class="major-note">The university's 2026 autumn intake bulletin says all programs below are delivered in English.</p>
+              <ul class="major-list">
+                <li>International Economics and Trade <span class="language-tag">English</span></li><li>Computer Science and Technology <span class="language-tag">English</span></li>
+                <li>Civil Engineering <span class="language-tag">English</span></li><li>Digital Economy <span class="language-tag">English</span></li>
+                <li>Mechanical Design-Manufacturing and Automation <span class="language-tag">English</span></li><li>Electronic and Information Engineering <span class="language-tag">English</span></li>
+                <li>Urban and Rural Planning <span class="language-tag">English</span></li><li>Wood Science and Engineering <span class="language-tag">English</span></li>
+                <li>Forestry <span class="language-tag">English</span></li><li>Veterinary Medicine <span class="language-tag">English</span></li>
+                <li>Furniture Design and Engineering <span class="language-tag">English</span></li><li>Accounting <span class="language-tag">English</span></li>
+                <li>Horticulture <span class="language-tag">English</span></li><li>Tea Science <span class="language-tag">English</span></li>
+              </ul>
+              <a class="source-link" href="https://iec.zafu.edu.cn/info/1008/6736.htm" target="_blank" rel="noopener">Zhejiang A&amp;F official 2026 intake bulletin ↗</a>
+            </div>
+          </details></article>
+          <article class="university-card"><details>
+            <summary><div><h3>Southeast University</h3><p>2027 international undergraduate majors · Chinese and English-taught options</p></div></summary>
+            <div class="major-content"><p class="major-note">The 2027 brochure identifies the English-taught tracks by name; other listed programs are Chinese-taught.</p>
+              <ul class="major-list">
+                <li>Architecture <span class="language-tag">Chinese</span></li><li>Architecture <span class="language-tag">English</span></li><li>Urban Planning <span class="language-tag">English</span></li><li>Urban Planning <span class="language-tag">Chinese</span></li><li>Landscape Architecture <span class="language-tag">Chinese</span></li>
+                <li>Mechanical Engineering <span class="language-tag">Chinese</span></li><li>Energy and Power Engineering <span class="language-tag">Chinese</span></li><li>Nuclear Engineering and Technology <span class="language-tag">Chinese</span></li><li>Environment Engineering <span class="language-tag">Chinese</span></li><li>New Energy Science and Engineering <span class="language-tag">Chinese</span></li>
+                <li>Information Engineering <span class="language-tag">Chinese</span></li><li>Civil Engineering <span class="language-tag">Chinese</span></li><li>Civil Engineering <span class="language-tag">English</span></li><li>Water Supply and Sewerage Engineering <span class="language-tag">Chinese</span></li><li>Project Management <span class="language-tag">Chinese</span></li><li>Intelligent Building <span class="language-tag">Chinese</span></li><li>Engineering Mechanics <span class="language-tag">Chinese</span></li>
+                <li>Electronic Science and Technology <span class="language-tag">Chinese</span></li><li>Mathematics and Applied Mathematics <span class="language-tag">Chinese</span></li><li>Information and Computational Science <span class="language-tag">Chinese</span></li><li>Statistics <span class="language-tag">Chinese</span></li>
+                <li>Automation <span class="language-tag">Chinese</span></li><li>Robot Engineering <span class="language-tag">Chinese</span></li><li>Computer Science and Technology <span class="language-tag">Chinese</span></li><li>Physics <span class="language-tag">Chinese</span></li><li>Applied Physics <span class="language-tag">Chinese</span></li>
+                <li>Biomedical Engineering <span class="language-tag">Chinese</span></li><li>Biological Information <span class="language-tag">Chinese</span></li><li>Intelligent Medical Engineering <span class="language-tag">Chinese</span></li><li>Material Science and Engineering <span class="language-tag">Chinese</span></li>
+                <li>E-Business <span class="language-tag">Chinese</span></li><li>Logistics Management <span class="language-tag">Chinese</span></li><li>Business Administration <span class="language-tag">Chinese</span></li><li>Accounting <span class="language-tag">Chinese</span></li><li>International Economics and Trade <span class="language-tag">Chinese</span></li><li>International Economics and Trade <span class="language-tag">English</span></li>
+                <li>Electronic Engineering and Automation <span class="language-tag">Chinese</span></li><li>English <span class="language-tag">Chinese</span></li><li>Japanese <span class="language-tag">Chinese</span></li><li>Chemistry <span class="language-tag">Chinese</span></li><li>Chemical Engineering and Technology <span class="language-tag">Chinese</span></li><li>Pharmaceutical Engineering <span class="language-tag">Chinese</span></li>
+                <li>Transportation Engineering <span class="language-tag">English</span></li><li>Traffic Engineering <span class="language-tag">Chinese</span></li><li>Transportation <span class="language-tag">Chinese</span></li><li>Urban Underground Space Engineering <span class="language-tag">Chinese</span></li><li>Engineering of Roads, Bridges/Ferries <span class="language-tag">Chinese</span></li><li>Intelligent Transportation <span class="language-tag">Chinese</span></li>
+                <li>Intelligent Perception Engineering <span class="language-tag">Chinese</span></li><li>Measuring/Control Technology and Instrumentation <span class="language-tag">Chinese</span></li><li>Law <span class="language-tag">Chinese</span></li><li>Preventive Medicine <span class="language-tag">Chinese</span></li><li>Labor and Social Security <span class="language-tag">Chinese</span></li>
+                <li>Clinical Medicine <span class="language-tag">English</span></li><li>Clinical Medicine <span class="language-tag">Chinese</span></li><li>Medical Imaging <span class="language-tag">Chinese</span></li><li>Politics and Administration <span class="language-tag">Chinese</span></li><li>Sociology <span class="language-tag">Chinese</span></li><li>Chinese Literature <span class="language-tag">Chinese</span></li><li>Tourism Management <span class="language-tag">Chinese</span></li><li>Philosophy <span class="language-tag">Chinese</span></li><li>Animation <span class="language-tag">Chinese</span></li><li>Fine Arts <span class="language-tag">Chinese</span></li>
+              </ul>
+              <a class="source-link" href="https://cis.seu.edu.cn/_upload/article/files/0f/77/25e1b6864596852a1f98f4265835/a66738e4-f670-447a-8ef2-c6cd16e4b090.pdf" target="_blank" rel="noopener">Southeast official 2027 undergraduate brochure ↗</a>
+            </div>
+          </details></article>
+        </div>
+        <p class="fineprint">Program offerings and teaching language can change by intake. Use each university's current admissions brochure as the final reference.</p>
+      </div>
+    </section>
     <section class="deadline-section" id="deadlines">
       <div class="wrap">
         <div class="section-head"><div><div class="eyebrow">Plan ahead</div><h2>Two rounds. One good reason to start early.</h2></div><p>Deadlines can vary by university and program. Check the current requirements for your target institution before submitting.</p></div>
