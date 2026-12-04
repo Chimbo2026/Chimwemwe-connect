@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102c36">
+  <meta name="description" content="Plan your university application in China. Explore scholarship options, application dates, and the documents to prepare.">
+  <title>Chimwemwe Connect | University Admissions</title>
+  <style>
+    :root {
+      --ink: #102c36;
+      --muted: #5d7075;
+      --paper: #f5f4ee;
+      --white: #fffefa;
+      --teal: #cbe9d8;
+      --green: #1e695b;
+      --orange: #e27a45;
+      --line: #dce3dc;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); line-height: 1.55; }
+    a { color: inherit; }
+    .wrap { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
+    .topline { background: var(--ink); color: #e4f1e9; font-size: .78rem; letter-spacing: .04em; }
+    .topline .wrap { display:flex; justify-content:space-between; gap:16px; padding: 9px 0; }
+    .topline span:last-child { color: #b9d7c8; }
+    header { position: sticky; top:0; z-index:10; background:rgba(245,244,238,.94); backdrop-filter:blur(14px); border-bottom:1px solid rgba(16,44,54,.1); }
+    nav { min-height:76px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .brand { display:flex; align-items:center; gap:11px; text-decoration:none; font-size:.9rem; font-weight:750; letter-spacing:-.02em; }
+    .brand-mark { width:34px; height:34px; display:grid; place-items:center; border-radius:50% 50% 50% 8px; color:white; background:var(--green); font-family:var(--serif); font-size:1.15rem; }
+    .navlinks { display:flex; align-items:center; gap:26px; }
+    .navlinks a { text-decoration:none; font-size:.83rem; font-weight:600; color:#38535a; }
+    .navlinks a:hover { color:var(--green); }
+    .nav-cta, .button { display:inline-flex; justify-content:center; align-items:center; border:0; border-radius:999px; padding:12px 19px; background:var(--green); color:white!important; text-decoration:none; font:700 .83rem var(--sans); transition:transform .18s, background .18s; }
+    .nav-cta:hover, .button:hover { transform:translateY(-2px); background:#155548; }
+    .menu-button { display:none; border:1px solid var(--line); background:var(--white); color:var(--ink); padding:9px 12px; border-radius:999px; font:600 .8rem var(--sans); }
+    .hero { padding:76px 0 68px; overflow:hidden; }
+    .hero-grid { display:grid; grid-template-columns:1.04fr .96fr; gap:54px; align-items:center; }
+    .eyebrow { display:flex; align-items:center; gap:10px; color:var(--green); font-size:.73rem; text-transform:uppercase; letter-spacing:.14em; font-weight:800; }
+    .eyebrow:before { content:""; width:27px; height:2px; background:var(--orange); }
+    h1,h2,h3,p { margin-top:0; }
+    h1 { max-width:680px; margin:19px 0; font:500 clamp(3.2rem, 6.1vw, 5.9rem)/.99 var(--serif); letter-spacing:-.055em; }
+    h1 em { color:var(--green); font-weight:400; }
+    .hero-copy { max-width:530px; color:var(--muted); font-size:1.04rem; }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
+    .button.secondary { color:var(--ink)!important; border:1px solid #b6c8bd; background:transparent; }
+    .button.secondary:hover { background:#e7eee7; }
+    .hero-note { margin:19px 0 0; font-size:.77rem; color:#738287; }
+    .hero-art { position:relative; min-height:430px; border-radius:47% 47% 12px 12px; overflow:hidden; background:linear-gradient(165deg,#d5e9dd 0%,#b9dacb 55%,#76a998 100%); }
+    .hero-art:before { content:""; position:absolute; width:280px; height:280px; border-radius:50%; background:#f0ba78; top:35px; right:9%; opacity:.9; }
+    .hero-art:after { content:""; position:absolute; inset:47% -10% -14%; border-radius:50% 50% 0 0; background:#397b6c; transform:rotate(-7deg); box-shadow:-130px 20px 0 4px #5f9880; }
+    .art-building { position:absolute; z-index:1; left:35%; bottom:25%; width:145px; height:180px; background:#f7f1df; clip-path:polygon(50% 0,100% 15%,100% 100%,0 100%,0 15%); box-shadow:0 12px 30px #315e5430; }
+    .art-building:before { content:""; position:absolute; inset:31px 18px 0; background:repeating-linear-gradient(90deg,transparent 0 18px,#55766b 18px 24px,transparent 24px 34px),repeating-linear-gradient(0deg,transparent 0 29px,#55766b 29px 35px,transparent 35px 44px); opacity:.8; }
+    .art-caption { position:absolute; z-index:2; bottom:22px; left:24px; padding:12px 16px; border:1px solid #ffffff9c; border-radius:12px; background:#fffefaed; color:#31514f; font:italic 1rem var(--serif); }
+    .round-card { position:absolute; z-index:3; right:16px; top:35%; width:154px; padding:16px; border-radius:15px; background:var(--white); box-shadow:0 14px 35px #23453c20; }
+    .round-card small { display:block; color:var(--green); text-transform:uppercase; letter-spacing:.12em; font-size:.62rem; font-weight:800; }
+    .round-card strong { display:block; margin:4px 0; font:500 1.75rem var(--serif); }
+    .round-card span { color:var(--muted); font-size:.72rem; }
+    .stats { background:var(--white); border-block:1px solid var(--line); }
+    .stats-grid { display:grid; grid-template-columns:repeat(3,1fr); }
+    .stat { padding:25px 30px; border-right:1px solid var(--line); }
+    .stat:first-child { padding-left:0; }
+    .stat:last-child { border:0; }
+    .stat strong { display:block; font:500 1.7rem var(--serif); }
+    .stat span { color:var(--muted); font-size:.76rem; }
+    section { padding:84px 0; }
+    .section-head { display:flex; align-items:end; justify-content:space-between; gap:32px; margin-bottom:34px; }
+    .section-head h2 { max-width:630px; margin:12px 0 0; font:500 clamp(2.35rem,4vw,3.55rem)/1.05 var(--serif); letter-spacing:-.04em; }
+    .section-head p { max-width:390px; margin:0; color:var(--muted); font-size:.9rem; }
+    .deadline-section { background:var(--teal); }
+    .deadline-grid { display:grid; grid-template-columns:1.15fr .85fr; gap:22px; }
+    .deadline-main { background:var(--ink); color:white; border-radius:19px; padding:32px; display:flex; flex-direction:column; justify-content:space-between; min-height:280px; }
+    .deadline-main .eyebrow { color:#b9ddc9; }
+    .deadline-main h3 { max-width:500px; margin:24px 0 12px; font:500 2.5rem/1.04 var(--serif); }
+    .deadline-main p { max-width:500px; margin:0; color:#c3d4d4; font-size:.86rem; }
+    .date-stamp { align-self:flex-end; margin-top:20px; color:#f0b77c; font:500 1.3rem var(--serif); }
+    .deadline-side { display:grid; gap:14px; }
+    .date-card { padding:23px; border:1px solid #a8cbb9; border-radius:16px; background:#eff9f1; }
+    .date-card span { color:var(--green); font-size:.7rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; }
+    .date-card strong { display:block; margin:7px 0 3px; font:500 1.45rem var(--serif); }
+    .date-card p { margin:0; color:var(--muted); font-size:.8rem; }
+    .scholarship-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+    .scholarship { min-height:228px; padding:23px; border:1px solid var(--line); border-radius:16px; background:var(--white); display:flex; flex-direction:column; }
+    .scholarship .number { color:var(--orange); font:500 1rem var(--serif); }
+    .scholarship h3 { margin:22px 0 10px; font:500 1.4rem/1.15 var(--serif); }
+    .scholarship ul { padding-left:17px; margin:0; color:var(--muted); font-size:.8rem; }
+    .scholarship li+li { margin-top:4px; }
+    .fineprint { margin:19px 0 0; color:#718085; font-size:.74rem; }
+    .application-section { background:#e8ede5; }
+    .steps { display:grid; grid-template-columns:repeat(5,1fr); gap:0; margin-top:40px; }
+    .step { position:relative; padding:0 18px 0 0; }
+    .step:not(:last-child):after { content:""; position:absolute; left:38px; right:12px; top:17px; border-top:1px solid #a5bab0; }
+    .step-num { position:relative; z-index:1; display:grid; width:36px; height:36px; place-items:center; border:1px solid #9db5a7; border-radius:50%; background:#e8ede5; color:var(--green); font-size:.74rem; font-weight:800; }
+    .step h3 { margin:19px 0 7px; font:500 1.16rem var(--serif); }
+    .step p { margin:0; color:var(--muted); font-size:.78rem; }
+    .docs-grid { display:grid; grid-template-columns:.8fr 1.2fr; gap:52px; align-items:start; }
+    .docs-intro h2 { margin:13px 0; font:500 clamp(2.4rem,4vw,3.6rem)/1.04 var(--serif); letter-spacing:-.04em; }
+    .docs-intro p { color:var(--muted); font-size:.9rem; }
+    .progress-wrap { margin-top:27px; }
+    .progress-label { display:flex; justify-content:space-between; color:var(--green); font-size:.76rem; font-weight:700; }
+    .progress-track { height:5px; margin-top:10px; border-radius:8px; background:#dce7dd; overflow:hidden; }
+    .progress-fill { height:100%; width:0; background:var(--green); transition:width .2s; }
+    .checklist { padding:7px 22px; border:1px solid var(--line); border-radius:16px; background:var(--white); }
+    .check { display:grid; grid-template-columns:20px 1fr; gap:13px; align-items:start; padding:15px 0; border-bottom:1px solid #e9ede8; cursor:pointer; }
+    .check:last-child { border:0; }
+    .check input { width:17px; height:17px; margin:3px 0 0; accent-color:var(--green); }
+    .check strong { display:block; font-size:.86rem; }
+    .check small { display:block; margin-top:3px; color:var(--muted); font-size:.75rem; }
+    .timeline { background:var(--ink); color:white; }
+    .timeline .section-head p { color:#b9ccca; }
+    .timeline .eyebrow { color:#b9ddc9; }
+    .timeline-grid { display:grid; grid-template-columns:repeat(4,1fr); border-top:1px solid #ffffff3b; }
+    .time-item { padding:22px 20px 0 0; }
+    .time-item span { color:#f0b77c; font-size:.72rem; text-transform:uppercase; letter-spacing:.1em; font-weight:700; }
+    .time-item h3 { margin:13px 0 5px; font:500 1.25rem var(--serif); }
+    .time-item p { margin:0; color:#b9ccca; font-size:.78rem; }
+    .cta { padding:77px 0; text-align:center; background:var(--orange); }
+    .cta .eyebrow { justify-content:center; color:#492d1b; }
+    .cta .eyebrow:before { background:var(--ink); }
+    .cta h2 { max-width:670px; margin:17px auto 12px; font:500 clamp(2.5rem,5vw,4.4rem)/1 var(--serif); letter-spacing:-.045em; }
+    .cta p { max-width:500px; margin:0 auto 24px; color:#513b2c; font-size:.91rem; }
+    .cta .button { background:var(--ink); }
+    footer { padding:26px 0; background:var(--ink); color:#d9e6df; font-size:.75rem; }
+    footer .wrap { display:flex; justify-content:space-between; gap:20px; }
+    footer a { color:#c7dece; text-decoration:none; }
+    @media(max-width:850px) {
+      .navlinks { gap:14px; }
+      .hero-grid { gap:28px; }
+      .hero-art { min-height:370px; }
+      .scholarship-grid { grid-template-columns:1fr 1fr; }
+      .steps { grid-template-columns:repeat(3,1fr); row-gap:30px; }
+      .docs-grid { gap:28px; }
+    }
+    @media(max-width:650px) {
+      .wrap { width:min(100% - 32px, 540px); }
+      .topline .wrap { font-size:.67rem; }
+      nav { min-height:64px; flex-wrap:wrap; }
+      .menu-button { display:block; }
+      .navlinks { display:none; width:100%; padding:0 0 15px; flex-direction:column; align-items:stretch; gap:0; }
+      .navlinks.open { display:flex; }
+      .navlinks a { padding:10px 2px; }
+      .nav-cta { text-align:center; margin-top:6px; }
+      .hero { padding:48px 0 43px; }
+      .hero-grid,.deadline-grid,.docs-grid { grid-template-columns:1fr; }
+      .hero-grid { gap:35px; }
+      h1 { font-size:clamp(3rem,15vw,4.7rem); }
+      .hero-art { min-height:350px; margin-inline:8px; }
+      .round-card { right:0; }
+      .stats-grid { grid-template-columns:1fr 1fr; }
+      .stat { padding:17px 13px; border-bottom:1px solid var(--line); }
+      .stat:first-child { padding-left:13px; }
+      .stat:last-child { grid-column:span 2; border:0; }
+      section { padding:60px 0; }
+      .section-head { display:block; margin-bottom:26px; }
+      .section-head p { margin-top:15px; }
+      .deadline-main { min-height:255px; padding:25px; }
+      .deadline-main h3 { font-size:2.2rem; }
+      .scholarship-grid { grid-template-columns:1fr; }
+      .scholarship { min-height:0; }
+      .steps { grid-template-columns:1fr 1fr; row-gap:25px; }
+      .step:not(:last-child):after { display:none; }
+      .timeline-grid { grid-template-columns:1fr 1fr; row-gap:25px; }
+      .time-item { padding-right:12px; }
+      .cta { padding:60px 0; }
+      footer .wrap { flex-direction:column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topline"><div class="wrap"><span>YOUR NEXT CHAPTER STARTS IN CHINA</span><span>2026–27 APPLICATION GUIDE</span></div></div>
+  <header>
+    <nav class="wrap" aria-label="Main navigation">
+      <a class="brand" href="#home"><span class="brand-mark">中</span><span>CHIMWEMWE CONNECT<br><small style="font-weight:500;color:#6a7b7e">UNIVERSITY ADMISSIONS</small></span></a>
+      <button class="menu-button" aria-expanded="false" aria-controls="navlinks">Menu</button>
+      <div class="navlinks" id="navlinks">
+        <a href="#deadlines">Deadlines</a><a href="#scholarships">Scholarships</a><a href="#steps">How to apply</a><a href="#documents">Documents</a>
+        <a class="nav-cta" href="#steps">Plan your application <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">Your guide to higher education in China</div>
+          <h1>Make room for a <em>world of possibility.</em></h1>
+          <p class="hero-copy">Explore undergraduate, master's and PhD opportunities, prepare your documents, and find scholarship options for your next step in China.</p>
+          <div class="hero-actions"><a class="button" href="#deadlines">Explore application dates <span aria-hidden="true">&nbsp;↗</span></a><a class="button secondary" href="#documents">View document checklist</a></div>
+          <p class="hero-note">Start early. Some programs and supervisors may stop reviewing applications once places are filled.</p>
+        </div>
+        <div class="hero-art" role="img" aria-label="Illustration of a university building among green hills">
+          <div class="art-building"></div><div class="round-card"><small>First round</small><strong>Dec 15</strong><span>Recommended deadline</span></div><div class="art-caption">A new perspective begins here.</div>
+        </div>
+      </div>
+    </section>
+    <div class="stats"><div class="wrap stats-grid">
+      <div class="stat"><strong>3 study levels</strong><span>Undergraduate, master's and PhD</span></div>
+      <div class="stat"><strong>3 scholarship paths</strong><span>Chinese Government, Beijing and Tsinghua</span></div>
+      <div class="stat"><strong>One clear plan</strong><span>Dates, steps and documents in one place</span></div>
+    </div></div>
+    <section class="deadline-section" id="deadlines">
+      <div class="wrap">
+        <div class="section-head"><div><div class="eyebrow">Plan ahead</div><h2>Two rounds. One good reason to start early.</h2></div><p>Deadlines can vary by university and program. Check the current requirements for your target institution before submitting.</p></div>
+        <div class="deadline-grid">
+          <article class="deadline-main"><div><div class="eyebrow">Recommended</div><h3>Apply in the first round if you can.</h3><p>The supplied application guide recommends the first round. Some supervisors may stop considering new students after their places fill.</p></div><div class="date-stamp">ROUND 1 &nbsp; · &nbsp; DEC 15, 2026</div></article>
+          <div class="deadline-side">
+            <article class="date-card"><span>Round 1</span><strong>December 15, 2026</strong><p>Prepare your materials and submit before the deadline.</p></article>
+            <article class="date-card"><span>Round 2</span><strong>Mid-January 2027</strong><p>A second application window may be available, depending on the program.</p></article>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="scholarships">
+      <div class="wrap">
+        <div class="section-head"><div><div class="eyebrow">Funding options</div><h2>Find the scholarship path that fits.</h2></div><p>Coverage depends on the university and award. Confirm the latest benefits and eligibility with the institution before applying.</p></div>
+        <div class="scholarship-grid">
+          <article class="scholarship"><span class="number">01 / NATIONAL</span><h3>Chinese Government Scholarship</h3><ul><li>Full tuition coverage</li><li>Accommodation provided</li><li>Monthly stipend set by CSC</li></ul></article>
+          <article class="scholarship"><span class="number">02 / BEIJING</span><h3>Beijing Municipal Scholarship</h3><ul><li>Full tuition coverage</li><li>Accommodation provided</li><li>Guide lists stipend of RMB 1,500–3,000</li></ul></article>
+          <article class="scholarship"><span class="number">03 / UNIVERSITY</span><h3>Tsinghua University Scholarship</h3><ul><li>Full or partial tuition waiver</li><li>Monthly stipend for full awards</li><li>Medical insurance provided</li></ul></article>
+        </div>
+        <p class="fineprint">Scholarship terms vary by award and year. These summaries follow the supplied application document; verify details with the university before making plans.</p>
+      </div>
+    </section>
+    <section class="application-section" id="steps">
+      <div class="wrap">
+        <div class="section-head"><div><div class="eyebrow">The application journey</div><h2>Five steps from shortlist to departure.</h2></div><p>For master's and PhD applications, contact a potential supervisor in advance and request an acceptance letter where required.</p></div>
+        <div class="steps">
+          <article class="step"><div class="step-num">01</div><h3>Choose</h3><p>Select your target university and program.</p></article>
+          <article class="step"><div class="step-num">02</div><h3>Prepare</h3><p>Gather and check the required documents.</p></article>
+          <article class="step"><div class="step-num">03</div><h3>Submit</h3><p>Complete the online application before the deadline.</p></article>
+          <article class="step"><div class="step-num">04</div><h3>Follow up</h3><p>Wait for document review, interview and result.</p></article>
+          <article class="step"><div class="step-num">05</div><h3>Get ready</h3><p>Apply for an X1/X2 student visa and prepare for departure.</p></article>
+        </div>
+      </div>
+    </section>
+    <section id="documents">
+      <div class="wrap docs-grid">
+        <div class="docs-intro"><div class="eyebrow">Get organized</div><h2>Your application checklist.</h2><p>Use this list to track the main materials in the supplied guide. Requirements differ by program, so confirm the exact checklist with your university.</p><div class="progress-wrap"><div class="progress-label"><span>Checklist progress</span><span id="progress-text">0 of 8 ready</span></div><div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div></div></div>
+        <div class="checklist" id="checklist">
+          <label class="check"><input type="checkbox"><span><strong>Passport</strong><small>Copy of your valid passport.</small></span></label>
+          <label class="check"><input type="checkbox"><span><strong>Diploma or degree certificate</strong><small>Highest qualification, notarized or translated if required.</small></span></label>
+          <label class="check"><input type="checkbox"><span><strong>Academic transcript</strong><small>Prepare your academic record and certified translation if needed.</small></span></label>
+          <label class="check"><input type="checkbox"><span><strong>Medical check</strong><small>Complete the required physical examination.</small></span></label>
+          <label class="check"><input type="checkbox"><span><strong>Non-criminal record</strong><small>Check your university's issue-date requirements.</small></span></label>
+          <label class="check"><input type="checkbox"><span><strong>Study plan or research proposal</strong><small>Explain your academic interests and goals.</small></span></label>
+          <label class="check"><input type="checkbox"><span><strong>Language results</strong><small>Chinese or English proficiency evidence, as required.</small></span></label>
+          <label class="check"><input type="checkbox"><span><strong>Recommendation letter(s)</strong><small>Prepare the number and format requested by your program.</small></span></label>
+        </div>
+      </div>
+    </section>
+    <section class="timeline">
+      <div class="wrap">
+        <div class="section-head"><div><div class="eyebrow">2026–27 intake</div><h2>Key dates at a glance.</h2></div><p>The timeline below follows the supplied university application guide. Individual university schedules may differ.</p></div>
+        <div class="timeline-grid">
+          <article class="time-item"><span>Mid-September 2026</span><h3>Applications open</h3><p>Begin preparing your university application.</p></article>
+          <article class="time-item"><span>Oct 2026 – Feb 2027</span><h3>Document review</h3><p>Interviews may take place during this period.</p></article>
+          <article class="time-item"><span>From March 2027</span><h3>Admission results</h3><p>Check your result through the application channel.</p></article>
+          <article class="time-item"><span>After acceptance</span><h3>Visa preparation</h3><p>Prepare your student visa and travel documents.</p></article>
+        </div>
+        <p class="fineprint" style="color:#b9ccca;margin-top:22px">The supplied guide lists an RMB 800 application fee for graduate programs. Check the fee and payment instructions with your university.</p>
+      </div>
+    </section>
+    <section class="cta"><div class="wrap"><div class="eyebrow">Take your next step</div><h2>Start with your shortlist and your documents.</h2><p>Choose a program, check its requirements, and work through the checklist before the application window closes.</p><a class="button" href="#documents">Open my checklist <span aria-hidden="true">&nbsp;↗</span></a></div></section>
+  </main>
+  <footer><div class="wrap"><span>CHIMWEMWE CONNECT · UNIVERSITY APPLICATION GUIDE</span><a href="#home">Back to top ↑</a><span>Information based on the supplied application document.</span></div></footer>
+  <script>
+    const boxes = [...document.querySelectorAll('#checklist input[type="checkbox"]')];
+    const progressText = document.getElementById('progress-text');
+    const progressFill = document.getElementById('progress-fill');
+    function updateProgress() {
+      const ready = boxes.filter(box => box.checked).length;
+      progressText.textContent = `${ready} of ${boxes.length} ready`;
+      progressFill.style.width = `${(ready / boxes.length) * 100}%`;
+    }
+    boxes.forEach(box => box.addEventListener('change', updateProgress));
+    const menu = document.querySelector('.menu-button');
+    const navlinks = document.getElementById('navlinks');
+    menu.addEventListener('click', () => {
+      const open = menu.getAttribute('aria-expanded') === 'true';
+      menu.setAttribute('aria-expanded', String(!open));
+      navlinks.classList.toggle('open', !open);
+    });
+    navlinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      menu.setAttribute('aria-expanded', 'false');
+      navlinks.classList.remove('open');
+    }));
+  </script>
+</body>
+</html>
