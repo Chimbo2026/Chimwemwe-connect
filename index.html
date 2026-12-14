@@ -184,6 +184,17 @@
     .time-item span { color:#f0b77c; font-size:.72rem; text-transform:uppercase; letter-spacing:.1em; font-weight:700; }
     .time-item h3 { margin:13px 0 5px; font:500 1.25rem var(--serif); }
     .time-item p { margin:0; color:#b9ccca; font-size:.78rem; }
+    .services-section { background:#fbfaf6; }
+    .services-heading { display:grid; justify-items:center; text-align:center; margin-bottom:54px; }
+    .services-tag { display:inline-flex; align-items:center; min-height:42px; padding:7px 22px; border:1px solid #c8d8f1; border-radius:999px; background:#fff; color:#2453a6; font-size:.77rem; font-weight:750; letter-spacing:.07em; }
+    .services-heading h2 { max-width:900px; margin:27px 0 17px; font:650 clamp(2.4rem,5vw,4.35rem)/1.05 var(--sans); letter-spacing:-.055em; }
+    .services-heading p { max-width:780px; margin:0; color:var(--muted); font-size:clamp(1rem,2vw,1.3rem); }
+    .service-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; }
+    .service-card { min-height:270px; padding:38px 40px; border:1px solid #c8d8f1; border-radius:30px; background:linear-gradient(145deg,#fffafa 0%,#fff 65%); box-shadow:0 18px 48px #223d6310; }
+    .service-icon { display:grid; width:76px; height:76px; place-items:center; margin-bottom:40px; border-radius:50%; background:#eaf1ff; color:#2453e6; }
+    .service-icon svg { width:34px; height:34px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+    .service-card h3 { margin:0 0 10px; font:650 clamp(1.25rem,2.4vw,1.65rem)/1.2 var(--sans); letter-spacing:-.035em; }
+    .service-card p { max-width:500px; margin:0; color:var(--muted); font-size:clamp(.95rem,1.7vw,1.15rem); }
     .cta { padding:77px 0; text-align:center; background:var(--orange); }
     .cta .eyebrow { justify-content:center; color:#492d1b; }
     .cta .eyebrow:before { background:var(--ink); }
@@ -261,6 +272,10 @@
       .deadline-main { min-height:255px; padding:25px; }
       .deadline-main h3 { font-size:2.2rem; }
       .scholarship-grid,.offer-grid,.offer-compare-grid { grid-template-columns:1fr; }
+      .service-grid { grid-template-columns:1fr; gap:14px; }
+      .service-card { min-height:240px; padding:25px; border-radius:22px; }
+      .service-icon { width:62px; height:62px; margin-bottom:28px; }
+      .service-icon svg { width:29px; height:29px; }
       .offer-shortlist { align-items:flex-start; flex-direction:column; }
       .offer-shortlist .button { width:100%; }
       .offer-selected { width:100%; margin-left:0; }
@@ -284,7 +299,7 @@
       <a class="brand" href="#home"><span class="brand-mark">中</span><span>CHIMWEMWE CONNECT<br><small style="font-weight:500;color:#6a7b7e">UNIVERSITY ADMISSIONS</small></span></a>
       <button class="menu-button" aria-expanded="false" aria-controls="navlinks">Menu</button>
       <div class="navlinks" id="navlinks">
-        <a href="#majors">Bachelor majors</a><a href="#offers">University offers</a><a href="#deadlines">Deadlines</a><a href="#scholarships">Scholarships</a><a href="#steps">How to apply</a><a href="#documents">Documents</a>
+        <a href="#majors">Bachelor majors</a><a href="#offers">University offers</a><a href="#deadlines">Deadlines</a><a href="#scholarships">Scholarships</a><a href="#steps">How to apply</a><a href="#services">Services</a><a href="#documents">Documents</a>
         <button class="nav-cta js-apply-open" type="button">Apply Now <span aria-hidden="true">↗</span></button>
       </div>
     </nav>
@@ -500,6 +515,37 @@
           <article class="time-item"><span>After acceptance</span><h3>Visa preparation</h3><p>Prepare your student visa and travel documents.</p></article>
         </div>
         <p class="fineprint" style="color:#b9ccca;margin-top:22px">The supplied guide lists an RMB 800 application fee for graduate programs. Check the fee and payment instructions with your university.</p>
+      </div>
+    </section>
+    <section class="services-section" id="services" aria-labelledby="services-title">
+      <div class="wrap">
+        <div class="services-heading">
+          <span class="services-tag">AGENCY SERVICES</span>
+          <h2 id="services-title">End-to-end support once you land in China</h2>
+          <p>Beyond admissions, our in-country team handles the logistics that make your arrival effortless.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 11 17-7-7 17-2-7-8-3Z"/><path d="m11 14 5-5"/></svg></div>
+            <h3>Airport Pickup &amp; Welcome</h3>
+            <p>On-the-ground support and direct transport from the airport to your campus or hotel.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V5a2 2 0 0 1 2-2h3v6l4-3 3 3 4-3v17H4Z"/><path d="M8 16h.01M12 16h.01M16 16h.01"/></svg></div>
+            <h3>Factory &amp; Industrial Visits</h3>
+            <p>Guided business tours across Chinese manufacturing and technology hubs for students and partners.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 21v-4h6v4M8 7h.01M12 7h.01M16 7h.01M8 11h.01M12 11h.01M16 11h.01"/></svg></div>
+            <h3>Hotel &amp; Accommodation Booking</h3>
+            <p>Short-term hotel arrangements plus full campus dormitory setup and check-in.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h6"/><path d="M13 3v5h5M13 3l5 5M14 17l5-5a2 2 0 0 1 3 3l-5 5-4 1 1-4Z"/></svg></div>
+            <h3>Translation &amp; Legalization</h3>
+            <p>Certified translation of official documents and transcripts, plus embassy legalization support.</p>
+          </article>
+        </div>
       </div>
     </section>
     <section class="cta"><div class="wrap"><div class="eyebrow">Take your next step</div><h2>Start with your shortlist and your documents.</h2><p>Choose a program, check its requirements, and work through the checklist before the application window closes.</p><button class="button js-apply-open" type="button">Apply Now <span aria-hidden="true">&nbsp;↗</span></button></div></section>
