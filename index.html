@@ -168,12 +168,14 @@
     .progress-label { display:flex; justify-content:space-between; color:var(--green); font-size:.76rem; font-weight:700; }
     .progress-track { height:5px; margin-top:10px; border-radius:8px; background:#dce7dd; overflow:hidden; }
     .progress-fill { height:100%; width:0; background:var(--green); transition:width .2s; }
-    .checklist { padding:7px 22px; border:1px solid var(--line); border-radius:16px; background:var(--white); }
-    .check { display:grid; grid-template-columns:20px 1fr; gap:13px; align-items:start; padding:15px 0; border-bottom:1px solid #e9ede8; cursor:pointer; }
-    .check:last-child { border:0; }
-    .check input { width:17px; height:17px; margin:3px 0 0; accent-color:var(--green); }
-    .check strong { display:block; font-size:.86rem; }
-    .check small { display:block; margin-top:3px; color:var(--muted); font-size:.75rem; }
+    .checklist { display:grid; gap:12px; padding:0; border:0; background:transparent; }
+    .check { display:grid; grid-template-columns:20px minmax(0,1fr) auto; gap:14px; align-items:center; padding:18px; border:1px solid #dfe5f1; border-radius:18px; background:#f8f9fc; }
+    .check input { width:17px; height:17px; margin:2px 0 0; accent-color:#2453e6; }
+    .check strong { display:block; font-size:.88rem; }
+    .check small { display:block; margin-top:4px; color:var(--muted); font-size:.77rem; }
+    .check-copy label { cursor:pointer; }
+    .download-link { display:inline-flex; justify-content:center; align-items:center; gap:8px; min-height:42px; padding:9px 15px; border:1px solid #b8c8ff; border-radius:999px; background:white; color:#2453e6; box-shadow:0 2px 5px #102c3610; text-decoration:none; white-space:nowrap; font-size:.77rem; font-weight:700; }
+    .download-link:hover { background:#f4f6ff; border-color:#2453e6; }
     .timeline { background:var(--ink); color:white; }
     .timeline .section-head p { color:#b9ccca; }
     .timeline .eyebrow { color:#b9ddc9; }
@@ -224,6 +226,8 @@
       .scholarship-grid,.offer-grid { grid-template-columns:1fr 1fr; }
       .offer-compare-grid { grid-template-columns:1fr 1fr; }
       .major-list { grid-template-columns:1fr; }
+      .check { grid-template-columns:20px minmax(0,1fr); align-items:start; }
+      .download-link { grid-column:2; justify-self:start; }
       .steps { grid-template-columns:repeat(3,1fr); row-gap:30px; }
       .docs-grid { gap:28px; }
     }
@@ -471,16 +475,18 @@
     </section>
     <section id="documents">
       <div class="wrap docs-grid">
-        <div class="docs-intro"><div class="eyebrow">Get organized</div><h2>Your application checklist.</h2><p>Use this list to track the main materials in the supplied guide. Requirements differ by program, so confirm the exact checklist with your university.</p><div class="progress-wrap"><div class="progress-label"><span>Checklist progress</span><span id="progress-text">0 of 8 ready</span></div><div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div></div></div>
+        <div class="docs-intro"><div class="eyebrow">Get organized</div><h2>Your application checklist.</h2><p>Use this checklist to prepare your application. Requirements can differ by university, so confirm the final list with your target program.</p><div class="progress-wrap"><div class="progress-label"><span>Checklist progress</span><span id="progress-text">0 of 10 ready</span></div><div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div></div></div>
         <div class="checklist" id="checklist">
-          <label class="check"><input type="checkbox"><span><strong>Passport</strong><small>Copy of your valid passport.</small></span></label>
-          <label class="check"><input type="checkbox"><span><strong>Diploma or degree certificate</strong><small>Highest qualification, notarized or translated if required.</small></span></label>
-          <label class="check"><input type="checkbox"><span><strong>Academic transcript</strong><small>Prepare your academic record and certified translation if needed.</small></span></label>
-          <label class="check"><input type="checkbox"><span><strong>Medical check</strong><small>Complete the required physical examination.</small></span></label>
-          <label class="check"><input type="checkbox"><span><strong>Non-criminal record</strong><small>Check your university's issue-date requirements.</small></span></label>
-          <label class="check"><input type="checkbox"><span><strong>Study plan or research proposal</strong><small>Explain your academic interests and goals.</small></span></label>
-          <label class="check"><input type="checkbox"><span><strong>Language results</strong><small>Chinese or English proficiency evidence, as required.</small></span></label>
-          <label class="check"><input type="checkbox"><span><strong>Recommendation letter(s)</strong><small>Prepare the number and format requested by your program.</small></span></label>
+          <div class="check"><input id="doc-passport" type="checkbox"><div class="check-copy"><label for="doc-passport"><strong>1. Passport</strong></label><small>Copy of your valid passport.</small></div></div>
+          <div class="check"><input id="doc-academic" type="checkbox"><div class="check-copy"><label for="doc-academic"><strong>2. Academic Certificates and Transcripts</strong></label><small>Prepare your highest qualification and academic record, with certified translations if required.</small></div></div>
+          <div class="check"><input id="doc-criminal" type="checkbox"><div class="check-copy"><label for="doc-criminal"><strong>3. Non-Criminal Record</strong></label><small>Check your university's issue-date, translation and certification requirements.</small></div></div>
+          <div class="check"><input id="doc-medical" type="checkbox"><div class="check-copy"><label for="doc-medical"><strong>4. Foreigner Physical Examination Form (Medical Form)</strong></label><small>Complete it at a licensed hospital and have every page stamped. Valid for 6 months.</small></div><a class="download-link" href="assets/forms/SaintMilord-Medical-Form.pdf" download><span aria-hidden="true">↓</span> Download Medical Form</a></div>
+          <div class="check"><input id="doc-language" type="checkbox"><div class="check-copy"><label for="doc-language"><strong>5. Language Proficiency</strong></label><small>English: IELTS, TOEFL, Duolingo or an official medium-of-instruction certificate. Chinese-medium: valid HSK certificate.</small></div></div>
+          <div class="check"><input id="doc-study-plan" type="checkbox"><div class="check-copy"><label for="doc-study-plan"><strong>6. Study Plan / Personal Statement</strong></label><small>Write 800–1,200 words covering your motivation, academic background and career goals.</small></div></div>
+          <div class="check"><input id="doc-recommendations" type="checkbox"><div class="check-copy"><label for="doc-recommendations"><strong>7. Two (2) Letters of Recommendation</strong></label><small>Signed by professors or associate professors, with their contact details.</small></div></div>
+          <div class="check"><input id="doc-resume" type="checkbox"><div class="check-copy"><label for="doc-resume"><strong>8. Standard Resume / CV</strong></label><small>Complete the personal information template and keep your resume to two pages.</small></div><a class="download-link" href="assets/forms/SaintMilord-Resume-Template.doc" download><span aria-hidden="true">↓</span> Download Resume Template</a></div>
+          <div class="check"><input id="doc-drug" type="checkbox"><div class="check-copy"><label for="doc-drug"><strong>9. Drug Commitment Form</strong></label><small>Sign the declaration required by many Chinese universities.</small></div><a class="download-link" href="assets/forms/SaintMilord-Drug-Commitment-Form.pdf" download><span aria-hidden="true">↓</span> Download Commitment Form</a></div>
+          <div class="check"><input id="doc-video" type="checkbox"><div class="check-copy"><label for="doc-video"><strong>10. Self-Introductory Video</strong></label><small>Share a 1–2 minute video link introducing yourself (YouTube, Drive or WeTransfer).</small></div></div>
         </div>
       </div>
     </section>
