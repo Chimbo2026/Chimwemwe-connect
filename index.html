@@ -98,6 +98,19 @@
     .major-list li { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; padding:9px 0; border-bottom:1px solid #edf0eb; font-size:.82rem; }
     .language-tag { flex:none; color:var(--green); font-size:.68rem; font-weight:800; }
     .source-link { display:inline-block; margin-top:18px; color:var(--green); font-size:.77rem; font-weight:750; text-underline-offset:3px; }
+    .offer-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+    .offer-card { border:1px solid var(--line); border-radius:18px; background:var(--white); overflow:hidden; }
+    .offer-card details > summary { display:grid; grid-template-columns:1fr auto; gap:16px; align-items:center; padding:22px 24px; cursor:pointer; list-style:none; }
+    .offer-card details > summary::-webkit-details-marker { display:none; }
+    .offer-card details > summary:after { content:"+"; display:grid; width:32px; height:32px; place-items:center; border:1px solid #b6c8bd; border-radius:50%; color:var(--green); font-size:1.2rem; }
+    .offer-card details[open] > summary:after { content:"−"; }
+    .offer-card h3 { margin:0 0 4px; font:500 1.35rem var(--serif); }
+    .offer-card summary p { margin:0; color:var(--muted); font-size:.8rem; }
+    .offer-content { padding:0 24px 22px; border-top:1px solid #e9ede8; }
+    .offer-content p { margin:14px 0; color:var(--muted); font-size:.82rem; }
+    .offer-content ul { margin:0; padding-left:19px; color:var(--muted); font-size:.8rem; }
+    .offer-content li+li { margin-top:5px; }
+    .offer-cost { display:inline-block; margin-top:10px; color:var(--green); font-weight:800; font-size:.85rem; }
     .scholarship-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
     .scholarship { min-height:228px; padding:23px; border:1px solid var(--line); border-radius:16px; background:var(--white); display:flex; flex-direction:column; }
     .scholarship .number { color:var(--orange); font:500 1rem var(--serif); }
@@ -172,7 +185,7 @@
       .navlinks { gap:14px; }
       .hero-grid { gap:28px; }
       .hero-art { min-height:370px; }
-      .scholarship-grid { grid-template-columns:1fr 1fr; }
+      .scholarship-grid,.offer-grid { grid-template-columns:1fr 1fr; }
       .major-list { grid-template-columns:1fr; }
       .steps { grid-template-columns:repeat(3,1fr); row-gap:30px; }
       .docs-grid { gap:28px; }
@@ -206,7 +219,7 @@
       .section-head p { margin-top:15px; }
       .deadline-main { min-height:255px; padding:25px; }
       .deadline-main h3 { font-size:2.2rem; }
-      .scholarship-grid { grid-template-columns:1fr; }
+      .scholarship-grid,.offer-grid { grid-template-columns:1fr; }
       .scholarship { min-height:0; }
       .steps { grid-template-columns:1fr 1fr; row-gap:25px; }
       .step:not(:last-child):after { display:none; }
@@ -227,7 +240,7 @@
       <a class="brand" href="#home"><span class="brand-mark">中</span><span>CHIMWEMWE CONNECT<br><small style="font-weight:500;color:#6a7b7e">UNIVERSITY ADMISSIONS</small></span></a>
       <button class="menu-button" aria-expanded="false" aria-controls="navlinks">Menu</button>
       <div class="navlinks" id="navlinks">
-        <a href="#majors">Bachelor majors</a><a href="#deadlines">Deadlines</a><a href="#scholarships">Scholarships</a><a href="#steps">How to apply</a><a href="#documents">Documents</a>
+        <a href="#majors">Bachelor majors</a><a href="#offers">University offers</a><a href="#deadlines">Deadlines</a><a href="#scholarships">Scholarships</a><a href="#steps">How to apply</a><a href="#documents">Documents</a>
         <button class="nav-cta js-apply-open" type="button">Apply Now <span aria-hidden="true">↗</span></button>
       </div>
     </nav>
@@ -325,6 +338,42 @@
           </details></article>
         </div>
         <p class="fineprint">Program offerings and teaching language can change by intake. Use each university's current admissions brochure as the final reference.</p>
+      </div>
+    </section>
+    <section class="majors-section" id="offers">
+      <div class="wrap">
+        <div class="section-head"><div><div class="eyebrow">Bachelor's offers · 2026 estimates</div><h2>Compare university scholarships and costs.</h2></div><p>Seven undergraduate offers from the supplied University Offers document. Estimated totals combine tuition after the listed scholarship with university accommodation; other compulsory charges may apply.</p></div>
+        <div class="offer-grid">
+          <article class="offer-card"><details>
+            <summary><div><h3>Hangzhou Dianzi University (HDU)</h3><p>Technology, computing, engineering, economics and business</p></div></summary>
+            <div class="offer-content"><p>Annual tuition is listed as ¥18,000 for management, economics and humanities, or ¥20,000 for science and engineering. A double dorm is listed at ¥5,400/year.</p><ul><li>First Class SONIS: tuition ¥0; dormitory covered; estimated total ¥0/year.</li><li>Second Class: tuition ¥0; dormitory ¥5,400; estimated total ¥5,400/year.</li></ul><span class="offer-cost">Lowest listed estimate: ¥0/year</span></div>
+          </details></article>
+          <article class="offer-card"><details>
+            <summary><div><h3>Hangzhou City University (HZCU)</h3><p>First-year undergraduate scholarship</p></div></summary>
+            <div class="offer-content"><p>Tuition is ¥18,000/year and twin-sharing accommodation is ¥3,200/year.</p><ul><li>First Prize: 100% tuition waiver; estimated tuition + dorm ¥3,200/year.</li><li>Second Prize: 70% tuition waiver; remaining tuition ¥5,400; estimated total ¥8,600/year.</li><li>Insurance is listed separately from ¥800/year.</li></ul><span class="offer-cost">Estimated totals: ¥3,200–8,600/year</span></div>
+          </details></article>
+          <article class="offer-card"><details>
+            <summary><div><h3>Zhejiang Gongshang University (ZJSU)</h3><p>Business, accounting, economics, finance and management</p></div></summary>
+            <div class="offer-content"><p>Tuition is ¥18,000–25,000/year depending on program. Dormitory estimates are ¥3,600/year for a four-person room or ¥7,800/year for a double.</p><ul><li>First Class: 100% tuition waiver; tuition + dorm ¥3,600–7,800/year.</li><li>Second Class: 70% tuition waiver; estimated total ¥9,000–15,300/year.</li><li>Third Class: 40% tuition waiver; estimated total ¥14,400–22,800/year.</li><li>Application fee ¥400 and insurance ¥800/year are listed separately; medical, visa and other charges may apply.</li></ul><span class="offer-cost">Lowest listed estimate: ¥3,600/year</span></div>
+          </details></article>
+          <article class="offer-card"><details>
+            <summary><div><h3>Zhejiang Sci-Tech University (ZSTU)</h3><p>Engineering, science, fashion, textiles and business-related fields</p></div></summary>
+            <div class="offer-content"><p>Annual tuition: liberal arts ¥15,000; science and engineering ¥18,000; arts ¥22,000. Twin-share dormitory is ¥5,400/year.</p><ul><li>100% tuition waiver: estimated ¥5,400/year across listed fields.</li><li>50% tuition reduction: estimated ¥12,900–16,400/year.</li><li>20% tuition reduction: estimated ¥17,400–23,000/year.</li><li>Application and registration fee ¥300 is listed separately.</li></ul><span class="offer-cost">Estimated totals: ¥5,400–23,000/year</span></div>
+          </details></article>
+          <article class="offer-card"><details>
+            <summary><div><h3>Hangzhou Normal University (HZNU)</h3><p>Education, economics, computer science and business</p></div></summary>
+            <div class="offer-content"><p>Tuition is approximately ¥18,000–25,000/year, depending on program. Single-room accommodation is approximately ¥7,000–14,000/year.</p><ul><li>Zhejiang Provincial Government undergraduate scholarship: ¥20,000, subject to eligibility and selection.</li><li>After scholarship, listed tuition ranges from ¥0–5,000; estimated tuition + dorm total ¥7,000–19,000/year.</li><li>Application fee ¥400 and insurance from ¥800/year are separate; residence permit charges may apply.</li></ul><span class="offer-cost">Estimated totals: ¥7,000–19,000/year</span></div>
+          </details></article>
+          <article class="offer-card"><details>
+            <summary><div><h3>Zhejiang A&amp;F University (ZAFU)</h3><p>Agriculture, forestry and environmental programs · Lin'an, Hangzhou</p></div></summary>
+            <div class="offer-content"><p>English-taught undergraduate tuition is listed as ¥20,000/year. The document describes a conditional 50% tuition reduction, leaving ¥10,000 tuition/year; later students may apply for a government scholarship if eligible.</p><ul><li>The document's at-a-glance estimate is ¥18,400–28,000/year for tuition plus accommodation.</li><li>Accommodation is also described as about ¥300–1,500/month; confirm the current room price and annual total with ZAFU.</li><li>Application ¥600, insurance ¥1,000/year, residence permit about ¥400 and medical check about ¥714 are listed separately.</li></ul><span class="offer-cost">Document estimate: ¥18,400–28,000/year</span></div>
+          </details></article>
+          <article class="offer-card"><details>
+            <summary><div><h3>Communication University of Zhejiang (CUZ)</h3><p>Media, communication, advertising, journalism and creative arts</p></div></summary>
+            <div class="offer-content"><p>First-year tuition: Chinese-taught ¥15,000/year; English-taught ¥18,000/year. Dormitory: four-person room ¥5,400/year or twin room ¥9,000/year.</p><ul><li>The document lists Zhejiang Provincial Government and CUZ international student scholarship opportunities.</li><li>Before scholarship deductions, estimated tuition + dorm totals are ¥20,400/year (Chinese-taught + four-person room) or ¥27,000/year (English-taught + twin room).</li><li>Application fee ¥500 is separate.</li></ul><span class="offer-cost">Before scholarship: ¥20,400–27,000/year</span></div>
+          </details></article>
+        </div>
+        <p class="fineprint">These are estimates from the supplied 2026 offers document, not guarantees. Awards depend on eligibility, academic performance, availability and selection; later-year awards may be reviewed. Confirm current tuition, scholarship conditions, accommodation and extra charges directly with each university before paying.</p>
       </div>
     </section>
     <section class="deadline-section" id="deadlines">
