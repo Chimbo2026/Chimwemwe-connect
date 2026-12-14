@@ -111,6 +111,42 @@
     .offer-content ul { margin:0; padding-left:19px; color:var(--muted); font-size:.8rem; }
     .offer-content li+li { margin-top:5px; }
     .offer-cost { display:inline-block; margin-top:10px; color:var(--green); font-weight:800; font-size:.85rem; }
+    .visually-hidden { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+    .offer-controls { display:flex; flex-wrap:wrap; gap:10px; align-items:center; padding:18px; border-bottom:1px solid var(--line); }
+    .offer-search { flex:1 1 220px; min-height:44px; padding:10px 13px; border:1px solid var(--line); border-radius:10px; background:white; color:var(--ink); font:400 .82rem var(--sans); }
+    .offer-controls select { min-height:44px; padding:9px 12px; border:1px solid var(--line); border-radius:10px; background:white; color:var(--ink); font:500 .78rem var(--sans); }
+    .offer-selected { margin-left:auto; color:var(--green); font-size:.76rem; font-weight:750; white-space:nowrap; }
+    .offer-table-shell { overflow-x:auto; }
+    .offer-table { width:100%; min-width:850px; border-collapse:collapse; background:var(--white); }
+    .offer-table th { padding:13px 15px; background:#f6f8f4; color:#607378; text-align:left; font-size:.65rem; letter-spacing:.09em; text-transform:uppercase; }
+    .offer-table td { padding:14px 15px; border-top:1px solid #e9ede8; vertical-align:middle; font-size:.78rem; }
+    .offer-table tbody tr:hover { background:#fbfcf9; }
+    .compare-check { width:17px; height:17px; accent-color:var(--green); }
+    .offer-university { font-weight:750; }
+    .offer-sub { display:block; margin-top:2px; color:var(--muted); font-size:.68rem; font-weight:450; }
+    .award-tag { display:inline-block; padding:5px 9px; border-radius:999px; background:#dcefe5; color:#155548; font-size:.67rem; font-weight:750; white-space:nowrap; }
+    .offer-price { color:var(--green); font-weight:800; white-space:nowrap; }
+    .offer-link { color:var(--green); font-size:.72rem; font-weight:750; white-space:nowrap; text-underline-offset:3px; }
+    .offer-shortlist { display:flex; justify-content:space-between; align-items:center; gap:18px; margin-top:20px; padding:20px 22px; border:1px solid #c6dbcd; border-radius:16px; background:#e6efe7; }
+    .offer-shortlist h3 { margin:0 0 3px; font:500 1.3rem var(--serif); }
+    .offer-shortlist p { margin:0; color:var(--muted); font-size:.77rem; }
+    .offer-shortlist button:disabled { opacity:.48; cursor:not-allowed; transform:none; }
+    .offer-details-head { margin:48px 0 18px; }
+    .offer-details-head h3 { margin:8px 0 0; font:500 1.8rem var(--serif); }
+    .offer-compare-dialog { width:min(1000px,calc(100% - 28px)); max-width:none; max-height:calc(100dvh - 28px); padding:0; border:1px solid var(--line); border-radius:20px; background:var(--white); color:var(--ink); box-shadow:0 28px 90px #102c3640; }
+    .offer-compare-dialog::backdrop { background:#102c3688; backdrop-filter:blur(5px); }
+    .offer-compare-shell { max-height:calc(100dvh - 28px); overflow:auto; padding:clamp(20px,4vw,36px); }
+    .offer-compare-top { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; margin-bottom:20px; }
+    .offer-compare-top h2 { margin:0 0 5px; font:500 clamp(1.8rem,4vw,2.5rem)/1.05 var(--serif); }
+    .offer-compare-top p { margin:0; color:var(--muted); font-size:.82rem; }
+    .offer-compare-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+    .offer-compare-card { padding:17px; border:1px solid var(--line); border-radius:14px; background:white; }
+    .offer-compare-card h3 { margin:0 0 14px; font:500 1.25rem/1.15 var(--serif); }
+    .offer-compare-card dl { display:grid; gap:11px; margin:0; }
+    .offer-compare-card dt { color:var(--muted); font-size:.66rem; text-transform:uppercase; letter-spacing:.07em; }
+    .offer-compare-card dd { margin:2px 0 0; font-size:.78rem; font-weight:650; }
+    .offer-compare-close { flex:none; width:36px; height:36px; border:1px solid var(--line); border-radius:50%; background:white; color:var(--ink); font-size:1.2rem; cursor:pointer; }
+    .offer-compare-note { margin:17px 0 0; color:var(--muted); font-size:.72rem; }
     .scholarship-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
     .scholarship { min-height:228px; padding:23px; border:1px solid var(--line); border-radius:16px; background:var(--white); display:flex; flex-direction:column; }
     .scholarship .number { color:var(--orange); font:500 1rem var(--serif); }
@@ -186,6 +222,7 @@
       .hero-grid { gap:28px; }
       .hero-art { min-height:370px; }
       .scholarship-grid,.offer-grid { grid-template-columns:1fr 1fr; }
+      .offer-compare-grid { grid-template-columns:1fr 1fr; }
       .major-list { grid-template-columns:1fr; }
       .steps { grid-template-columns:repeat(3,1fr); row-gap:30px; }
       .docs-grid { gap:28px; }
@@ -219,7 +256,10 @@
       .section-head p { margin-top:15px; }
       .deadline-main { min-height:255px; padding:25px; }
       .deadline-main h3 { font-size:2.2rem; }
-      .scholarship-grid,.offer-grid { grid-template-columns:1fr; }
+      .scholarship-grid,.offer-grid,.offer-compare-grid { grid-template-columns:1fr; }
+      .offer-shortlist { align-items:flex-start; flex-direction:column; }
+      .offer-shortlist .button { width:100%; }
+      .offer-selected { width:100%; margin-left:0; }
       .scholarship { min-height:0; }
       .steps { grid-template-columns:1fr 1fr; row-gap:25px; }
       .step:not(:last-child):after { display:none; }
@@ -343,32 +383,49 @@
     <section class="majors-section" id="offers">
       <div class="wrap">
         <div class="section-head"><div><div class="eyebrow">Bachelor's offers · 2026 estimates</div><h2>Compare university scholarships and costs.</h2></div><p>Seven undergraduate offers from the supplied University Offers document. Estimated totals combine tuition after the listed scholarship with university accommodation; other compulsory charges may apply.</p></div>
+        <div class="university-card">
+          <div class="offer-controls"><label class="visually-hidden" for="offer-search">Search universities or majors</label><input class="offer-search" id="offer-search" type="search" placeholder="Search university or major" autocomplete="off">
+            <label class="visually-hidden" for="offer-scholarship-filter">Filter scholarship type</label><select id="offer-scholarship-filter"><option value="all">All scholarship types</option><option value="full">Full tuition waiver</option><option value="partial">Partial tuition reduction</option><option value="government">Government scholarship</option><option value="university">University award</option></select>
+            <label class="visually-hidden" for="offer-sort">Sort universities</label><select id="offer-sort"><option value="cost">Sort: lowest estimated cost</option><option value="name">Sort: university name</option><option value="award">Sort: scholarship coverage</option></select><span class="offer-selected" id="offer-selected-count" aria-live="polite">0 universities selected</span></div>
+          <div class="offer-table-shell"><table class="offer-table"><thead><tr><th scope="col">Shortlist</th><th scope="col">University</th><th scope="col">Scholarship example</th><th scope="col">Estimated yearly cost</th><th scope="col">Details</th></tr></thead><tbody id="offer-table-body">
+            <tr data-offer-row data-id="hdu" data-name="Hangzhou Dianzi University" data-search="hangzhou dianzi hdu technology computer science engineering economics business" data-scholarship="full university" data-min="0" data-award="4" data-award-text="First Class SONIS for outstanding new international students; Second Class award also listed." data-cost-text="¥0–5,400/year" data-fees-text="Confirm any additional compulsory charges with HDU."><td><input class="compare-check" type="checkbox" aria-label="Add Hangzhou Dianzi University to shortlist"></td><td><span class="offer-university">Hangzhou Dianzi University</span><span class="offer-sub">Technology · computing · engineering</span></td><td><span class="award-tag">SONIS · up to 100% tuition</span></td><td><span class="offer-price">¥0–5,400</span><span class="offer-sub">tuition + dorm estimate</span></td><td><a class="offer-link" href="#offer-hdu" data-offer-link="hdu">View offer →</a></td></tr>
+            <tr data-offer-row data-id="hzcu" data-name="Hangzhou City University" data-search="hangzhou city hzcu undergraduate" data-scholarship="full partial university" data-min="3200" data-award="3" data-award-text="First Prize: 100% tuition waiver. Second Prize: 70% tuition waiver." data-cost-text="¥3,200–8,600/year" data-fees-text="Insurance from ¥800/year is separate; other compulsory fees may apply."><td><input class="compare-check" type="checkbox" aria-label="Add Hangzhou City University to shortlist"></td><td><span class="offer-university">Hangzhou City University</span><span class="offer-sub">Undergraduate programs</span></td><td><span class="award-tag">100% or 70% tuition</span></td><td><span class="offer-price">¥3,200–8,600</span><span class="offer-sub">tuition + dorm estimate</span></td><td><a class="offer-link" href="#offer-hzcu" data-offer-link="hzcu">View offer →</a></td></tr>
+            <tr data-offer-row data-id="zjsu" data-name="Zhejiang Gongshang University" data-search="zhejiang gongshang zjsu business accounting economics international finance management" data-scholarship="full partial university" data-min="3600" data-award="4" data-award-text="Three classes: 100%, 70% or 40% tuition waiver." data-cost-text="¥3,600–22,800/year" data-fees-text="Application ¥400 and insurance ¥800/year are separate; medical, visa and other charges may apply."><td><input class="compare-check" type="checkbox" aria-label="Add Zhejiang Gongshang University to shortlist"></td><td><span class="offer-university">Zhejiang Gongshang University</span><span class="offer-sub">Business · finance · economics</span></td><td><span class="award-tag">100% / 70% / 40%</span></td><td><span class="offer-price">¥3,600–22,800</span><span class="offer-sub">varies by award and room</span></td><td><a class="offer-link" href="#offer-zjsu" data-offer-link="zjsu">View offer →</a></td></tr>
+            <tr data-offer-row data-id="zstu" data-name="Zhejiang Sci-Tech University" data-search="zhejiang sci-tech zstu engineering science fashion textiles technology business" data-scholarship="full partial university" data-min="5400" data-award="4" data-award-text="Scholarship tiers include 100%, 50% and 20% tuition reductions." data-cost-text="¥5,400–23,000/year" data-fees-text="Application and registration fee ¥300 is separate."><td><input class="compare-check" type="checkbox" aria-label="Add Zhejiang Sci-Tech University to shortlist"></td><td><span class="offer-university">Zhejiang Sci-Tech University</span><span class="offer-sub">Science · engineering · arts</span></td><td><span class="award-tag">Up to 100% tuition</span></td><td><span class="offer-price">¥5,400–23,000</span><span class="offer-sub">tuition + dorm estimate</span></td><td><a class="offer-link" href="#offer-zstu" data-offer-link="zstu">View offer →</a></td></tr>
+            <tr data-offer-row data-id="hznu" data-name="Hangzhou Normal University" data-search="hangzhou normal hznu education economics computer science business" data-scholarship="government" data-min="7000" data-award="3" data-award-text="Zhejiang Provincial Government undergraduate scholarship: ¥20,000, subject to eligibility and selection." data-cost-text="¥7,000–19,000/year" data-fees-text="Application ¥400, insurance from ¥800/year and residence permit charges are separate."><td><input class="compare-check" type="checkbox" aria-label="Add Hangzhou Normal University to shortlist"></td><td><span class="offer-university">Hangzhou Normal University</span><span class="offer-sub">Education · computing · business</span></td><td><span class="award-tag">¥20,000 government award</span></td><td><span class="offer-price">¥7,000–19,000</span><span class="offer-sub">tuition + dorm estimate</span></td><td><a class="offer-link" href="#offer-hznu" data-offer-link="hznu">View offer →</a></td></tr>
+            <tr data-offer-row data-id="zafu" data-name="Zhejiang A&F University" data-search="zhejiang a&f zafu agriculture forestry environment science" data-scholarship="partial university" data-min="18400" data-award="2" data-award-text="Conditional 50% tuition reduction; later students may apply for a government scholarship if eligible." data-cost-text="¥18,400–28,000/year (document estimate)" data-fees-text="Application ¥600, insurance ¥1,000/year, residence permit about ¥400 and medical check about ¥714 are separate. Accommodation estimates need confirmation."><td><input class="compare-check" type="checkbox" aria-label="Add Zhejiang A and F University to shortlist"></td><td><span class="offer-university">Zhejiang A&amp;F University</span><span class="offer-sub">Agriculture · forestry · environment</span></td><td><span class="award-tag">Conditional 50% reduction</span></td><td><span class="offer-price">¥18,400–28,000</span><span class="offer-sub">document estimate</span></td><td><a class="offer-link" href="#offer-zafu" data-offer-link="zafu">View offer →</a></td></tr>
+            <tr data-offer-row data-id="cuz" data-name="Communication University of Zhejiang" data-search="communication university zhejiang cuz media communication advertising journalism chinese film creative arts" data-scholarship="government university" data-min="20400" data-award="2" data-award-text="Government and CUZ international scholarship opportunities listed; totals shown before deductions." data-cost-text="¥20,400–27,000/year before scholarship deduction" data-fees-text="Application ¥500 is separate. Confirm scholarship coverage before calculating final cost."><td><input class="compare-check" type="checkbox" aria-label="Add Communication University of Zhejiang to shortlist"></td><td><span class="offer-university">Communication University of Zhejiang</span><span class="offer-sub">Media · journalism · creative arts</span></td><td><span class="award-tag">Government + university awards</span></td><td><span class="offer-price">¥20,400–27,000</span><span class="offer-sub">before scholarship deduction</span></td><td><a class="offer-link" href="#offer-cuz" data-offer-link="cuz">View offer →</a></td></tr>
+            <tr id="offer-empty" hidden><td colspan="5" style="text-align:center;color:var(--muted)">No universities match your search. Try a different university, major or scholarship filter.</td></tr>
+          </tbody></table></div><p class="fineprint" style="padding:0 18px 16px;margin:14px 0 0">Estimates include tuition after the listed award and accommodation where available. Application fees, insurance and other compulsory charges may be extra. Awards are conditional.</p>
+        </div>
+        <div class="offer-shortlist"><div><h3>Your shortlist</h3><p>Select up to three universities to compare scholarship and cost details side by side.</p></div><button class="button" id="compare-offers" type="button" disabled>Compare selected</button></div>
+        <div class="offer-details-head"><div class="eyebrow">Full offer details</div><h3>Scholarship conditions and additional charges</h3></div>
         <div class="offer-grid">
-          <article class="offer-card"><details>
+          <article class="offer-card" id="offer-hdu"><details>
             <summary><div><h3>Hangzhou Dianzi University (HDU)</h3><p>Technology, computing, engineering, economics and business</p></div></summary>
             <div class="offer-content"><p>Annual tuition is listed as ¥18,000 for management, economics and humanities, or ¥20,000 for science and engineering. A double dorm is listed at ¥5,400/year.</p><ul><li>First Class SONIS: tuition ¥0; dormitory covered; estimated total ¥0/year.</li><li>Second Class: tuition ¥0; dormitory ¥5,400; estimated total ¥5,400/year.</li></ul><span class="offer-cost">Lowest listed estimate: ¥0/year</span></div>
           </details></article>
-          <article class="offer-card"><details>
+          <article class="offer-card" id="offer-hzcu"><details>
             <summary><div><h3>Hangzhou City University (HZCU)</h3><p>First-year undergraduate scholarship</p></div></summary>
             <div class="offer-content"><p>Tuition is ¥18,000/year and twin-sharing accommodation is ¥3,200/year.</p><ul><li>First Prize: 100% tuition waiver; estimated tuition + dorm ¥3,200/year.</li><li>Second Prize: 70% tuition waiver; remaining tuition ¥5,400; estimated total ¥8,600/year.</li><li>Insurance is listed separately from ¥800/year.</li></ul><span class="offer-cost">Estimated totals: ¥3,200–8,600/year</span></div>
           </details></article>
-          <article class="offer-card"><details>
+          <article class="offer-card" id="offer-zjsu"><details>
             <summary><div><h3>Zhejiang Gongshang University (ZJSU)</h3><p>Business, accounting, economics, finance and management</p></div></summary>
             <div class="offer-content"><p>Tuition is ¥18,000–25,000/year depending on program. Dormitory estimates are ¥3,600/year for a four-person room or ¥7,800/year for a double.</p><ul><li>First Class: 100% tuition waiver; tuition + dorm ¥3,600–7,800/year.</li><li>Second Class: 70% tuition waiver; estimated total ¥9,000–15,300/year.</li><li>Third Class: 40% tuition waiver; estimated total ¥14,400–22,800/year.</li><li>Application fee ¥400 and insurance ¥800/year are listed separately; medical, visa and other charges may apply.</li></ul><span class="offer-cost">Lowest listed estimate: ¥3,600/year</span></div>
           </details></article>
-          <article class="offer-card"><details>
+          <article class="offer-card" id="offer-zstu"><details>
             <summary><div><h3>Zhejiang Sci-Tech University (ZSTU)</h3><p>Engineering, science, fashion, textiles and business-related fields</p></div></summary>
             <div class="offer-content"><p>Annual tuition: liberal arts ¥15,000; science and engineering ¥18,000; arts ¥22,000. Twin-share dormitory is ¥5,400/year.</p><ul><li>100% tuition waiver: estimated ¥5,400/year across listed fields.</li><li>50% tuition reduction: estimated ¥12,900–16,400/year.</li><li>20% tuition reduction: estimated ¥17,400–23,000/year.</li><li>Application and registration fee ¥300 is listed separately.</li></ul><span class="offer-cost">Estimated totals: ¥5,400–23,000/year</span></div>
           </details></article>
-          <article class="offer-card"><details>
+          <article class="offer-card" id="offer-hznu"><details>
             <summary><div><h3>Hangzhou Normal University (HZNU)</h3><p>Education, economics, computer science and business</p></div></summary>
             <div class="offer-content"><p>Tuition is approximately ¥18,000–25,000/year, depending on program. Single-room accommodation is approximately ¥7,000–14,000/year.</p><ul><li>Zhejiang Provincial Government undergraduate scholarship: ¥20,000, subject to eligibility and selection.</li><li>After scholarship, listed tuition ranges from ¥0–5,000; estimated tuition + dorm total ¥7,000–19,000/year.</li><li>Application fee ¥400 and insurance from ¥800/year are separate; residence permit charges may apply.</li></ul><span class="offer-cost">Estimated totals: ¥7,000–19,000/year</span></div>
           </details></article>
-          <article class="offer-card"><details>
+          <article class="offer-card" id="offer-zafu"><details>
             <summary><div><h3>Zhejiang A&amp;F University (ZAFU)</h3><p>Agriculture, forestry and environmental programs · Lin'an, Hangzhou</p></div></summary>
             <div class="offer-content"><p>English-taught undergraduate tuition is listed as ¥20,000/year. The document describes a conditional 50% tuition reduction, leaving ¥10,000 tuition/year; later students may apply for a government scholarship if eligible.</p><ul><li>The document's at-a-glance estimate is ¥18,400–28,000/year for tuition plus accommodation.</li><li>Accommodation is also described as about ¥300–1,500/month; confirm the current room price and annual total with ZAFU.</li><li>Application ¥600, insurance ¥1,000/year, residence permit about ¥400 and medical check about ¥714 are listed separately.</li></ul><span class="offer-cost">Document estimate: ¥18,400–28,000/year</span></div>
           </details></article>
-          <article class="offer-card"><details>
+          <article class="offer-card" id="offer-cuz"><details>
             <summary><div><h3>Communication University of Zhejiang (CUZ)</h3><p>Media, communication, advertising, journalism and creative arts</p></div></summary>
             <div class="offer-content"><p>First-year tuition: Chinese-taught ¥15,000/year; English-taught ¥18,000/year. Dormitory: four-person room ¥5,400/year or twin room ¥9,000/year.</p><ul><li>The document lists Zhejiang Provincial Government and CUZ international student scholarship opportunities.</li><li>Before scholarship deductions, estimated tuition + dorm totals are ¥20,400/year (Chinese-taught + four-person room) or ¥27,000/year (English-taught + twin room).</li><li>Application fee ¥500 is separate.</li></ul><span class="offer-cost">Before scholarship: ¥20,400–27,000/year</span></div>
           </details></article>
@@ -376,6 +433,7 @@
         <p class="fineprint">These are estimates from the supplied 2026 offers document, not guarantees. Awards depend on eligibility, academic performance, availability and selection; later-year awards may be reviewed. Confirm current tuition, scholarship conditions, accommodation and extra charges directly with each university before paying.</p>
       </div>
     </section>
+    <dialog class="offer-compare-dialog" id="offer-compare-dialog" aria-labelledby="offer-compare-title"><div class="offer-compare-shell"><div class="offer-compare-top"><div><h2 id="offer-compare-title">Your university comparison</h2><p>Compare selected awards, yearly cost estimates and separately listed fees.</p></div><button class="offer-compare-close" type="button" aria-label="Close comparison">×</button></div><div class="offer-compare-grid" id="offer-compare-results"></div><p class="offer-compare-note">These are document-based estimates, not guarantees. Awards depend on eligibility and selection. Costs may exclude compulsory charges; confirm current figures with each university.</p></div></dialog>
     <section class="deadline-section" id="deadlines">
       <div class="wrap">
         <div class="section-head"><div><div class="eyebrow">Plan ahead</div><h2>Two rounds. One good reason to start early.</h2></div><p>Deadlines can vary by university and program. Check the current requirements for your target institution before submitting.</p></div>
@@ -469,6 +527,48 @@
   </dialog>
   <footer><div class="wrap"><span>CHIMWEMWE CONNECT · UNIVERSITY APPLICATION GUIDE</span><a href="#home">Back to top ↑</a><span>Information based on the supplied application document.</span></div></footer>
   <script>
+    const offerRows = [...document.querySelectorAll('[data-offer-row]')];
+    const offerSearch = document.getElementById('offer-search');
+    const offerFilter = document.getElementById('offer-scholarship-filter');
+    const offerSort = document.getElementById('offer-sort');
+    const offerChecks = [...document.querySelectorAll('.compare-check')];
+    const selectedCount = document.getElementById('offer-selected-count');
+    const compareButton = document.getElementById('compare-offers');
+    const emptyOfferRow = document.getElementById('offer-empty');
+    const comparisonDialog = document.getElementById('offer-compare-dialog');
+    const comparisonResults = document.getElementById('offer-compare-results');
+    function updateOfferRows() {
+      const query=offerSearch.value.trim().toLocaleLowerCase(), scholarship=offerFilter.value, sort=offerSort.value;
+      const visible=offerRows.filter(row=>row.dataset.search.includes(query)&&(scholarship==='all'||row.dataset.scholarship.split(' ').includes(scholarship)));
+      visible.sort((a,b)=>sort==='name'?a.dataset.name.localeCompare(b.dataset.name):sort==='award'?Number(b.dataset.award)-Number(a.dataset.award)||Number(a.dataset.min)-Number(b.dataset.min):Number(a.dataset.min)-Number(b.dataset.min));
+      visible.forEach(row=>document.getElementById('offer-table-body').insertBefore(row,emptyOfferRow));
+      offerRows.filter(row=>!visible.includes(row)).forEach(row=>{row.hidden=true;});
+      emptyOfferRow.hidden=visible.length>0;
+    }
+    function updateShortlist() {
+      const count=offerChecks.filter(input=>input.checked).length;
+      selectedCount.textContent=`${count} ${count===1?'university':'universities'} selected`;
+      compareButton.disabled=count<2;
+      offerChecks.forEach(input=>{input.disabled=count>=3&&!input.checked;});
+    }
+    offerSearch.addEventListener('input',updateOfferRows); offerFilter.addEventListener('change',updateOfferRows); offerSort.addEventListener('change',updateOfferRows);
+    offerChecks.forEach(input=>input.addEventListener('change',updateShortlist));
+    compareButton.addEventListener('click',()=>{
+      const chosen=offerChecks.filter(input=>input.checked).map(input=>input.closest('[data-offer-row]'));
+      comparisonResults.replaceChildren();
+      chosen.forEach(row=>{
+        const card=document.createElement('article'); card.className='offer-compare-card';
+        const title=document.createElement('h3'); title.textContent=row.dataset.name; card.append(title);
+        const list=document.createElement('dl');
+        [['Scholarship',row.dataset.awardText],['Estimated yearly total',row.dataset.costText],['Other fees / notes',row.dataset.feesText]].forEach(([label,value])=>{const term=document.createElement('dt');term.textContent=label;const detail=document.createElement('dd');detail.textContent=value;list.append(term,detail);});
+        card.append(list); comparisonResults.append(card);
+      });
+      comparisonDialog.showModal();
+    });
+    document.querySelector('.offer-compare-close').addEventListener('click',()=>comparisonDialog.close());
+    comparisonDialog.addEventListener('click',event=>{if(event.target===comparisonDialog)comparisonDialog.close();});
+    document.querySelectorAll('[data-offer-link]').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();const details=document.querySelector(`#offer-${link.dataset.offerLink} details`);if(details){details.open=true;details.scrollIntoView({behavior:'smooth',block:'start'});}}));
+    updateOfferRows(); updateShortlist();
     const boxes = [...document.querySelectorAll('#checklist input[type="checkbox"]')];
     const progressText = document.getElementById('progress-text');
     const progressFill = document.getElementById('progress-fill');
