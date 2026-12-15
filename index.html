@@ -860,6 +860,7 @@ Kind regards,
           <label class="apply-field">Target degree level<select name="degree" required><option value="">Select degree level</option><option>Bachelor's</option><option>Master's</option><option>PhD</option><option>Language study</option></select></label>
           <label class="apply-field">Target intake<select name="intake" required><option value="">Select intake</option><option>2027</option><option>2028</option><option>Not sure yet</option></select></label>
           <label class="apply-field wide">Preferred Field / Major<input name="major" placeholder="Artificial Intelligence"></label>
+          <label class="apply-field wide">Documents Folder Link (optional · Google Drive / OneDrive / Dropbox)<input name="documentsUrl" type="url" placeholder="https://drive.google.com/drive/folders/..." pattern="https://.*"><small style="font-weight:450;color:var(--muted);font-size:.72rem">Upload your passport, transcripts, Medical Form &amp; CV to a folder, set link sharing to "Anyone with the link can view", and paste the https:// link here.</small></label>
           <label class="apply-field wide">Detailed Reason for Reaching Out<textarea name="goals" placeholder="Tell us about your goals, background and any questions you have."></textarea></label>
         </div>
         <div class="apply-fields" id="partner-fields" hidden>
@@ -867,11 +868,12 @@ Kind regards,
           <label class="apply-field">Contact person<input name="contact" autocomplete="name" placeholder="Full name" disabled></label>
           <label class="apply-field">Email address<input name="partnerEmail" type="email" autocomplete="email" placeholder="you@organization.com" disabled></label>
           <label class="apply-field">Country<input name="partnerCountry" autocomplete="country-name" placeholder="Your country" disabled></label>
+          <label class="apply-field wide">Supporting Documents / Profile Link (optional)<input name="partnerDocumentsUrl" type="url" placeholder="https://drive.google.com/..." pattern="https://.*" disabled></label>
           <label class="apply-field wide">How would you like to partner?<textarea name="partnership" placeholder="Tell us about your organization and partnership idea." disabled></textarea></label>
         </div>
-        <div class="apply-footer"><p class="apply-privacy">This form prepares a copyable application summary in your browser. It does not send your application or save your details.</p><button class="button" type="submit">Submit Application <span aria-hidden="true">↗</span></button></div>
+        <div class="apply-footer"><p class="apply-privacy">Your enquiry and optional documents link are saved securely to Chimwemwe Connect admissions. Never include passwords or bank details.</p><button class="button" id="apply-submit-btn" type="submit">Submit Application <span aria-hidden="true">↗</span></button></div>
       </form>
-      <div class="apply-result" id="apply-result" role="status" aria-live="polite"><h3>Application summary prepared—not submitted</h3><p>Your application has not been sent. Copy the summary and share it with your admissions contact when you are ready.</p><pre id="apply-summary"></pre><button type="button" id="copy-summary">Copy summary</button></div>
+      <div class="apply-result" id="apply-result" role="status" aria-live="polite"><h3 id="apply-result-title">Application submitted</h3><p id="apply-result-copy">Your enquiry has been received by Chimwemwe Connect. Keep a copy of your summary below for your records.</p><pre id="apply-summary"></pre><button type="button" id="copy-summary">Copy summary</button></div>
     </div>
   </dialog>
   <footer><div class="wrap"><span>CHIMWEMWE CONNECT · UNIVERSITY ADMISSIONS</span><a href="#home">Back to top ↑</a><span>Study in China · Admissions &amp; Scholarship Guidance</span></div></footer>
@@ -1192,24 +1194,95 @@ Kind regards,
       applyResult.classList.remove('visible');
       syncApplyShortlistBanner();
     }));
-    applyForm.addEventListener('submit', event => {
+    const applySubmitBtn = document.getElementById('apply-submit-btn');
+    const applyResultTitle = document.getElementById('apply-result-title');
+    const applyResultCopy = document.getElementById('apply-result-copy');
+    applyForm.addEventListener('submit', async event => {
       event.preventDefault();
       const formData = new FormData(applyForm);
       const partnerMode = !partnerFields.hidden;
-      const shortlisted = getShortlistedRows().map(row => row.dataset.name).join(', ');
+      const shortlistedList = getShortlistedRows().map(row => row.dataset.name).slice(0, 3);
+      const shortlisted = shortlistedList.join(', ');
+      const docsUrl = String((partnerMode ? formData.get('partnerDocumentsUrl') : formData.get('documentsUrl')) || '').trim();
       const entries = partnerMode
-        ? [['Organization', formData.get('organization')], ['Contact person', formData.get('contact')], ['Email', formData.get('partnerEmail')], ['Country', formData.get('partnerCountry')], ['Partnership idea', formData.get('partnership')]]
-        : [['Name', formData.get('fullName')], ['Email', formData.get('email')], ['Phone', [formData.get('phoneCode'), formData.get('phone')].filter(Boolean).join(' ')], ['Country', formData.get('country')], ['Degree', formData.get('degree')], ['Intake', formData.get('intake')], ['Shortlisted universities', shortlisted], ['Preferred field / major', formData.get('major')], ['Detailed reason for reaching out', formData.get('goals')]];
+        ? [['Organization', formData.get('organization')], ['Contact person', formData.get('contact')], ['Email', formData.get('partnerEmail')], ['Country', formData.get('partnerCountry')], ['Documents link', docsUrl], ['Partnership idea', formData.get('partnership')]]
+        : [['Name', formData.get('fullName')], ['Email', formData.get('email')], ['Phone', [formData.get('phoneCode'), formData.get('phone')].filter(Boolean).join(' ')], ['Country', formData.get('country')], ['Degree', formData.get('degree')], ['Intake', formData.get('intake')], ['Shortlisted universities', shortlisted], ['Preferred field / major', formData.get('major')], ['Documents folder link', docsUrl], ['Detailed reason for reaching out', formData.get('goals')]];
       const summary = `Chimwemwe Connect — ${partnerMode ? 'Partner' : 'Student'} enquiry\n\n` + entries.filter(([, value]) => value).map(([label, value]) => `${label}: ${value}`).join('\n');
-      document.getElementById('apply-summary').textContent = summary;
-      applyResult.classList.add('visible');
-      applyResult.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+      const payload = partnerMode
+        ? {
+            type: 'partner',
+            organization: String(formData.get('organization') || '').trim().slice(0, 160),
+            contact: String(formData.get('contact') || '').trim().slice(0, 120),
+            email: String(formData.get('partnerEmail') || '').trim().slice(0, 160),
+            country: String(formData.get('partnerCountry') || '').trim().slice(0, 80),
+            documentsUrl: docsUrl.slice(0, 500),
+            partnership: String(formData.get('partnership') || '').trim().slice(0, 2000)
+          }
+        : {
+            type: 'student',
+            fullName: String(formData.get('fullName') || '').trim().slice(0, 120),
+            email: String(formData.get('email') || '').trim().slice(0, 160),
+            phone: [formData.get('phoneCode'), formData.get('phone')].map(v => String(v || '').trim()).filter(Boolean).join(' ').slice(0, 40),
+            country: String(formData.get('country') || '').trim().slice(0, 80),
+            degree: String(formData.get('degree') || '').trim(),
+            intake: String(formData.get('intake') || '').trim(),
+            major: String(formData.get('major') || '').trim().slice(0, 150),
+            shortlistedUniversities: shortlistedList,
+            documentsUrl: docsUrl.slice(0, 500),
+            goals: String(formData.get('goals') || '').trim().slice(0, 2000)
+          };
+
+      applySubmitBtn.disabled = true;
+      applySubmitBtn.textContent = 'Submitting…';
+      try {
+        if (!window.__submitChimwemweApplication) throw new Error('Submission service unavailable');
+        const refId = await window.__submitChimwemweApplication(payload);
+        applyResultTitle.textContent = 'Application submitted ✓';
+        applyResultCopy.textContent = `Saved securely to Chimwemwe Connect (Reference ID: ${refId}). Keep a copy of your summary below for your records.`;
+        document.getElementById('apply-summary').textContent = `Reference ID: ${refId}\n\n${summary}`;
+      } catch (err) {
+        console.error('Application submission error:', err);
+        applyResultTitle.textContent = 'Could not reach server — summary ready to copy';
+        applyResultCopy.textContent = 'Please check your connection or copy the summary below and share it with Chimwemwe Connect directly.';
+        document.getElementById('apply-summary').textContent = summary;
+      } finally {
+        applySubmitBtn.disabled = false;
+        applySubmitBtn.innerHTML = 'Submit Application <span aria-hidden="true">↗</span>';
+        applyResult.classList.add('visible');
+        applyResult.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
     });
     document.getElementById('copy-summary').addEventListener('click', async event => {
       const btn = event.currentTarget;
       try { await navigator.clipboard.writeText(document.getElementById('apply-summary').textContent); btn.textContent = 'Copied ✓'; }
       catch { btn.textContent = 'Select and copy the summary above'; }
     });
+  </script>
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js';
+    import { getFirestore, collection, addDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js';
+
+    const firebaseConfig = {
+      apiKey: 'AIzaSyDlfNR1wJELzEeqX2rFZfDxOM-Fi2kM4Vg',
+      authDomain: 'chimwemwe-connect-e9ac7.firebaseapp.com',
+      projectId: 'chimwemwe-connect-e9ac7',
+      storageBucket: 'chimwemwe-connect-e9ac7.firebasestorage.app',
+      messagingSenderId: '639654311859',
+      appId: '1:639654311859:web:66608f3d7c303a0b3cfdc6',
+      measurementId: 'G-4DYVR2LR8F'
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    window.__submitChimwemweApplication = async (payload) => {
+      const docRef = await addDoc(collection(db, 'applications'), {
+        ...payload,
+        createdAt: serverTimestamp()
+      });
+      return docRef.id;
+    };
   </script>
 </body>
 </html>

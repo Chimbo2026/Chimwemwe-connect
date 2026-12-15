@@ -1,0 +1,193 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// This security rules file assumes the following data structures:
+//
+// Collection: applications
+// Document ID: auto-generated applicationId
+// Access: Public write-only intake (create only). No client read, update, or
+//         delete access so applicant PII is never exposed to clients; entries
+//         are reviewed exclusively via the Firebase Console or Admin SDK.
+//
+// Variant 1 — Student Enquiry (type == 'student'):
+// Fields (all required; exact key whitelist):
+//   - type: string (required, must equal 'student')
+//   - createdAt: timestamp (required, must equal request.time / serverTimestamp())
+//   - fullName: string (required, 1..120 chars)
+//   - email: string (required, 3..160 chars, valid email format)
+//   - phone: string (required, 0..40 chars)
+//   - country: string (required, 1..80 chars)
+//   - degree: string (required, one of ["Bachelor's", "Master's", "PhD", "Language study"])
+//   - intake: string (required, one of ["2027", "2028", "Not sure yet"])
+//   - major: string (required, 0..150 chars)
+//   - shortlistedUniversities: list<string> (required, 0..3 items, each 1..160 chars)
+//   - documentsUrl: string (required, 0..500 chars; if non-empty must match ^https://.+)
+//   - goals: string (required, 0..2000 chars)
+//
+// Variant 2 — Partner Enquiry (type == 'partner'):
+// Fields (all required; exact key whitelist):
+//   - type: string (required, must equal 'partner')
+//   - createdAt: timestamp (required, must equal request.time / serverTimestamp())
+//   - organization: string (required, 1..160 chars)
+//   - contact: string (required, 1..120 chars)
+//   - email: string (required, 3..160 chars, valid email format)
+//   - country: string (required, 1..80 chars)
+//   - documentsUrl: string (required, 0..500 chars; if non-empty must match ^https://.+)
+//   - partnership: string (required, 0..2000 chars)
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Check if the user is authenticated (reserved for future admin/user rules)
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Check if the authenticated user owns the resource
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Validate that all required fields exist on the incoming document
+    function hasRequiredFields(data, fields) {
+      return data.keys().hasAll(fields);
+    }
+
+    // Validate that the incoming document contains only allowed fields
+    function hasOnlyAllowedFields(data, fields) {
+      return data.keys().hasOnly(fields);
+    }
+
+    // Validate that a field is a string within [minLen, maxLen]
+    function validStringLength(value, minLen, maxLen) {
+      return value is string &&
+        value.size() >= minLen &&
+        value.size() <= maxLen;
+    }
+
+    // Validate basic email format and length bounds
+    function isValidEmail(email) {
+      return validStringLength(email, 3, 160) &&
+        email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
+    }
+
+    // Validate optional HTTPS URL (empty string or valid https:// URL up to maxLen)
+    function isValidOptionalHttpsUrl(url, maxLen) {
+      return url is string &&
+        url.size() <= maxLen &&
+        (url.size() == 0 || url.matches("^https://.+"));
+    }
+
+    // Validate a single university shortlist entry (prevents oversized/non-string items)
+    function isValidUniversityEntry(item) {
+      return validStringLength(item, 1, 160);
+    }
+
+    // Validate shortlistedUniversities list (0..3 bounded string items)
+    function isValidShortlist(items) {
+      return items is list &&
+        items.size() <= 3 &&
+        (items.size() < 1 || isValidUniversityEntry(items[0])) &&
+        (items.size() < 2 || isValidUniversityEntry(items[1])) &&
+        (items.size() < 3 || isValidUniversityEntry(items[2]));
+    }
+
+    // ===============================================================
+    // Domain Validators
+    // ===============================================================
+
+    function isValidStudentApplication(data) {
+      let allowedFields = [
+        'type',
+        'createdAt',
+        'fullName',
+        'email',
+        'phone',
+        'country',
+        'degree',
+        'intake',
+        'major',
+        'shortlistedUniversities',
+        'documentsUrl',
+        'goals'
+      ];
+
+      return hasOnlyAllowedFields(data, allowedFields) &&
+        hasRequiredFields(data, allowedFields) &&
+        data.type == 'student' &&
+        data.createdAt is timestamp &&
+        data.createdAt == request.time &&
+        validStringLength(data.fullName, 1, 120) &&
+        isValidEmail(data.email) &&
+        validStringLength(data.phone, 0, 40) &&
+        validStringLength(data.country, 1, 80) &&
+        data.degree is string &&
+        data.degree in ["Bachelor's", "Master's", "PhD", "Language study"] &&
+        data.intake is string &&
+        data.intake in ["2027", "2028", "Not sure yet"] &&
+        validStringLength(data.major, 0, 150) &&
+        isValidShortlist(data.shortlistedUniversities) &&
+        isValidOptionalHttpsUrl(data.documentsUrl, 500) &&
+        validStringLength(data.goals, 0, 2000);
+    }
+
+    function isValidPartnerApplication(data) {
+      let allowedFields = [
+        'type',
+        'createdAt',
+        'organization',
+        'contact',
+        'email',
+        'country',
+        'documentsUrl',
+        'partnership'
+      ];
+
+      return hasOnlyAllowedFields(data, allowedFields) &&
+        hasRequiredFields(data, allowedFields) &&
+        data.type == 'partner' &&
+        data.createdAt is timestamp &&
+        data.createdAt == request.time &&
+        validStringLength(data.organization, 1, 160) &&
+        validStringLength(data.contact, 1, 120) &&
+        isValidEmail(data.email) &&
+        validStringLength(data.country, 1, 80) &&
+        isValidOptionalHttpsUrl(data.documentsUrl, 500) &&
+        validStringLength(data.partnership, 0, 2000);
+    }
+
+    function isValidApplication(data) {
+      return data is map &&
+        'type' in data &&
+        (
+          (data.type == 'student' && isValidStudentApplication(data)) ||
+          (data.type == 'partner' && isValidPartnerApplication(data))
+        );
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // Public admissions and partnership enquiry intake (create-only).
+    // Applicant PII (email, phone, document links) is never client-readable.
+    match /applications/{applicationId} {
+      allow create: if isValidApplication(request.resource.data);
+      allow read, update, delete: if false;
+    }
+
+    // Default deny for all other collections and subcollections
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
