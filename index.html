@@ -323,6 +323,15 @@
     .apply-result a.result-btn.wa-btn:hover { background:#155548; }
     .upload-inline { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding:12px 14px; border:1px dashed #9dbca9; border-radius:12px; background:#f3f9f5; font-size:.77rem; color:var(--muted); }
     .upload-inline strong { display:block; color:var(--ink); font-size:.8rem; }
+    .file-drop { display:grid; gap:6px; padding:13px 14px; border:1.5px dashed #b6c8bd; border-radius:12px; background:#f8fbf9; transition:border-color .15s, background .15s; }
+    .file-drop:hover { border-color:var(--green); background:#eff7f2; }
+    .file-drop input[type="file"] { min-height:auto; padding:6px 0; border:0; background:transparent; box-shadow:none; font-size:.8rem; }
+    .file-meta { color:var(--green); font-size:.74rem; font-weight:650; }
+    .upload-progress { display:none; margin-top:14px; }
+    .upload-progress.visible { display:block; }
+    .upload-progress-text { display:flex; justify-content:space-between; font-size:.76rem; font-weight:700; color:var(--green); margin-bottom:6px; }
+    .upload-error { display:none; margin-top:12px; padding:11px 14px; border:1px solid #e6b29e; border-radius:12px; background:#fdf3ef; color:#8f3216; font-size:.78rem; font-weight:600; }
+    .upload-error.visible { display:block; }
     .docs-cta-row { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
     .wa-float { position:fixed; right:20px; bottom:20px; z-index:20; display:inline-flex; align-items:center; gap:8px; padding:12px 18px; border-radius:999px; background:#1e695b; color:white!important; text-decoration:none; font:700 .8rem var(--sans); box-shadow:0 12px 30px #102c3638; transition:transform .18s, background .18s; }
     .wa-float:hover { transform:translateY(-2px); background:#155548; }
@@ -730,7 +739,7 @@ Kind regards,
     </section>
     <section id="documents">
       <div class="wrap docs-grid">
-        <div class="docs-intro"><div class="eyebrow">Get organized</div><h2>Your application checklist.</h2><p>Use this checklist to prepare your application. Your progress is saved automatically in this browser; confirm the final requirements with your target program.</p><div class="progress-wrap"><div class="progress-label"><span>Checklist progress</span><span class="progress-actions"><span id="progress-text">0 of 10 ready</span><button class="reset-checklist" id="reset-checklist" type="button" hidden>Reset</button></span></div><div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div><div class="docs-cta-row"><a class="button" href="https://forms.gle/z6E8Y4WydJBi96uT7" target="_blank" rel="noopener">Upload Documents (PDF) <span aria-hidden="true">&nbsp;↗</span></a><button class="button secondary" type="button" id="print-plan-docs">Print / Save PDF Checklist</button></div></div></div>
+        <div class="docs-intro"><div class="eyebrow">Get organized</div><h2>Your application checklist.</h2><p>Use this checklist to prepare your application. Your progress is saved automatically in this browser; confirm the final requirements with your target program.</p><div class="progress-wrap"><div class="progress-label"><span>Checklist progress</span><span class="progress-actions"><span id="progress-text">0 of 10 ready</span><button class="reset-checklist" id="reset-checklist" type="button" hidden>Reset</button></span></div><div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div><div class="docs-cta-row"><button class="button js-upload-open" type="button">Upload Documents (PDF) <span aria-hidden="true">&nbsp;↑</span></button><button class="button secondary" type="button" id="print-plan-docs">Print / Save PDF Checklist</button></div></div></div>
         <div class="checklist" id="checklist">
           <div class="check"><input id="doc-passport" type="checkbox"><div class="check-copy"><label for="doc-passport"><strong>1. Passport</strong></label><small>Copy of your valid passport.</small></div></div>
           <div class="check"><input id="doc-academic" type="checkbox"><div class="check-copy"><label for="doc-academic"><strong>2. Academic Certificates and Transcripts</strong></label><small>Prepare your highest qualification and academic record, with certified translations if required.</small></div></div>
@@ -871,7 +880,7 @@ Kind regards,
           <label class="apply-field">Target degree level<select name="degree" required><option value="">Select degree level</option><option>Bachelor's</option><option>Master's</option><option>PhD</option><option>Language study</option></select></label>
           <label class="apply-field">Target intake<select name="intake" required><option value="">Select intake</option><option>2027</option><option>2028</option><option>Not sure yet</option></select></label>
           <label class="apply-field wide">Preferred Field / Major<input name="major" placeholder="Artificial Intelligence"></label>
-          <div class="apply-field wide"><div class="upload-inline"><div><strong>Have your PDFs or photos ready?</strong>Upload Passport, Transcripts, Medical Form &amp; CV directly via our secure Google Form.</div><a class="button secondary" href="https://forms.gle/z6E8Y4WydJBi96uT7" target="_blank" rel="noopener">Upload PDFs <span aria-hidden="true">&nbsp;↗</span></a></div></div>
+          <div class="apply-field wide"><div class="upload-inline"><div><strong>Have your PDFs or photos ready?</strong>Upload Passport, Transcripts, Medical Form &amp; CV right here—no sign-in required.</div><button class="button secondary js-upload-open" type="button">Upload PDFs <span aria-hidden="true">&nbsp;↑</span></button></div></div>
           <label class="apply-field wide">Or paste a Documents Folder Link (optional)<input name="documentsUrl" type="url" placeholder="https://drive.google.com/drive/folders/..." pattern="https://.*"></label>
           <label class="apply-field wide">Detailed Reason for Reaching Out<textarea name="goals" placeholder="Tell us about your goals, background and any questions you have."></textarea></label>
         </div>
@@ -885,11 +894,47 @@ Kind regards,
         </div>
         <div class="apply-footer"><p class="apply-privacy">Your enquiry and optional documents link are saved securely to Chimwemwe Connect admissions. Never include passwords or bank details.</p><button class="button" id="apply-submit-btn" type="submit">Submit Application <span aria-hidden="true">↗</span></button></div>
       </form>
-      <div class="apply-result" id="apply-result" role="status" aria-live="polite"><h3 id="apply-result-title">Application submitted</h3><p id="apply-result-copy">Your enquiry has been received by Chimwemwe Connect. Send it on WhatsApp for a faster reply or upload your PDFs below.</p><pre id="apply-summary"></pre><div class="apply-result-actions"><a class="result-btn wa-btn" id="wa-send-summary" href="https://wa.me/8613123905978" target="_blank" rel="noopener">Send on WhatsApp ↗</a><a class="result-btn" href="https://forms.gle/z6E8Y4WydJBi96uT7" target="_blank" rel="noopener">Upload Documents (PDF) ↗</a><button type="button" id="copy-summary">Copy summary</button></div></div>
+      <div class="apply-result" id="apply-result" role="status" aria-live="polite"><h3 id="apply-result-title">Application submitted</h3><p id="apply-result-copy">Your enquiry has been received by Chimwemwe Connect. Send it on WhatsApp for a faster reply or upload your PDFs below.</p><pre id="apply-summary"></pre><div class="apply-result-actions"><a class="result-btn wa-btn" id="wa-send-summary" href="https://wa.me/8613123905978" target="_blank" rel="noopener">Send on WhatsApp ↗</a><button class="js-upload-open" type="button">Upload Documents (PDF) ↑</button><button type="button" id="copy-summary">Copy summary</button></div></div>
+    </div>
+  </dialog>
+  <dialog class="apply-dialog" id="upload-dialog" aria-labelledby="upload-title">
+    <div class="apply-shell">
+      <div class="apply-top"><div><h2 id="upload-title">Upload your documents</h2><p>Attach your PDFs, Word files or photos directly on Chimwemwe Connect. Files are stored privately—no sign-in required.</p></div><button class="dialog-close" id="upload-close" type="button" aria-label="Close document upload">×</button></div>
+      <form id="upload-form">
+        <div class="apply-fields">
+          <label class="apply-field">Full Name<input name="studentName" autocomplete="name" placeholder="Chimwemwe Mtonga" required></label>
+          <label class="apply-field">WhatsApp / Email<input name="studentContact" placeholder="+260 977 000 000 or you@email.com" required></label>
+          <label class="apply-field wide">Target University &amp; Major (optional)<input name="studentTarget" placeholder="e.g. Hangzhou Dianzi University — Computer Science"></label>
+          <div class="apply-field wide">
+            <span>Passport Copy (PDF / JPG / PNG · max 15 MB)</span>
+            <div class="file-drop"><input type="file" id="file-passport" accept=".pdf,.jpg,.jpeg,.png,.webp"><span class="file-meta" id="meta-passport"></span></div>
+          </div>
+          <div class="apply-field wide">
+            <span>Academic Certificates &amp; Transcripts (up to 5 files · max 15 MB each)</span>
+            <div class="file-drop"><input type="file" id="file-transcripts" accept=".pdf,.jpg,.jpeg,.png,.webp,.doc,.docx" multiple><span class="file-meta" id="meta-transcripts"></span></div>
+          </div>
+          <div class="apply-field wide">
+            <span>Medical Form, Resume &amp; Other Documents (up to 5 files · max 15 MB each)</span>
+            <div class="file-drop"><input type="file" id="file-other" accept=".pdf,.jpg,.jpeg,.png,.webp,.doc,.docx" multiple><span class="file-meta" id="meta-other"></span></div>
+          </div>
+        </div>
+        <div class="upload-progress" id="upload-progress">
+          <div class="upload-progress-text"><span id="upload-progress-label">Uploading files…</span><span id="upload-progress-pct">0%</span></div>
+          <div class="progress-track"><div class="progress-fill" id="upload-progress-fill"></div></div>
+        </div>
+        <div class="upload-error" id="upload-error" role="alert"></div>
+        <div class="apply-footer"><p class="apply-privacy">Upload whatever you have ready today—you can always return later to upload remaining files.</p><button class="button" id="upload-submit-btn" type="submit">Upload Documents <span aria-hidden="true">↑</span></button></div>
+      </form>
+      <div class="apply-result" id="upload-result" role="status" aria-live="polite">
+        <h3>Documents uploaded ✓</h3>
+        <p id="upload-result-copy">Your files have been saved privately to Chimwemwe Connect.</p>
+        <pre id="upload-summary"></pre>
+        <div class="apply-result-actions"><a class="result-btn wa-btn" id="wa-confirm-upload" href="https://wa.me/8613123905978" target="_blank" rel="noopener">Confirm on WhatsApp ↗</a><button type="button" id="upload-more-btn">Upload more files</button></div>
+      </div>
     </div>
   </dialog>
   <a class="wa-float" href="https://wa.me/8613123905978?text=Hello%20Chimwemwe%20Connect%2C%20I%20would%20like%20guidance%20on%20applying%20to%20a%20university%20in%20China." target="_blank" rel="noopener" aria-label="Chat with Chimwemwe Connect on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.94 9.94 0 0 0-8.6 14.92L2 22l5.22-1.37A9.94 9.94 0 1 0 12.04 2Zm5.8 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.14-.96-.32-1.65-.62-2.9-1.25-4.79-4.18-4.94-4.38-.14-.2-1.18-1.57-1.18-2.99 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .9 2.15.07.14.12.31.02.5-.1.2-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.2.72-.84.91-1.13.2-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.38Z"/></svg><span>WhatsApp</span></a>
-  <footer><div class="wrap"><span>CHIMWEMWE CONNECT · UNIVERSITY ADMISSIONS</span><div class="footer-links"><a href="https://wa.me/8613123905978" target="_blank" rel="noopener">WhatsApp: +86 131 2390 5978</a><a href="https://forms.gle/z6E8Y4WydJBi96uT7" target="_blank" rel="noopener">Upload Documents ↗</a><a href="#home">Back to top ↑</a></div><span>Study in China · Admissions &amp; Scholarship Guidance</span></div></footer>
+  <footer><div class="wrap"><span>CHIMWEMWE CONNECT · UNIVERSITY ADMISSIONS</span><div class="footer-links"><a href="https://wa.me/8613123905978" target="_blank" rel="noopener">WhatsApp: +86 131 2390 5978</a><button type="button" class="js-upload-open" style="padding:0;border:0;background:transparent;color:#c7dece;font:inherit;cursor:pointer">Upload Documents ↑</button><a href="#home">Back to top ↑</a></div><span>Study in China · Admissions &amp; Scholarship Guidance</span></div></footer>
   <script>
     const STORAGE_KEYS = { checklist: 'chimwemwe_checklist_v1', shortlist: 'chimwemwe_shortlist_v1' };
     function readStorage(key) { try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch { return []; } }
@@ -1272,6 +1317,142 @@ Kind regards,
       const btn = event.currentTarget;
       try { await navigator.clipboard.writeText(document.getElementById('apply-summary').textContent); btn.textContent = 'Copied ✓'; }
       catch { btn.textContent = 'Select and copy the summary above'; }
+    });
+
+    const SUPABASE_URL = 'https://lcflqjgktysimyzbofsd.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxjZmxxamdrdHlzaW15emJvZnNkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTczMjg4OTQsImV4cCI6MjExMjkwNDg5NH0.-d9Wzk6utC9vQbE6s_E7nJf3GjAMa7m2xiejjyFZl-k';
+    const SUPABASE_BUCKET = 'student-documents';
+    const MAX_FILE_BYTES = 15 * 1024 * 1024;
+    const uploadDialog = document.getElementById('upload-dialog');
+    const uploadForm = document.getElementById('upload-form');
+    const uploadProgress = document.getElementById('upload-progress');
+    const uploadProgressLabel = document.getElementById('upload-progress-label');
+    const uploadProgressPct = document.getElementById('upload-progress-pct');
+    const uploadProgressFill = document.getElementById('upload-progress-fill');
+    const uploadError = document.getElementById('upload-error');
+    const uploadResult = document.getElementById('upload-result');
+    const uploadSubmitBtn = document.getElementById('upload-submit-btn');
+    const fileInputs = [
+      { id: 'file-passport', meta: 'meta-passport', prefix: 'passport', max: 1 },
+      { id: 'file-transcripts', meta: 'meta-transcripts', prefix: 'transcripts', max: 5 },
+      { id: 'file-other', meta: 'meta-other', prefix: 'other', max: 5 }
+    ];
+    fileInputs.forEach(cfg => {
+      const input = document.getElementById(cfg.id);
+      const meta = document.getElementById(cfg.meta);
+      input.addEventListener('change', () => {
+        const files = [...input.files];
+        if (!files.length) { meta.textContent = ''; return; }
+        meta.textContent = files.map(f => `${f.name} (${(f.size / 1048576).toFixed(2)} MB)`).join(' · ');
+      });
+    });
+    document.querySelectorAll('.js-upload-open').forEach(btn => btn.addEventListener('click', () => {
+      if (applyDialog.open) applyDialog.close();
+      const nameVal = applyForm.querySelector('[name="fullName"]')?.value?.trim();
+      const contactVal = applyForm.querySelector('[name="email"]')?.value?.trim();
+      if (nameVal && !uploadForm.querySelector('[name="studentName"]').value) uploadForm.querySelector('[name="studentName"]').value = nameVal;
+      if (contactVal && !uploadForm.querySelector('[name="studentContact"]').value) uploadForm.querySelector('[name="studentContact"]').value = contactVal;
+      uploadError.classList.remove('visible');
+      uploadDialog.showModal();
+    }));
+    document.getElementById('upload-close').addEventListener('click', () => uploadDialog.close());
+    uploadDialog.addEventListener('click', event => { if (event.target === uploadDialog) uploadDialog.close(); });
+    document.getElementById('upload-more-btn').addEventListener('click', () => {
+      fileInputs.forEach(cfg => { document.getElementById(cfg.id).value = ''; document.getElementById(cfg.meta).textContent = ''; });
+      uploadResult.classList.remove('visible');
+      uploadProgress.classList.remove('visible');
+    });
+    function slugify(str) {
+      return String(str || 'student').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'student';
+    }
+    uploadForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      uploadError.classList.remove('visible');
+      uploadResult.classList.remove('visible');
+      const fd = new FormData(uploadForm);
+      const studentName = String(fd.get('studentName') || '').trim();
+      const studentContact = String(fd.get('studentContact') || '').trim();
+      const studentTarget = String(fd.get('studentTarget') || '').trim();
+      const queue = [];
+      for (const cfg of fileInputs) {
+        const files = [...document.getElementById(cfg.id).files];
+        if (files.length > cfg.max) {
+          uploadError.textContent = `Please select at most ${cfg.max} file(s) for ${cfg.prefix}.`;
+          uploadError.classList.add('visible');
+          return;
+        }
+        for (const file of files) {
+          if (file.size > MAX_FILE_BYTES) {
+            uploadError.textContent = `"${file.name}" is larger than 15 MB. Please compress it and try again.`;
+            uploadError.classList.add('visible');
+            return;
+          }
+          queue.push({ prefix: cfg.prefix, file });
+        }
+      }
+      if (queue.length === 0) {
+        uploadError.textContent = 'Please select at least one PDF, Word file, or photo to upload.';
+        uploadError.classList.add('visible');
+        return;
+      }
+      const dateTag = new Date().toISOString().slice(0, 10);
+      const shortId = Math.random().toString(36).slice(2, 8);
+      const folder = `${dateTag}_${slugify(studentName)}_${shortId}`;
+      uploadSubmitBtn.disabled = true;
+      uploadSubmitBtn.textContent = 'Uploading…';
+      uploadProgress.classList.add('visible');
+      uploadProgressFill.style.width = '5%';
+      uploadProgressPct.textContent = '0%';
+      const uploadedNames = [];
+      try {
+        for (let i = 0; i < queue.length; i++) {
+          const { prefix, file } = queue[i];
+          const safeFile = file.name.replace(/[^a-zA-Z0-9._-]+/g, '_');
+          const objectPath = `${folder}/${prefix}_${safeFile}`;
+          uploadProgressLabel.textContent = `Uploading ${i + 1} of ${queue.length}: ${file.name}`;
+          const encodedPath = objectPath.split('/').map(encodeURIComponent).join('/');
+          const res = await fetch(`${SUPABASE_URL}/storage/v1/object/${SUPABASE_BUCKET}/${encodedPath}`, {
+            method: 'POST',
+            headers: {
+              apikey: SUPABASE_ANON_KEY,
+              Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+              'x-upsert': 'false',
+              'Content-Type': file.type || 'application/octet-stream'
+            },
+            body: file
+          });
+          if (!res.ok) {
+            const errText = await res.text().catch(() => '');
+            throw new Error(`Upload failed for ${file.name} (${res.status}): ${errText}`);
+          }
+          uploadedNames.push(`${prefix}: ${file.name}`);
+          const pct = Math.round(((i + 1) / queue.length) * 100);
+          uploadProgressFill.style.width = `${pct}%`;
+          uploadProgressPct.textContent = `${pct}%`;
+        }
+        const summary = [
+          'Chimwemwe Connect — Documents Uploaded',
+          '',
+          `Name: ${studentName}`,
+          `Contact: ${studentContact}`,
+          studentTarget ? `Target: ${studentTarget}` : '',
+          `Folder Ref: ${folder}`,
+          `Files (${uploadedNames.length}):`,
+          ...uploadedNames.map(n => `• ${n}`)
+        ].filter(Boolean).join('\n');
+        document.getElementById('upload-result-copy').textContent = `${uploadedNames.length} ${uploadedNames.length === 1 ? 'file' : 'files'} saved privately under folder "${folder}". Tap below to notify us on WhatsApp.`;
+        document.getElementById('upload-summary').textContent = summary;
+        document.getElementById('wa-confirm-upload').href = `https://wa.me/8613123905978?text=${encodeURIComponent(summary)}`;
+        uploadResult.classList.add('visible');
+        uploadResult.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      } catch (err) {
+        console.error('Document upload error:', err);
+        uploadError.textContent = 'Upload could not complete. Please check your internet connection and try again, or send your files on WhatsApp (+86 131 2390 5978).';
+        uploadError.classList.add('visible');
+      } finally {
+        uploadSubmitBtn.disabled = false;
+        uploadSubmitBtn.innerHTML = 'Upload Documents <span aria-hidden="true">↑</span>';
+      }
     });
   </script>
   <script type="module">
