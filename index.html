@@ -9,7 +9,9 @@
   <meta property="og:description" content="Explore undergraduate, master's and PhD opportunities in China, compare scholarship costs, and prepare your application documents.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://chimwemwe-connect-e9ac7.web.app/">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://chimwemwe-connect-e9ac7.web.app/assets/og-share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://chimwemwe-connect-e9ac7.web.app/assets/og-share.jpg">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%231e695b' d='M32 4a28 28 0 1 1 0 56H12a8 8 0 0 1-8-8V32A28 28 0 0 1 32 4Z'/%3E%3Ctext x='32' y='43' text-anchor='middle' fill='%23fffefa' font-family='Georgia,serif' font-size='32'%3E%E4%B8%AD%3C/text%3E%3C/svg%3E">
   <title>Chimwemwe Connect | University Admissions</title>
   <style>
@@ -185,6 +187,36 @@
     .faq-item details[open] > summary:after { content:"−"; }
     .faq-body { padding:0 22px 20px; border-top:1px solid #e9ede8; }
     .faq-body p { margin:14px 0 0; color:var(--muted); font-size:.84rem; }
+    .calc-card { margin-top:26px; padding:26px; border:1px solid #b6c8bd; border-radius:18px; background:var(--white); }
+    .calc-grid { display:grid; grid-template-columns:1.1fr .9fr; gap:24px; align-items:start; margin-top:18px; }
+    .calc-inputs { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .calc-summary { padding:22px; border-radius:16px; background:var(--ink); color:white; }
+    .calc-summary small { display:block; color:#b9ddc9; font-size:.7rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; }
+    .calc-total { margin:8px 0 14px; font:500 clamp(1.9rem,3.4vw,2.5rem)/1.05 var(--serif); color:#f0b77c; }
+    .calc-breakdown { display:grid; gap:8px; margin:0; padding-top:12px; border-top:1px solid #ffffff29; font-size:.78rem; }
+    .calc-breakdown div { display:flex; justify-content:space-between; gap:12px; }
+    .calc-breakdown dt { color:#c3d4d4; }
+    .calc-breakdown dd { margin:0; font-weight:700; color:white; }
+    .calc-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
+    .grad-section { background:#f1f5ef; }
+    .grad-grid { display:grid; grid-template-columns:1.05fr .95fr; gap:22px; align-items:start; }
+    .grad-cards { display:grid; gap:14px; }
+    .grad-card { padding:22px 24px; border:1px solid var(--line); border-radius:16px; background:var(--white); }
+    .grad-card h3 { margin:10px 0 6px; font:500 1.38rem/1.15 var(--serif); }
+    .grad-card p { margin:0 0 10px; color:var(--muted); font-size:.82rem; }
+    .grad-card ul { margin:0; padding-left:18px; color:var(--muted); font-size:.8rem; }
+    .grad-card li+li { margin-top:4px; }
+    .template-box { padding:24px; border:1px solid #b6c8bd; border-radius:18px; background:var(--white); }
+    .template-box h3 { margin:10px 0 6px; font:500 1.45rem/1.15 var(--serif); }
+    .template-box p { margin:0 0 14px; color:var(--muted); font-size:.81rem; }
+    .template-box pre { margin:0 0 14px; padding:14px; border:1px solid var(--line); border-radius:12px; background:#f8faf7; white-space:pre-wrap; font:400 .76rem/1.55 var(--sans); color:var(--ink); }
+    .print-plan-btn { margin-top:16px; }
+    @media print {
+      .topline, header, .hero-actions, .hero-art, .majors-controls, .offer-controls, .offer-shortlist button, .matcher-card, .calc-actions, .cta, footer, .reset-checklist, .print-plan-btn, .download-link { display:none!important; }
+      body { background:white; color:#111; }
+      section { padding:22px 0; break-inside:avoid; }
+      details { open:true; }
+    }
     .offer-details-head { margin:48px 0 18px; }
     .offer-details-head h3 { margin:8px 0 0; font:500 1.8rem var(--serif); }
     .offer-compare-dialog { width:min(1000px,calc(100% - 28px)); max-width:none; max-height:calc(100dvh - 28px); padding:0; border:1px solid var(--line); border-radius:20px; background:var(--white); color:var(--ink); box-shadow:0 28px 90px #102c3640; }
@@ -333,7 +365,7 @@
       .section-head p { margin-top:15px; }
       .deadline-main { min-height:255px; padding:25px; }
       .deadline-main h3 { font-size:2.2rem; }
-      .scholarship-grid,.offer-grid,.offer-compare-grid,.city-grid,.packages-grid,.matcher-controls,.matcher-results { grid-template-columns:1fr; }
+      .scholarship-grid,.offer-grid,.offer-compare-grid,.city-grid,.packages-grid,.matcher-controls,.matcher-results,.calc-grid,.calc-inputs,.grad-grid { grid-template-columns:1fr; }
       .matcher-head { display:block; }
       .matcher-head p { margin-top:8px; }
       .city-costs { grid-template-columns:1fr; }
@@ -380,7 +412,7 @@
           <p class="hero-note">Start early. Some programs and supervisors may stop reviewing applications once places are filled.</p>
         </div>
         <div class="hero-art" role="img" aria-label="Illustration of a university building among green hills">
-          <div class="art-building"></div><div class="round-card"><small>First round</small><strong>Dec 15</strong><span>Recommended deadline</span></div><div class="art-caption">A new perspective begins here.</div>
+          <div class="art-building"></div><div class="round-card"><small id="hero-round-label">First round</small><strong id="hero-round-date">Dec 15</strong><span id="hero-round-note">Recommended deadline</span></div><div class="art-caption">A new perspective begins here.</div>
         </div>
       </div>
     </section>
@@ -528,6 +560,45 @@
           </tbody></table></div><p class="fineprint" id="offer-currency-note" style="padding:0 18px 16px;margin:14px 0 0">Estimates include tuition after the listed award and accommodation where available. Application fees, insurance and other compulsory charges may be extra. Awards are conditional.</p>
         </div>
         <div class="offer-shortlist"><div><h3>Your shortlist</h3><p>Select up to three universities to compare scholarship and cost details side by side.</p></div><button class="button" id="compare-offers" type="button" disabled>Compare selected</button></div>
+        <div class="calc-card" id="calculator">
+          <div class="matcher-head"><div><div class="eyebrow">Year-1 budget estimator</div><h3>Estimate your full first-year cost.</h3></div><p>Combine tuition after scholarship, dorm, compulsory fees and monthly living expenses in RMB, USD or ZMW.</p></div>
+          <div class="calc-grid">
+            <div class="calc-inputs">
+              <label class="matcher-field">University
+                <select id="calc-university"></select>
+              </label>
+              <label class="matcher-field">Scholarship tier
+                <select id="calc-tier"></select>
+              </label>
+              <label class="matcher-field">Monthly living style
+                <select id="calc-living">
+                  <option value="1500">Frugal student (¥1,500/mo)</option>
+                  <option value="2000" selected>Balanced campus life (¥2,000/mo)</option>
+                  <option value="2800">Comfortable (¥2,800/mo)</option>
+                </select>
+              </label>
+              <label class="matcher-field">Months in China (Year 1)
+                <select id="calc-months">
+                  <option value="10" selected>10 months (academic year)</option>
+                  <option value="12">12 months (full year)</option>
+                </select>
+              </label>
+            </div>
+            <div class="calc-summary" aria-live="polite">
+              <small id="calc-summary-label">Estimated Year-1 total</small>
+              <div class="calc-total" id="calc-total">¥0</div>
+              <dl class="calc-breakdown">
+                <div><dt>Tuition after scholarship</dt><dd id="calc-tuition">¥0</dd></div>
+                <div><dt>Campus dormitory (est.)</dt><dd id="calc-dorm">¥0</dd></div>
+                <div><dt>Compulsory fees (app, insurance, visa/med)</dt><dd id="calc-fees">¥0</dd></div>
+                <div><dt>Living expenses</dt><dd id="calc-living-total">¥0</dd></div>
+              </dl>
+              <div class="calc-actions">
+                <button class="button secondary" style="color:white!important;border-color:#ffffff4d" type="button" id="print-plan-calc">Print / Save PDF Plan</button>
+              </div>
+            </div>
+          </div>
+        </div>
         <div class="offer-details-head"><div class="eyebrow">Full offer details</div><h3>Scholarship conditions and additional charges</h3></div>
         <div class="offer-grid">
           <article class="offer-card" id="offer-hdu"><details>
@@ -567,7 +638,7 @@
       <div class="wrap">
         <div class="section-head"><div><div class="eyebrow">Plan ahead</div><h2>Two rounds. One good reason to start early.</h2></div><p>Deadlines can vary by university and program. Check the current requirements for your target institution before submitting.</p></div>
         <div class="deadline-grid">
-          <article class="deadline-main"><div><div class="eyebrow">Recommended</div><h3>Apply in the first round if you can.</h3><p>Applying in the first round gives you the best chance for priority review and scholarship consideration. Some supervisors stop reviewing applications once places fill.</p></div><div class="date-stamp">ROUND 1 &nbsp; · &nbsp; DEC 15, 2026</div></article>
+          <article class="deadline-main"><div><div class="eyebrow" id="deadline-main-eyebrow">Recommended</div><h3 id="deadline-main-title">Apply in the first round if you can.</h3><p id="deadline-main-copy">Applying in the first round gives you the best chance for priority review and scholarship consideration. Some supervisors stop reviewing applications once places fill.</p></div><div class="date-stamp" id="deadline-main-stamp">ROUND 1 &nbsp; · &nbsp; DEC 15, 2026</div></article>
           <div class="deadline-side">
             <article class="date-card"><span>Round 1</span><strong>December 15, 2026</strong><p>Prepare your materials and submit before the deadline.</p></article>
             <article class="date-card"><span>Round 2</span><strong>Mid-January 2027</strong><p>A second application window may be available, depending on the program.</p></article>
@@ -586,6 +657,54 @@
         <p class="fineprint">Scholarship terms vary by award and year. Verify the latest benefits and eligibility directly with each university before applying.</p>
       </div>
     </section>
+    <section class="grad-section" id="graduate">
+      <div class="wrap">
+        <div class="section-head"><div><div class="eyebrow">Master's &amp; PhD admissions</div><h2>Graduate pathways &amp; supervisor outreach.</h2></div><p>Postgraduate admissions in China reward early planning—especially securing a supervisor's support and choosing the right CSC track.</p></div>
+        <div class="grad-grid">
+          <div class="grad-cards">
+            <article class="grad-card">
+              <span class="city-tag">CSC Type A · Embassy Track</span>
+              <h3>Apply via the Chinese Embassy in your country</h3>
+              <p>Handled through your home country's Chinese Embassy or Ministry of Education. Typically opens earlier (Nov–Feb) and allows listing up to 3 target universities.</p>
+              <ul>
+                <li>Full tuition, campus accommodation &amp; medical insurance</li>
+                <li>Standard CSC stipend: ¥3,000/mo (Master's) · ¥3,500/mo (PhD)</li>
+              </ul>
+            </article>
+            <article class="grad-card">
+              <span class="city-tag">CSC Type B · University Track</span>
+              <h3>Apply directly to a designated Chinese university</h3>
+              <p>Submit through the CSC portal using the university's agency number alongside the university's own online application portal.</p>
+              <ul>
+                <li>Stronger when paired with a Pre-Admission or Professor Acceptance Letter</li>
+                <li>Requires a clear 800–1,200 word Research Proposal / Study Plan</li>
+              </ul>
+            </article>
+          </div>
+          <div class="template-box">
+            <span class="city-tag">Free Template · Ready to Copy</span>
+            <h3>Professor Acceptance Letter Email</h3>
+            <p>Email 3–5 professors whose research matches yours before submitting a Master's or PhD application. Attach your 2-page CV and transcripts.</p>
+            <pre id="supervisor-template">Subject: Prospective [Master's / PhD] Applicant – [Your Major] (2027 Intake)
+
+Dear Professor [Last Name],
+
+My name is [Your Full Name] from [Your Country]. I hold a [Bachelor's / Master's] degree in [Your Degree] from [Your University] (GPA: [Your GPA]).
+
+I have read your recent work on [Specific Research Topic] and am very interested in joining your research group at [University Name] for the 2027 intake under the [CSC / University] Scholarship.
+
+I have attached my CV, academic transcripts, and a brief research proposal for your review. Would you be open to supervising me or issuing a provisional acceptance letter if my background aligns with your lab?
+
+Thank you very much for your time and consideration.
+
+Kind regards,
+[Your Full Name]
+[Email / WhatsApp]</pre>
+            <button class="button secondary" type="button" id="copy-supervisor-template">Copy Email Template</button>
+          </div>
+        </div>
+      </div>
+    </section>
     <section class="application-section" id="steps">
       <div class="wrap">
         <div class="section-head"><div><div class="eyebrow">The application journey</div><h2>Five steps from shortlist to departure.</h2></div><p>For master's and PhD applications, contact a potential supervisor in advance and request an acceptance letter where required.</p></div>
@@ -600,7 +719,7 @@
     </section>
     <section id="documents">
       <div class="wrap docs-grid">
-        <div class="docs-intro"><div class="eyebrow">Get organized</div><h2>Your application checklist.</h2><p>Use this checklist to prepare your application. Your progress is saved automatically in this browser; confirm the final requirements with your target program.</p><div class="progress-wrap"><div class="progress-label"><span>Checklist progress</span><span class="progress-actions"><span id="progress-text">0 of 10 ready</span><button class="reset-checklist" id="reset-checklist" type="button" hidden>Reset</button></span></div><div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div></div></div>
+        <div class="docs-intro"><div class="eyebrow">Get organized</div><h2>Your application checklist.</h2><p>Use this checklist to prepare your application. Your progress is saved automatically in this browser; confirm the final requirements with your target program.</p><div class="progress-wrap"><div class="progress-label"><span>Checklist progress</span><span class="progress-actions"><span id="progress-text">0 of 10 ready</span><button class="reset-checklist" id="reset-checklist" type="button" hidden>Reset</button></span></div><div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div><button class="button secondary print-plan-btn" type="button" id="print-plan-docs">Print / Save PDF Checklist</button></div></div>
         <div class="checklist" id="checklist">
           <div class="check"><input id="doc-passport" type="checkbox"><div class="check-copy"><label for="doc-passport"><strong>1. Passport</strong></label><small>Copy of your valid passport.</small></div></div>
           <div class="check"><input id="doc-academic" type="checkbox"><div class="check-copy"><label for="doc-academic"><strong>2. Academic Certificates and Transcripts</strong></label><small>Prepare your highest qualification and academic record, with certified translations if required.</small></div></div>
@@ -924,6 +1043,86 @@
     [matchField, matchBudget, matchScholarship, offerCurrency].forEach(el => el.addEventListener('change', updateMatcher));
     offerChecks.forEach(input => input.addEventListener('change', updateMatcher));
     updateMatcher();
+
+    const CALC_DATA = {
+      hdu: { name: 'Hangzhou Dianzi University', dorm: 5400, fees: 1900, tiers: [{ label: 'First Class SONIS (100% tuition + dorm)', tuition: 0, dorm: 0 }, { label: 'Second Class (100% tuition)', tuition: 0, dorm: 5400 }, { label: 'Self-funded estimate', tuition: 20000, dorm: 5400 }] },
+      hzcu: { name: 'Hangzhou City University', dorm: 3200, fees: 1900, tiers: [{ label: 'First Prize (100% tuition waiver)', tuition: 0, dorm: 3200 }, { label: 'Second Prize (70% tuition waiver)', tuition: 5400, dorm: 3200 }, { label: 'Self-funded estimate', tuition: 18000, dorm: 3200 }] },
+      zjsu: { name: 'Zhejiang Gongshang University', dorm: 3600, fees: 2300, tiers: [{ label: 'First Class (100% tuition waiver)', tuition: 0, dorm: 3600 }, { label: 'Second Class (70% tuition waiver)', tuition: 6000, dorm: 3600 }, { label: 'Third Class (40% tuition waiver)', tuition: 12000, dorm: 3600 }] },
+      zstu: { name: 'Zhejiang Sci-Tech University', dorm: 5400, fees: 2200, tiers: [{ label: '100% tuition waiver', tuition: 0, dorm: 5400 }, { label: '50% tuition reduction', tuition: 9000, dorm: 5400 }, { label: '20% tuition reduction', tuition: 14400, dorm: 5400 }] },
+      hznu: { name: 'Hangzhou Normal University', dorm: 7000, fees: 2300, tiers: [{ label: 'Zhejiang Gov Scholarship (¥20,000)', tuition: 2000, dorm: 7000 }, { label: 'Self-funded estimate', tuition: 20000, dorm: 7000 }] },
+      zafu: { name: 'Zhejiang A&F University', dorm: 8400, fees: 2714, tiers: [{ label: 'Conditional 50% tuition reduction', tuition: 10000, dorm: 8400 }, { label: 'Self-funded estimate', tuition: 20000, dorm: 8400 }] },
+      cuz: { name: 'Communication University of Zhejiang', dorm: 5400, fees: 2400, tiers: [{ label: 'English-taught (before scholarship)', tuition: 18000, dorm: 9000 }, { label: 'Chinese-taught (before scholarship)', tuition: 15000, dorm: 5400 }] }
+    };
+    const calcUni = document.getElementById('calc-university');
+    const calcTier = document.getElementById('calc-tier');
+    const calcLiving = document.getElementById('calc-living');
+    const calcMonths = document.getElementById('calc-months');
+    Object.entries(CALC_DATA).forEach(([id, info]) => {
+      const opt = document.createElement('option'); opt.value = id; opt.textContent = info.name; calcUni.append(opt);
+    });
+    function formatSingle(rmb, code) {
+      const cfg = CURRENCIES[code] || CURRENCIES.RMB;
+      return `${cfg.symbol}${Math.round(rmb * cfg.rate).toLocaleString('en-US')}`;
+    }
+    function syncCalcTiers() {
+      const uni = CALC_DATA[calcUni.value] || CALC_DATA.hdu;
+      calcTier.replaceChildren();
+      uni.tiers.forEach((tier, idx) => {
+        const opt = document.createElement('option'); opt.value = String(idx); opt.textContent = tier.label; calcTier.append(opt);
+      });
+      updateCalculator();
+    }
+    function updateCalculator() {
+      const uni = CALC_DATA[calcUni.value] || CALC_DATA.hdu;
+      const tier = uni.tiers[Number(calcTier.value)] || uni.tiers[0];
+      const living = Number(calcLiving.value) * Number(calcMonths.value);
+      const total = tier.tuition + tier.dorm + uni.fees + living;
+      const code = offerCurrency.value;
+      document.getElementById('calc-summary-label').textContent = `Estimated Year-1 total (${code})`;
+      document.getElementById('calc-total').textContent = formatSingle(total, code);
+      document.getElementById('calc-tuition').textContent = formatSingle(tier.tuition, code);
+      document.getElementById('calc-dorm').textContent = formatSingle(tier.dorm, code);
+      document.getElementById('calc-fees').textContent = formatSingle(uni.fees, code);
+      document.getElementById('calc-living-total').textContent = formatSingle(living, code);
+    }
+    calcUni.addEventListener('change', syncCalcTiers);
+    [calcTier, calcLiving, calcMonths, offerCurrency].forEach(el => el.addEventListener('change', updateCalculator));
+    syncCalcTiers();
+
+    (function syncDeadlineStatus() {
+      const now = new Date();
+      const round1End = new Date('2026-12-15T23:59:59+08:00');
+      const heroLabel = document.getElementById('hero-round-label');
+      const heroDate = document.getElementById('hero-round-date');
+      const heroNote = document.getElementById('hero-round-note');
+      const mainEyebrow = document.getElementById('deadline-main-eyebrow');
+      const mainTitle = document.getElementById('deadline-main-title');
+      const mainCopy = document.getElementById('deadline-main-copy');
+      const mainStamp = document.getElementById('deadline-main-stamp');
+      const diffDays = Math.ceil((round1End - now) / 86400000);
+      if (diffDays > 1) {
+        heroNote.textContent = `${diffDays} days left in Round 1`;
+      } else if (diffDays === 1 || diffDays === 0) {
+        heroNote.textContent = 'Closing today · Round 2 next';
+        mainEyebrow.textContent = 'Final day · Round 1';
+      } else {
+        heroLabel.textContent = 'Active window';
+        heroDate.textContent = 'Mid-Jan';
+        heroNote.textContent = 'Round 2 · 2027 intake';
+        mainEyebrow.textContent = 'Active window · Round 2';
+        mainTitle.textContent = 'Round 2 is your next target window.';
+        mainCopy.textContent = 'Round 1 closed on Dec 15, 2026. Prepare your documents now for Mid-January 2027 openings before remaining seats fill.';
+        mainStamp.textContent = 'ROUND 2 · MID-JAN 2027';
+      }
+    })();
+
+    document.getElementById('copy-supervisor-template').addEventListener('click', async event => {
+      try { await navigator.clipboard.writeText(document.getElementById('supervisor-template').textContent); event.currentTarget.textContent = 'Copied template ✓'; }
+      catch { event.currentTarget.textContent = 'Select and copy the template above'; }
+    });
+    ['print-plan-calc', 'print-plan-docs'].forEach(id => {
+      document.getElementById(id)?.addEventListener('click', () => window.print());
+    });
 
     const boxes = [...document.querySelectorAll('#checklist input[type="checkbox"]')];
     const progressText = document.getElementById('progress-text');
