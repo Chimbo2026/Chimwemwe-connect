@@ -1117,8 +1117,9 @@ Kind regards,
     })();
 
     document.getElementById('copy-supervisor-template').addEventListener('click', async event => {
-      try { await navigator.clipboard.writeText(document.getElementById('supervisor-template').textContent); event.currentTarget.textContent = 'Copied template ✓'; }
-      catch { event.currentTarget.textContent = 'Select and copy the template above'; }
+      const btn = event.currentTarget;
+      try { await navigator.clipboard.writeText(document.getElementById('supervisor-template').textContent); btn.textContent = 'Copied template ✓'; }
+      catch { btn.textContent = 'Select and copy the template above'; }
     });
     ['print-plan-calc', 'print-plan-docs'].forEach(id => {
       document.getElementById(id)?.addEventListener('click', () => window.print());
@@ -1205,8 +1206,9 @@ Kind regards,
       applyResult.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     });
     document.getElementById('copy-summary').addEventListener('click', async event => {
-      try { await navigator.clipboard.writeText(document.getElementById('apply-summary').textContent); event.currentTarget.textContent = 'Copied'; }
-      catch { event.currentTarget.textContent = 'Select and copy the summary above'; }
+      const btn = event.currentTarget;
+      try { await navigator.clipboard.writeText(document.getElementById('apply-summary').textContent); btn.textContent = 'Copied ✓'; }
+      catch { btn.textContent = 'Select and copy the summary above'; }
     });
   </script>
 </body>
