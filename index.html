@@ -212,7 +212,7 @@
     .template-box pre { margin:0 0 14px; padding:14px; border:1px solid var(--line); border-radius:12px; background:#f8faf7; white-space:pre-wrap; font:400 .76rem/1.55 var(--sans); color:var(--ink); }
     .print-plan-btn { margin-top:16px; }
     @media print {
-      .topline, header, .hero-actions, .hero-art, .majors-controls, .offer-controls, .offer-shortlist button, .matcher-card, .calc-actions, .cta, footer, .reset-checklist, .print-plan-btn, .download-link { display:none!important; }
+      .topline, header, .hero-actions, .hero-art, .majors-controls, .offer-controls, .offer-shortlist button, .matcher-card, .calc-actions, .cta, footer, .reset-checklist, .print-plan-btn, .docs-cta-row, .download-link, .wa-float { display:none!important; }
       body { background:white; color:#111; }
       section { padding:22px 0; break-inside:avoid; }
       details { open:true; }
@@ -317,10 +317,21 @@
     .apply-result h3 { margin:0 0 6px; font:500 1.3rem var(--serif); }
     .apply-result p { margin:0; color:var(--muted); font-size:.8rem; }
     .apply-result pre { max-height:190px; overflow:auto; margin:12px 0; white-space:pre-wrap; font:400 .78rem/1.5 var(--sans); }
-    .apply-result button { padding:8px 12px; border:1px solid #a8cbb9; border-radius:999px; background:white; color:var(--green); font:700 .75rem var(--sans); cursor:pointer; }
+    .apply-result-actions { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+    .apply-result button, .apply-result a.result-btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:9px 15px; border:1px solid #a8cbb9; border-radius:999px; background:white; color:var(--green); text-decoration:none; font:700 .76rem var(--sans); cursor:pointer; }
+    .apply-result a.result-btn.wa-btn { border-color:#1e695b; background:var(--green); color:white; }
+    .apply-result a.result-btn.wa-btn:hover { background:#155548; }
+    .upload-inline { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding:12px 14px; border:1px dashed #9dbca9; border-radius:12px; background:#f3f9f5; font-size:.77rem; color:var(--muted); }
+    .upload-inline strong { display:block; color:var(--ink); font-size:.8rem; }
+    .docs-cta-row { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
+    .wa-float { position:fixed; right:20px; bottom:20px; z-index:20; display:inline-flex; align-items:center; gap:8px; padding:12px 18px; border-radius:999px; background:#1e695b; color:white!important; text-decoration:none; font:700 .8rem var(--sans); box-shadow:0 12px 30px #102c3638; transition:transform .18s, background .18s; }
+    .wa-float:hover { transform:translateY(-2px); background:#155548; }
+    .wa-float svg { width:18px; height:18px; fill:currentColor; flex:none; }
     footer { padding:26px 0; background:var(--ink); color:#d9e6df; font-size:.75rem; }
-    footer .wrap { display:flex; justify-content:space-between; gap:20px; }
+    footer .wrap { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px; }
     footer a { color:#c7dece; text-decoration:none; }
+    footer a:hover { text-decoration:underline; }
+    .footer-links { display:flex; flex-wrap:wrap; gap:16px; }
     @media(max-width:900px) {
       .service-grid, .matcher-results { grid-template-columns:1fr 1fr; }
     }
@@ -719,7 +730,7 @@ Kind regards,
     </section>
     <section id="documents">
       <div class="wrap docs-grid">
-        <div class="docs-intro"><div class="eyebrow">Get organized</div><h2>Your application checklist.</h2><p>Use this checklist to prepare your application. Your progress is saved automatically in this browser; confirm the final requirements with your target program.</p><div class="progress-wrap"><div class="progress-label"><span>Checklist progress</span><span class="progress-actions"><span id="progress-text">0 of 10 ready</span><button class="reset-checklist" id="reset-checklist" type="button" hidden>Reset</button></span></div><div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div><button class="button secondary print-plan-btn" type="button" id="print-plan-docs">Print / Save PDF Checklist</button></div></div>
+        <div class="docs-intro"><div class="eyebrow">Get organized</div><h2>Your application checklist.</h2><p>Use this checklist to prepare your application. Your progress is saved automatically in this browser; confirm the final requirements with your target program.</p><div class="progress-wrap"><div class="progress-label"><span>Checklist progress</span><span class="progress-actions"><span id="progress-text">0 of 10 ready</span><button class="reset-checklist" id="reset-checklist" type="button" hidden>Reset</button></span></div><div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div><div class="docs-cta-row"><a class="button" href="https://forms.gle/z6E8Y4WydJBi96uT7" target="_blank" rel="noopener">Upload Documents (PDF) <span aria-hidden="true">&nbsp;↗</span></a><button class="button secondary" type="button" id="print-plan-docs">Print / Save PDF Checklist</button></div></div></div>
         <div class="checklist" id="checklist">
           <div class="check"><input id="doc-passport" type="checkbox"><div class="check-copy"><label for="doc-passport"><strong>1. Passport</strong></label><small>Copy of your valid passport.</small></div></div>
           <div class="check"><input id="doc-academic" type="checkbox"><div class="check-copy"><label for="doc-academic"><strong>2. Academic Certificates and Transcripts</strong></label><small>Prepare your highest qualification and academic record, with certified translations if required.</small></div></div>
@@ -860,7 +871,8 @@ Kind regards,
           <label class="apply-field">Target degree level<select name="degree" required><option value="">Select degree level</option><option>Bachelor's</option><option>Master's</option><option>PhD</option><option>Language study</option></select></label>
           <label class="apply-field">Target intake<select name="intake" required><option value="">Select intake</option><option>2027</option><option>2028</option><option>Not sure yet</option></select></label>
           <label class="apply-field wide">Preferred Field / Major<input name="major" placeholder="Artificial Intelligence"></label>
-          <label class="apply-field wide">Documents Folder Link (optional · Google Drive / OneDrive / Dropbox)<input name="documentsUrl" type="url" placeholder="https://drive.google.com/drive/folders/..." pattern="https://.*"><small style="font-weight:450;color:var(--muted);font-size:.72rem">Upload your passport, transcripts, Medical Form &amp; CV to a folder, set link sharing to "Anyone with the link can view", and paste the https:// link here.</small></label>
+          <div class="apply-field wide"><div class="upload-inline"><div><strong>Have your PDFs or photos ready?</strong>Upload Passport, Transcripts, Medical Form &amp; CV directly via our secure Google Form.</div><a class="button secondary" href="https://forms.gle/z6E8Y4WydJBi96uT7" target="_blank" rel="noopener">Upload PDFs <span aria-hidden="true">&nbsp;↗</span></a></div></div>
+          <label class="apply-field wide">Or paste a Documents Folder Link (optional)<input name="documentsUrl" type="url" placeholder="https://drive.google.com/drive/folders/..." pattern="https://.*"></label>
           <label class="apply-field wide">Detailed Reason for Reaching Out<textarea name="goals" placeholder="Tell us about your goals, background and any questions you have."></textarea></label>
         </div>
         <div class="apply-fields" id="partner-fields" hidden>
@@ -873,10 +885,11 @@ Kind regards,
         </div>
         <div class="apply-footer"><p class="apply-privacy">Your enquiry and optional documents link are saved securely to Chimwemwe Connect admissions. Never include passwords or bank details.</p><button class="button" id="apply-submit-btn" type="submit">Submit Application <span aria-hidden="true">↗</span></button></div>
       </form>
-      <div class="apply-result" id="apply-result" role="status" aria-live="polite"><h3 id="apply-result-title">Application submitted</h3><p id="apply-result-copy">Your enquiry has been received by Chimwemwe Connect. Keep a copy of your summary below for your records.</p><pre id="apply-summary"></pre><button type="button" id="copy-summary">Copy summary</button></div>
+      <div class="apply-result" id="apply-result" role="status" aria-live="polite"><h3 id="apply-result-title">Application submitted</h3><p id="apply-result-copy">Your enquiry has been received by Chimwemwe Connect. Send it on WhatsApp for a faster reply or upload your PDFs below.</p><pre id="apply-summary"></pre><div class="apply-result-actions"><a class="result-btn wa-btn" id="wa-send-summary" href="https://wa.me/8613123905978" target="_blank" rel="noopener">Send on WhatsApp ↗</a><a class="result-btn" href="https://forms.gle/z6E8Y4WydJBi96uT7" target="_blank" rel="noopener">Upload Documents (PDF) ↗</a><button type="button" id="copy-summary">Copy summary</button></div></div>
     </div>
   </dialog>
-  <footer><div class="wrap"><span>CHIMWEMWE CONNECT · UNIVERSITY ADMISSIONS</span><a href="#home">Back to top ↑</a><span>Study in China · Admissions &amp; Scholarship Guidance</span></div></footer>
+  <a class="wa-float" href="https://wa.me/8613123905978?text=Hello%20Chimwemwe%20Connect%2C%20I%20would%20like%20guidance%20on%20applying%20to%20a%20university%20in%20China." target="_blank" rel="noopener" aria-label="Chat with Chimwemwe Connect on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.94 9.94 0 0 0-8.6 14.92L2 22l5.22-1.37A9.94 9.94 0 1 0 12.04 2Zm5.8 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.14-.96-.32-1.65-.62-2.9-1.25-4.79-4.18-4.94-4.38-.14-.2-1.18-1.57-1.18-2.99 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .9 2.15.07.14.12.31.02.5-.1.2-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.2.72-.84.91-1.13.2-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.38Z"/></svg><span>WhatsApp</span></a>
+  <footer><div class="wrap"><span>CHIMWEMWE CONNECT · UNIVERSITY ADMISSIONS</span><div class="footer-links"><a href="https://wa.me/8613123905978" target="_blank" rel="noopener">WhatsApp: +86 131 2390 5978</a><a href="https://forms.gle/z6E8Y4WydJBi96uT7" target="_blank" rel="noopener">Upload Documents ↗</a><a href="#home">Back to top ↑</a></div><span>Study in China · Admissions &amp; Scholarship Guidance</span></div></footer>
   <script>
     const STORAGE_KEYS = { checklist: 'chimwemwe_checklist_v1', shortlist: 'chimwemwe_shortlist_v1' };
     function readStorage(key) { try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch { return []; } }
@@ -1235,18 +1248,20 @@ Kind regards,
 
       applySubmitBtn.disabled = true;
       applySubmitBtn.textContent = 'Submitting…';
+      let finalSummary = summary;
       try {
         if (!window.__submitChimwemweApplication) throw new Error('Submission service unavailable');
         const refId = await window.__submitChimwemweApplication(payload);
         applyResultTitle.textContent = 'Application submitted ✓';
-        applyResultCopy.textContent = `Saved securely to Chimwemwe Connect (Reference ID: ${refId}). Keep a copy of your summary below for your records.`;
-        document.getElementById('apply-summary').textContent = `Reference ID: ${refId}\n\n${summary}`;
+        applyResultCopy.textContent = `Saved securely (Ref: ${refId}). Tap "Send on WhatsApp" for a faster reply, or upload your PDFs directly.`;
+        finalSummary = `Reference ID: ${refId}\n\n${summary}`;
       } catch (err) {
         console.error('Application submission error:', err);
-        applyResultTitle.textContent = 'Could not reach server — summary ready to copy';
-        applyResultCopy.textContent = 'Please check your connection or copy the summary below and share it with Chimwemwe Connect directly.';
-        document.getElementById('apply-summary').textContent = summary;
+        applyResultTitle.textContent = 'Ready to send on WhatsApp';
+        applyResultCopy.textContent = 'Tap "Send on WhatsApp" below to send your application directly, or copy the summary.';
       } finally {
+        document.getElementById('apply-summary').textContent = finalSummary;
+        document.getElementById('wa-send-summary').href = `https://wa.me/8613123905978?text=${encodeURIComponent(finalSummary)}`;
         applySubmitBtn.disabled = false;
         applySubmitBtn.innerHTML = 'Submit Application <span aria-hidden="true">↗</span>';
         applyResult.classList.add('visible');
