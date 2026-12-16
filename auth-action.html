@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Account access | Chimwemwe Connect</title>
+  <style>
+    * { box-sizing:border-box }
+    body { margin:0; min-height:100vh; display:grid; place-items:center; padding:20px; background:#edf3ef; color:#102c36; font:16px/1.5 system-ui,sans-serif }
+    main { width:min(100%,480px); background:#faf9f5; border:1px solid #cbd9d2; border-radius:24px; padding:clamp(22px,5vw,38px) }
+    h1 { font:clamp(30px,6vw,42px)/1.15 Georgia,serif; margin:8px 0 14px }
+    small { color:#276c60; font-weight:700; letter-spacing:.08em }
+    label { display:block; font-weight:600; margin-top:14px }
+    input { width:100%; margin-top:5px; padding:12px; border:1px solid #aebfb8; border-radius:10px; font:inherit }
+    button { margin-top:20px; padding:12px 20px; border:0; border-radius:24px; background:#21695e; color:white; font:inherit; font-weight:700; cursor:pointer }
+    button:disabled { opacity:.6 }
+    a { color:#176458 }
+    [hidden] { display:none!important }
+  </style>
+</head>
+<body>
+  <main>
+    <small>CHIMWEMWE CONNECT</small>
+    <h1 id="title">Account access</h1>
+    <p id="message" role="status" aria-live="polite">Checking your link…</p>
+    <form id="reset-form" hidden>
+      <label>New password<input id="password" type="password" autocomplete="new-password" minlength="8" required></label>
+      <label>Confirm password<input id="confirm" type="password" autocomplete="new-password" minlength="8" required></label>
+      <button type="submit">Set password</button>
+    </form>
+    <button id="action" type="button" hidden>Confirm</button>
+    <p><a href="/">Return to Chimwemwe Connect</a></p>
+  </main>
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js';
+    import { getAuth, verifyPasswordResetCode, confirmPasswordReset, checkActionCode, applyActionCode } from 'https://www.gstatic.com/firebasejs/11.1.0/firebase-auth.js';
+    const app = initializeApp({
+      apiKey: 'AIzaSyDlfNR1wJELzEeqX2rFZfDxOM-Fi2kM4Vg',
+      authDomain: 'chimwemwe-connect-e9ac7.firebaseapp.com',
+      projectId: 'chimwemwe-connect-e9ac7'
+    });
+    const auth = getAuth(app);
+    const params = new URLSearchParams(location.search);
+    const mode = params.get('mode');
+    const code = params.get('oobCode');
+    history.replaceState(null, '', location.pathname);
+    const message = document.getElementById('message');
+    const title = document.getElementById('title');
+    const form = document.getElementById('reset-form');
+    const action = document.getElementById('action');
+    function failed() {
+      form.hidden = true;
+      action.hidden = true;
+      message.textContent = 'This link is invalid or expired. Return to Admin sign in and request a new password link.';
+    }
+    try {
+      if (!code) throw new Error('Missing code');
+      if (mode === 'resetPassword') {
+        await verifyPasswordResetCode(auth, code);
+        title.textContent = 'Set your password';
+        message.textContent = 'Choose a password with at least 8 characters.';
+        form.hidden = false;
+        form.addEventListener('submit', async event => {
+          event.preventDefault();
+          const password = document.getElementById('password').value;
+          if (password !== document.getElementById('confirm').value) {
+            message.textContent = 'Passwords do not match.';
+            return;
+          }
+          const button = form.querySelector('button');
+          button.disabled = true;
+          try {
+            await confirmPasswordReset(auth, code, password);
+            form.reset(); form.hidden = true;
+            message.textContent = 'Password set. Return to Chimwemwe Connect and sign in.';
+          } catch (error) {
+            if (error.code === 'auth/weak-password' || error.code === 'auth/password-does-not-meet-requirements') {
+              message.textContent = 'Choose a stronger password and try again.';
+            } else if (error.code === 'auth/invalid-action-code' || error.code === 'auth/expired-action-code') {
+              failed();
+            } else message.textContent = 'Could not set your password. Please try again.';
+          } finally { button.disabled = false; }
+        });
+      } else if (mode === 'verifyEmail' || mode === 'recoverEmail') {
+        await checkActionCode(auth, code);
+        title.textContent = mode === 'verifyEmail' ? 'Verify email' : 'Recover email';
+        message.textContent = 'Confirm to complete this account action.';
+        action.hidden = false;
+        action.addEventListener('click', async () => {
+          action.disabled = true;
+          try { await applyActionCode(auth, code); action.hidden = true; message.textContent = 'Account action completed.'; }
+          catch { failed(); }
+        });
+      } else failed();
+    } catch { failed(); }
+  </script>
+</body>
+</html>
