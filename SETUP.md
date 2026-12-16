@@ -22,6 +22,11 @@ reference private.
 4. Open Admin sign in in the footer. New uploads appear under Document uploads.
    Enter the application reference when uploading separately to associate files.
 
+Uploads are paused by default. After deploying Storage rules and enabling
+Anonymous Authentication, set `DOCUMENT_UPLOADS_ENABLED` to `true` in
+`connect.js` and redeploy Hosting. Enable Email/Password authentication and
+grant the administrator claim before using the dashboard.
+
 New uploads use Firebase Storage. Previously uploaded Supabase files remain in
 their original bucket and must be reviewed there. Verify that bucket's access
 policies separately. Review existing Firebase rules and back up records before

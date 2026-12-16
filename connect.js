@@ -11,6 +11,9 @@ const config = {
   appId: '1:639654311859:web:66608f3d7c303a0b3cfdc6'
 };
 const app = initializeApp(config);
+// Enable after configuring Firebase Storage and Anonymous Authentication.
+const DOCUMENT_UPLOADS_ENABLED = false;
+if (DOCUMENT_UPLOADS_ENABLED) document.documentElement.classList.add('uploads-enabled');
 const db = getFirestore(app);
 const auth = getAuth(app);
 const storage = getStorage(app);
@@ -38,6 +41,7 @@ window.__submitChimwemweApplication = async payload => {
 };
 
 window.__uploadChimwemweFile = async (uploadId, filename, file) => {
+  if (!DOCUMENT_UPLOADS_ENABLED) throw new Error('Document uploads are paused');
   const user = await ensureUploadSession();
   const path = `studentUploads/${user.uid}/${uploadId}/${filename}`;
   const extensions = { pdf: 'application/pdf', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp', doc: 'application/msword', docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' };

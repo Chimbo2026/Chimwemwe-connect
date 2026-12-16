@@ -15,6 +15,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%231e695b' d='M32 4a28 28 0 1 1 0 56H12a8 8 0 0 1-8-8V32A28 28 0 0 1 32 4Z'/%3E%3Ctext x='32' y='43' text-anchor='middle' fill='%23fffefa' font-family='Georgia,serif' font-size='32'%3E%E4%B8%AD%3C/text%3E%3C/svg%3E">
   <title>Chimwemwe Connect | University Admissions</title>
   <style>
+    html:not(.uploads-enabled) .js-upload-open, .uploads-enabled .upload-paused, html:not(.uploads-enabled) .uploads-available { display:none!important; }
     :root {
       --ink: #102c36;
       --muted: #5d7075;
@@ -896,7 +897,7 @@ Kind regards,
           <label class="apply-field">Target degree level<select name="degree" required><option value="">Select degree level</option><option>Bachelor's</option><option>Master's</option><option>PhD</option><option>Language study</option></select></label>
           <label class="apply-field">Target intake<select name="intake" required><option value="">Select intake</option><option>2027</option><option>2028</option><option>Not sure yet</option></select></label>
           <label class="apply-field wide">Preferred Field / Major<input name="major" placeholder="Artificial Intelligence"></label>
-          <div class="apply-field wide"><div class="upload-inline"><div><strong>Have your PDFs or photos ready?</strong>Upload Passport, Transcripts, Medical Form &amp; CV right here—no sign-in required.</div><button class="button secondary js-upload-open" type="button">Upload PDFs <span aria-hidden="true">&nbsp;↑</span></button></div></div>
+          <div class="apply-field wide"><div class="upload-inline"><div><strong>Application documents</strong><span class="upload-paused">Document uploads are temporarily paused while secure storage is configured. You can still submit your enquiry.</span><span class="uploads-available">Upload your passport, transcripts, medical form or CV here.</span></div><button class="button secondary js-upload-open" type="button">Upload PDFs <span aria-hidden="true">&nbsp;↑</span></button></div></div>
           <label class="apply-field wide">Or paste a Documents Folder Link (optional)<input name="documentsUrl" type="url" placeholder="https://drive.google.com/drive/folders/..." pattern="https://.*"></label>
           <label class="apply-field wide">Detailed Reason for Reaching Out<textarea name="goals" placeholder="Tell us about your goals, background and any questions you have."></textarea></label>
         </div>
@@ -911,7 +912,7 @@ Kind regards,
         <label class="consent-line"><input type="checkbox" required> I agree to share my application details with Chimwemwe Connect for admissions support.</label>
         <div class="apply-footer"><p class="apply-privacy">Your enquiry and optional documents link are shared with Chimwemwe Connect admissions for application support. Never include passwords or bank details.</p><button class="button" id="apply-submit-btn" type="submit">Submit Application <span aria-hidden="true">↗</span></button></div>
       </form>
-      <div class="apply-result" id="apply-result" role="status" aria-live="polite"><h3 id="apply-result-title">Application submitted</h3><p id="apply-result-copy">Your enquiry has been received by Chimwemwe Connect. Send it on WhatsApp for a faster reply or upload your PDFs below.</p><pre id="apply-summary"></pre><div class="apply-result-actions"><a class="result-btn wa-btn" id="wa-send-summary" href="https://wa.me/8613123905978" target="_blank" rel="noopener">Send on WhatsApp ↗</a><button class="js-upload-open" type="button">Upload Documents (PDF) ↑</button><button type="button" id="copy-summary">Copy summary</button></div></div>
+      <div class="apply-result" id="apply-result" role="status" aria-live="polite"><h3 id="apply-result-title">Application submitted</h3><p id="apply-result-copy">Your enquiry has been received by Chimwemwe Connect.</p><pre id="apply-summary"></pre><div class="apply-result-actions"><a class="result-btn wa-btn" id="wa-send-summary" href="https://wa.me/8613123905978" target="_blank" rel="noopener">Send on WhatsApp ↗</a><button class="js-upload-open" type="button">Upload Documents (PDF) ↑</button><button type="button" id="copy-summary">Copy summary</button></div></div>
     </div>
   </dialog>
   <dialog class="apply-dialog" id="upload-dialog" aria-labelledby="upload-title">
@@ -1341,7 +1342,7 @@ Kind regards,
         if (!window.__submitChimwemweApplication) throw new Error('Submission service unavailable');
         const refId = await window.__submitChimwemweApplication(payload);
         applyResultTitle.textContent = 'Application submitted ✓';
-        applyResultCopy.textContent = `Saved securely (Ref: ${refId}). Tap "Send on WhatsApp" for a faster reply, or upload your PDFs directly.`;
+        applyResultCopy.textContent = `Application received. Keep reference ${refId} to track your status.`;
         latestApplicationRef = refId;
         finalSummary = `Reference ID: ${refId}\n\n${summary}`;
       } catch (err) {
