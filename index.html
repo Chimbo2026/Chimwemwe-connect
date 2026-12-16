@@ -15,7 +15,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%231e695b' d='M32 4a28 28 0 1 1 0 56H12a8 8 0 0 1-8-8V32A28 28 0 0 1 32 4Z'/%3E%3Ctext x='32' y='43' text-anchor='middle' fill='%23fffefa' font-family='Georgia,serif' font-size='32'%3E%E4%B8%AD%3C/text%3E%3C/svg%3E">
   <title>Chimwemwe Connect | University Admissions</title>
   <style>
-    html:not(.uploads-enabled) .js-upload-open, .uploads-enabled .upload-paused, html:not(.uploads-enabled) .uploads-available { display:none!important; }
+    .uploads-enabled .upload-paused, html:not(.uploads-enabled) .uploads-available { display:none!important; }
     :root {
       --ink: #102c36;
       --muted: #5d7075;
@@ -922,7 +922,7 @@ Kind regards,
   </dialog>
   <dialog class="apply-dialog" id="upload-dialog" aria-labelledby="upload-title">
     <div class="apply-shell">
-      <div class="apply-top"><div><h2 id="upload-title">Upload your documents</h2><p>Attach your PDFs, Word files or photos directly on Chimwemwe Connect. Files are stored privately—no sign-in required.</p></div><button class="dialog-close" id="upload-close" type="button" aria-label="Close document upload">×</button></div>
+      <div class="apply-top"><div><h2 id="upload-title">Upload your documents</h2><p class="upload-paused">You can select files now. Sending is paused while secure storage is configured.</p><p class="uploads-available">Attach your PDFs, Word files or photos directly on Chimwemwe Connect.</p></div><button class="dialog-close" id="upload-close" type="button" aria-label="Close document upload">×</button></div>
       <form id="upload-form">
         <div class="apply-fields">
           <label class="apply-field">Full Name<input name="studentName" autocomplete="name" placeholder="Chimwemwe Mtonga" required></label>
@@ -948,7 +948,7 @@ Kind regards,
           <div class="progress-track"><div class="progress-fill" id="upload-progress-fill"></div></div>
         </div>
         <div class="upload-error" id="upload-error" role="alert"></div>
-        <div class="apply-footer"><p class="apply-privacy">Upload whatever you have ready today—you can always return later to upload remaining files.</p><button class="button" id="upload-submit-btn" type="submit">Upload Documents <span aria-hidden="true">↑</span></button></div>
+        <div class="apply-footer"><p class="apply-privacy">Upload whatever you have ready today. You can return later for remaining files.</p><button class="button" id="upload-submit-btn" type="submit" disabled>Upload Documents <span aria-hidden="true">↑</span></button></div>
       </form>
       <div class="apply-result" id="upload-result" role="status" aria-live="polite">
         <h3>Documents uploaded ✓</h3>
