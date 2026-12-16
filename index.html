@@ -422,6 +422,9 @@
     .admin-card p { margin:4px 0; font-size:.85rem; }
     .admin-controls { display:flex; flex-wrap:wrap; gap:10px; margin-top:10px; }
     .admin-controls select { max-width:100%; padding:8px; }
+    .admin-stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(105px,1fr)); gap:10px; margin:16px 0; }
+    .admin-stat { border:1px solid var(--line); border-radius:12px; padding:12px; }
+    .admin-stat strong { display:block; font-size:1.5rem; }
     @media(max-width:1050px) {
       nav { flex-wrap:wrap; }
       .menu-button { display:block; }
@@ -942,6 +945,7 @@ Kind regards,
             <div class="file-drop"><input type="file" id="file-other" accept=".pdf,.jpg,.jpeg,.png,.webp,.doc,.docx" multiple hidden><button class="file-add" type="button" data-file-picker="file-other">＋ Add other document</button><div class="file-meta" id="meta-other" aria-live="polite"></div></div>
           </div>
         </div>
+        <p class="apply-privacy">Your files are used for admissions support and can be accessed by authorized administrators. Share only documents needed for your application. <button class="menu-action js-privacy-open" type="button">Read the privacy notice</button></p>
         <label class="consent-line"><input type="checkbox" required> I agree to share these documents with Chimwemwe Connect for admissions support.</label>
         <div class="upload-progress" id="upload-progress">
           <div class="upload-progress-text"><span id="upload-progress-label">Uploading files…</span><span id="upload-progress-pct">0%</span></div>
@@ -966,6 +970,14 @@ Kind regards,
       <p id="tracking-result" role="status" aria-live="polite"></p>
     </div>
   </dialog>
+  <dialog class="apply-dialog" id="privacy-dialog" aria-labelledby="privacy-title">
+    <div class="apply-shell">
+      <div class="apply-top"><h2 id="privacy-title">Privacy notice</h2><button class="dialog-close" type="button" data-close-dialog="privacy-dialog" aria-label="Close privacy notice">×</button></div>
+      <p>Chimwemwe Connect collects the contact details, application information and documents you choose to submit for admissions support. Documents may include identity and medical information.</p>
+      <p>Firebase hosts the application records and files. Access to submitted records is restricted to authorized administrators. If you choose to contact us on WhatsApp, the information you send there is also handled by WhatsApp.</p>
+      <p>We should keep documents only as long as needed for admissions support and applicable retention obligations. To ask about your information or request its deletion, contact us on <a href="https://wa.me/8613123905978" target="_blank" rel="noopener">WhatsApp</a>.</p>
+    </div>
+  </dialog>
   <dialog class="apply-dialog" id="admin-dialog" aria-labelledby="admin-title">
     <div class="apply-shell">
       <div class="apply-top"><div><h2 id="admin-title">Admissions dashboard</h2><p>For authorized Chimwemwe Connect administrators.</p></div><button class="dialog-close" type="button" data-close-dialog="admin-dialog" aria-label="Close dashboard">×</button></div>
@@ -976,6 +988,17 @@ Kind regards,
       <p id="admin-message" role="status" aria-live="polite"></p>
       <div id="admin-content" hidden>
         <div class="admin-controls"><button class="button" id="admin-refresh" type="button">Refresh</button><button class="button secondary" id="admin-signout" type="button">Sign out</button></div>
+        <div class="admin-stats" aria-label="Application summary">
+          <div class="admin-stat"><strong id="admin-total">0</strong>Applications</div>
+          <div class="admin-stat"><strong id="admin-new">0</strong>Received</div>
+          <div class="admin-stat"><strong id="admin-pending">0</strong>Pending</div>
+          <div class="admin-stat"><strong id="admin-file-count">0</strong>Upload groups</div>
+        </div>
+        <div class="apply-fields">
+          <label class="apply-field wide">Search students or universities<input id="admin-search" type="search" placeholder="Name, email, reference or university"></label>
+          <label class="apply-field wide">Application status<select id="admin-filter"><option value="">All statuses</option><option>Received</option><option>In review</option><option>Documents needed</option><option>Submitted to university</option><option>Decision received</option><option>Closed</option></select></label>
+        </div>
+        <p id="admin-filter-count" role="status" aria-live="polite"></p>
         <h3>Applications</h3><div id="admin-applications"></div>
         <h3>Document uploads</h3><div id="admin-uploads"></div>
       </div>
@@ -1489,7 +1512,7 @@ Kind regards,
         uploadError.classList.add('visible');
         return;
       }
-      const folder = crypto.randomUUID();
+      const filenames = queue.map(({ prefix, file }, i) => `${i}_${prefix}_${file.name.replace(/[^a-zA-Z0-9._-]+/g, '_')}`);
       const paths = [];
       uploadSubmitBtn.disabled = true;
       uploadSubmitBtn.textContent = 'Uploading…';
@@ -1498,12 +1521,13 @@ Kind regards,
       uploadProgressPct.textContent = '0%';
       const uploadedNames = [];
       try {
+        if (!window.__requestChimwemweUpload) throw new Error('Upload service unavailable');
+        const folder = await window.__requestChimwemweUpload(filenames);
         for (let i = 0; i < queue.length; i++) {
           const { prefix, file } = queue[i];
-          const safeFile = file.name.replace(/[^a-zA-Z0-9._-]+/g, '_');
           uploadProgressLabel.textContent = `Uploading ${i + 1} of ${queue.length}: ${file.name}`;
           if (!window.__uploadChimwemweFile) throw new Error('Upload service unavailable');
-          paths.push(await window.__uploadChimwemweFile(folder, `${i}_${prefix}_${safeFile}`, file));
+          paths.push(await window.__uploadChimwemweFile(folder, filenames[i], file));
           uploadedNames.push(`${prefix}: ${file.name}`);
           const pct = Math.round(((i + 1) / queue.length) * 100);
           uploadProgressFill.style.width = `${pct}%`;
@@ -1527,7 +1551,9 @@ Kind regards,
         uploadResult.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       } catch (err) {
         console.error('Document upload error:', err);
-        uploadError.textContent = 'Upload could not complete. Please check your internet connection and try again, or send your files on WhatsApp (+86 131 2390 5978).';
+        uploadError.textContent = err.code === 'functions/resource-exhausted'
+          ? 'The daily upload limit has been reached. Please contact admissions on WhatsApp (+86 131 2390 5978).'
+          : 'Upload could not complete. Please try again or contact admissions on WhatsApp (+86 131 2390 5978).';
         uploadError.classList.add('visible');
       } finally {
         uploadSubmitBtn.disabled = false;

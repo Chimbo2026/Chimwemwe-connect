@@ -1,5 +1,6 @@
 {
   "auth": { "providers": { "anonymous": true, "emailPassword": true } },
+  "functions": { "source": "functions", "runtime": "nodejs22" },
   "storage": { "rules": "storage.rules" },
   "firestore": {
     "rules": "firestore.rules",
@@ -14,6 +15,7 @@
       "firestore.indexes.json",
       "storage.rules",
       "admin-tools/**",
+      "functions/**",
       "**/*.md",
       "firebase-debug*.log",
       "**/.*",

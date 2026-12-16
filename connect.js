@@ -2,6 +2,7 @@ import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.1.0/firebas
 import { getAuth, signInWithEmailAndPassword, signInAnonymously, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/11.1.0/firebase-auth.js';
 import { getFirestore, collection, doc, writeBatch, serverTimestamp, getDoc, getDocs, query, orderBy, limit, startAfter, setDoc } from 'https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js';
 import { getStorage, ref, uploadBytes, getBlob } from 'https://www.gstatic.com/firebasejs/11.1.0/firebase-storage.js';
+import { getFunctions, httpsCallable } from 'https://www.gstatic.com/firebasejs/11.1.0/firebase-functions.js';
 
 const config = {
   apiKey: 'AIzaSyDlfNR1wJELzEeqX2rFZfDxOM-Fi2kM4Vg',
@@ -25,6 +26,7 @@ const uploadApp = initializeApp(config, 'document-upload');
 const uploadAuth = getAuth(uploadApp);
 const uploadStorage = getStorage(uploadApp);
 const uploadDb = getFirestore(uploadApp);
+const requestGrant = httpsCallable(getFunctions(uploadApp), 'requestUploadGrant');
 let uploadSession;
 async function ensureUploadSession() {
   if (!uploadSession) uploadSession = (async () => {
@@ -33,6 +35,10 @@ async function ensureUploadSession() {
   })().catch(error => { uploadSession = null; throw error; });
   return uploadSession;
 }
+window.__requestChimwemweUpload = async filenames => {
+  await ensureUploadSession();
+  return (await requestGrant({ filenames })).data.uploadId;
+};
 
 window.__submitChimwemweApplication = async payload => {
   const application = doc(collection(db, 'applications'));
@@ -68,6 +74,7 @@ const trackingDialog = $('tracking-dialog');
 const adminDialog = $('admin-dialog');
 document.querySelectorAll('.js-track-open').forEach(button => button.addEventListener('click', () => trackingDialog.showModal()));
 document.querySelectorAll('.js-admin-open').forEach(button => button.addEventListener('click', () => adminDialog.showModal()));
+document.querySelectorAll('.js-privacy-open').forEach(button => button.addEventListener('click', () => $('privacy-dialog').showModal()));
 document.querySelectorAll('[data-close-dialog]').forEach(button => button.addEventListener('click', () => $(button.dataset.closeDialog).close()));
 $('tracking-form').addEventListener('submit', async event => {
   event.preventDefault();
@@ -87,6 +94,27 @@ function clearAdmin() {
   $('admin-content').hidden = true;
   $('admin-login').hidden = false;
 }
+function updateAdminView() {
+  const search = $('admin-search').value.trim().toLowerCase();
+  const status = $('admin-filter').value;
+  let visible = 0;
+  for (const card of $('admin-applications').querySelectorAll('.admin-card')) {
+    const matches = card.textContent.toLowerCase().includes(search) && (!status || card.dataset.status === status);
+    card.hidden = !matches;
+    if (matches) visible++;
+  }
+  for (const card of $('admin-uploads').querySelectorAll('.admin-card')) {
+    card.hidden = !card.textContent.toLowerCase().includes(search);
+  }
+  $('admin-filter-count').textContent = `${visible} matching applications.`;
+  const cards = [...$('admin-applications').querySelectorAll('.admin-card')];
+  $('admin-total').textContent = cards.length;
+  $('admin-new').textContent = cards.filter(card => card.dataset.status === 'Received').length;
+  $('admin-pending').textContent = cards.filter(card => !['Closed', 'Decision received'].includes(card.dataset.status)).length;
+  $('admin-file-count').textContent = $('admin-uploads').querySelectorAll('.admin-card').length;
+}
+$('admin-search').addEventListener('input', updateAdminView);
+$('admin-filter').addEventListener('change', updateAdminView);
 function element(tag, text, className) {
   const node = document.createElement(tag);
   if (text) node.textContent = text;
@@ -132,11 +160,17 @@ async function loadAdmin() {
       select.setAttribute('aria-label', `Status for ${entry.id}`);
       for (const status of statuses) select.add(new Option(status, status));
       select.value = track.exists() ? track.data().status : 'Received';
+      card.dataset.status = select.value;
       const save = element('button', 'Save status', 'button');
       save.type = 'button';
       save.addEventListener('click', async () => {
         save.disabled = true;
-        try { await setDoc(trackRef, { status: select.value, updatedAt: serverTimestamp() }); save.textContent = 'Saved'; }
+        try {
+          await setDoc(trackRef, { status: select.value, updatedAt: serverTimestamp() });
+          card.dataset.status = select.value;
+          updateAdminView();
+          save.textContent = 'Saved';
+        }
         catch { save.textContent = 'Save failed · retry'; }
         finally { save.disabled = false; }
       });
@@ -169,6 +203,7 @@ async function loadAdmin() {
       uploadList.append(card);
     }
     if (!uploads.length) uploadList.append(element('p', 'No document uploads yet.'));
+    updateAdminView();
     $('admin-message').textContent = `Showing ${applications.length} applications and ${uploads.length} uploads.`;
   } catch { $('admin-message').textContent = 'Could not load records. Check your administrator access and Firebase setup.'; }
 }

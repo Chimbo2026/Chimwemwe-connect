@@ -22,10 +22,15 @@ reference private.
 4. Open Admin sign in in the footer. New uploads appear under Document uploads.
    Enter the application reference when uploading separately to associate files.
 
-Uploads are paused by default. After deploying Storage rules and enabling
-Anonymous Authentication, set `DOCUMENT_UPLOADS_ENABLED` to `true` in
-`connect.js` and redeploy Hosting. Enable Email/Password authentication and
-grant the administrator claim before using the dashboard.
+Uploads use the `requestUploadGrant` callable function. Deploy Functions,
+Firestore rules, Storage rules and Hosting together. Set the
+`UPLOAD_RATE_KEY` Functions secret to a random value before deployment.
+The service limits grants to five per IP and 100 globally per UTC day.
+Each grant expires after 30 minutes and permits only the named files.
+The Firebase Storage service agent needs the
+`roles/firebaserules.firestoreServiceAgent` role for cross-service rules.
+Enable Email/Password authentication and grant the administrator claim before
+using the dashboard. An administrator account has not been selected here.
 
 New uploads use Firebase Storage. Previously uploaded Supabase files remain in
 their original bucket and must be reviewed there. Verify that bucket's access
@@ -33,6 +38,25 @@ policies separately. Review existing Firebase rules and back up records before
 deploying changes to a production project.
 
 Before accepting real documents, configure retention and deletion procedures,
-review applicable privacy requirements, and add abuse protection such as App
-Check and server-side rate limits. Anonymous uploads can incur storage costs.
+review applicable privacy requirements, and consider App Check in addition to
+the server-side rate limits. Anonymous uploads can incur storage costs.
 The dashboard and upload flow require the above services and rules to be deployed.
+
+## Document retention review
+
+Adopt a retention period with the person responsible for admissions and local
+privacy requirements. A suggested starting point is a monthly review of
+closed applications and orphaned uploads, with a deletion review 90 days
+after closure. Keep records longer only when a documented obligation requires
+it. This is a proposed operating schedule, not automated deletion.
+
+An authorized administrator should verify the requester's identity for access
+or deletion requests, locate the application and associated upload paths,
+check retention obligations, and remove approved records and files using the
+Firebase console or a trusted administrative process. Review backups and
+previous storage providers separately. Keep a minimal record of completed
+deletion requests without retaining document contents.
+
+Upload grants and rate counters contain no document contents. Review and
+clean up expired grants and old counters periodically. Configure Firestore TTL
+or scheduled cleanup if automated housekeeping is needed.

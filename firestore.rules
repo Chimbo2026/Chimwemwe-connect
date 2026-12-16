@@ -72,7 +72,29 @@ service cloud.firestore {
         data.ownerUid == request.auth.uid && validStringLength(data.studentName, 1, 120) &&
         validStringLength(data.contact, 0, 160) && validStringLength(data.target, 0, 160) &&
         validStringLength(data.applicationRef, 0, 80) && data.paths is list &&
-        data.paths.size() > 0 && data.paths.size() <= 11 && data.createdAt == request.time;
+        data.paths.size() > 0 && data.paths.size() <= 11 && data.createdAt == request.time &&
+        validUploadPaths(data, uploadId);
+    }
+    function matchesUploadPath(paths, filenames, uid, uploadId, i) {
+      return paths.size() <= i || paths[i] == 'studentUploads/' + uid + '/' + uploadId + '/' + filenames[i];
+    }
+    function validUploadPaths(data, uploadId) {
+      let grant = get(/databases/$(database)/documents/uploadGrants/$(uploadId)).data;
+      let paths = data.paths;
+      let names = grant.filenames;
+      return grant.ownerUid == request.auth.uid && request.time < grant.expiresAt &&
+        paths.size() == names.size() &&
+        matchesUploadPath(paths, names, data.ownerUid, uploadId, 0) &&
+        matchesUploadPath(paths, names, data.ownerUid, uploadId, 1) &&
+        matchesUploadPath(paths, names, data.ownerUid, uploadId, 2) &&
+        matchesUploadPath(paths, names, data.ownerUid, uploadId, 3) &&
+        matchesUploadPath(paths, names, data.ownerUid, uploadId, 4) &&
+        matchesUploadPath(paths, names, data.ownerUid, uploadId, 5) &&
+        matchesUploadPath(paths, names, data.ownerUid, uploadId, 6) &&
+        matchesUploadPath(paths, names, data.ownerUid, uploadId, 7) &&
+        matchesUploadPath(paths, names, data.ownerUid, uploadId, 8) &&
+        matchesUploadPath(paths, names, data.ownerUid, uploadId, 9) &&
+        matchesUploadPath(paths, names, data.ownerUid, uploadId, 10);
     }
 
     // Check if the authenticated user owns the resource
