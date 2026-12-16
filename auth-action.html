@@ -28,6 +28,11 @@
       <label>Reset link from your email<input id="reset-link" type="password" autocomplete="off" required></label>
       <button type="submit">Check reset link</button>
     </form>
+    <button id="new-link" type="button">Request a new email</button>
+    <form id="request-form" hidden>
+      <label>Administrator email<input id="request-email" type="email" autocomplete="email" required></label>
+      <button type="submit">Send reset email</button>
+    </form>
     <form id="reset-form" hidden>
       <label>New password<input id="password" type="password" autocomplete="new-password" minlength="8" required></label>
       <label>Confirm password<input id="confirm" type="password" autocomplete="new-password" minlength="8" required></label>
@@ -38,7 +43,7 @@
   </main>
   <script type="module">
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js';
-    import { getAuth, verifyPasswordResetCode, confirmPasswordReset, checkActionCode, applyActionCode } from 'https://www.gstatic.com/firebasejs/11.1.0/firebase-auth.js';
+    import { getAuth, verifyPasswordResetCode, confirmPasswordReset, checkActionCode, applyActionCode, sendPasswordResetEmail } from 'https://www.gstatic.com/firebasejs/11.1.0/firebase-auth.js';
     const app = initializeApp({
       apiKey: 'AIzaSyDlfNR1wJELzEeqX2rFZfDxOM-Fi2kM4Vg',
       authDomain: 'chimwemwe-connect-e9ac7.firebaseapp.com',
@@ -54,11 +59,30 @@
     const form = document.getElementById('reset-form');
     const action = document.getElementById('action');
     const linkForm = document.getElementById('link-form');
+    const requestForm = document.getElementById('request-form');
+    const newLink = document.getElementById('new-link');
     function failed() {
       form.hidden = true;
       action.hidden = true;
-      message.textContent = 'This link is invalid or expired. Return to Admin sign in and request a new password link.';
+      linkForm.hidden = false;
+      newLink.hidden = false;
+      message.textContent = 'This link could not be verified. Try your newest link or request a new email below.';
     }
+    newLink.addEventListener('click', () => {
+      requestForm.hidden = !requestForm.hidden;
+    });
+    requestForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      const button = requestForm.querySelector('button');
+      button.disabled = true;
+      try {
+        await sendPasswordResetEmail(auth, document.getElementById('request-email').value.trim());
+        requestForm.hidden = true;
+        message.textContent = 'If the account exists, a new email has been sent. Copy its link and paste it below.';
+      } catch {
+        message.textContent = 'Could not request an email now. Please try again later.';
+      } finally { button.disabled = false; }
+    });
     async function handleAction(mode, code) {
     try {
       if (!code) throw new Error('Missing code');
@@ -66,6 +90,9 @@
         await verifyPasswordResetCode(auth, code);
         title.textContent = 'Set your password';
         message.textContent = 'Choose a password with at least 8 characters.';
+        linkForm.hidden = true;
+        requestForm.hidden = true;
+        newLink.hidden = true;
         form.hidden = false;
         form.addEventListener('submit', async event => {
           event.preventDefault();
@@ -107,6 +134,7 @@
       title.textContent = 'Recover your password';
       message.textContent = 'Copy the link from your latest Firebase password email and paste it here.';
       linkForm.hidden = false;
+    }
       linkForm.addEventListener('submit', async event => {
         event.preventDefault();
         const field = document.getElementById('reset-link');
@@ -125,7 +153,6 @@
           message.textContent = 'Paste the full Chimwemwe Connect password-reset link from the email.';
         }
       });
-    }
   </script>
 </body>
 </html>
