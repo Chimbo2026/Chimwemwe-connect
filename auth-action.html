@@ -24,6 +24,10 @@
     <small>CHIMWEMWE CONNECT</small>
     <h1 id="title">Account access</h1>
     <p id="message" role="status" aria-live="polite">Checking your link…</p>
+    <form id="link-form" hidden>
+      <label>Reset link from your email<input id="reset-link" type="password" autocomplete="off" required></label>
+      <button type="submit">Check reset link</button>
+    </form>
     <form id="reset-form" hidden>
       <label>New password<input id="password" type="password" autocomplete="new-password" minlength="8" required></label>
       <label>Confirm password<input id="confirm" type="password" autocomplete="new-password" minlength="8" required></label>
@@ -49,11 +53,13 @@
     const title = document.getElementById('title');
     const form = document.getElementById('reset-form');
     const action = document.getElementById('action');
+    const linkForm = document.getElementById('link-form');
     function failed() {
       form.hidden = true;
       action.hidden = true;
       message.textContent = 'This link is invalid or expired. Return to Admin sign in and request a new password link.';
     }
+    async function handleAction(mode, code) {
     try {
       if (!code) throw new Error('Missing code');
       if (mode === 'resetPassword') {
@@ -94,6 +100,32 @@
         });
       } else failed();
     } catch { failed(); }
+    }
+    if (code) {
+      await handleAction(mode, code);
+    } else {
+      title.textContent = 'Recover your password';
+      message.textContent = 'Copy the link from your latest Firebase password email and paste it here.';
+      linkForm.hidden = false;
+      linkForm.addEventListener('submit', async event => {
+        event.preventDefault();
+        const field = document.getElementById('reset-link');
+        try {
+          const url = new URL(field.value.trim());
+          const allowed = ['chimwemwe-connect-e9ac7.firebaseapp.com', 'chimwemwe-connect-e9ac7.web.app'];
+          const linkMode = url.searchParams.get('mode');
+          const linkCode = url.searchParams.get('oobCode');
+          if (url.protocol !== 'https:' || !allowed.includes(url.hostname) ||
+              (linkMode && linkMode !== 'resetPassword') || !linkCode) throw new Error('Invalid link');
+          field.value = '';
+          linkForm.hidden = true;
+          await handleAction('resetPassword', linkCode);
+        } catch {
+          field.value = '';
+          message.textContent = 'Paste the full Chimwemwe Connect password-reset link from the email.';
+        }
+      });
+    }
   </script>
 </body>
 </html>
