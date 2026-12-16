@@ -12,7 +12,7 @@ const config = {
 };
 const app = initializeApp(config);
 // Enable after configuring Firebase Storage and Anonymous Authentication.
-const DOCUMENT_UPLOADS_ENABLED = false;
+const DOCUMENT_UPLOADS_ENABLED = true;
 if (DOCUMENT_UPLOADS_ENABLED) {
   document.documentElement.classList.add('uploads-enabled');
   document.getElementById('upload-submit-btn').disabled = false;
