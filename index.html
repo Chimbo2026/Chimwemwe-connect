@@ -328,6 +328,11 @@
     .file-drop:hover { border-color:var(--green); background:#eff7f2; }
     .file-drop input[type="file"] { min-height:auto; padding:6px 0; border:0; background:transparent; box-shadow:none; font-size:.8rem; }
     .file-meta { color:var(--green); font-size:.74rem; font-weight:650; }
+    .file-add { justify-self:start; padding:8px 13px; border:1px solid #b6c8bd; border-radius:999px; background:white; color:var(--green); font:700 .8rem var(--sans); cursor:pointer; }
+    .file-add:disabled { opacity:.55; cursor:not-allowed; }
+    .file-selection { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:5px 0; overflow-wrap:anywhere; }
+    .file-remove { flex:none; border:0; background:transparent; color:#8f3216; text-decoration:underline; cursor:pointer; font:inherit; }
+    .file-warning { color:#8f3216; }
     .upload-progress { display:none; margin-top:14px; }
     .upload-progress.visible { display:block; }
     .upload-progress-text { display:flex; justify-content:space-between; font-size:.76rem; font-weight:700; color:var(--green); margin-bottom:6px; }
@@ -926,15 +931,15 @@ Kind regards,
           <label class="apply-field wide">Target University &amp; Major (optional)<input name="studentTarget" placeholder="e.g. Hangzhou Dianzi University — Computer Science"></label>
           <div class="apply-field wide">
             <span>Passport Copy (PDF / JPG / PNG · max 15 MB)</span>
-            <div class="file-drop"><input type="file" id="file-passport" accept=".pdf,.jpg,.jpeg,.png,.webp"><span class="file-meta" id="meta-passport"></span></div>
+            <div class="file-drop"><input type="file" id="file-passport" accept=".pdf,.jpg,.jpeg,.png,.webp" hidden><button class="file-add" type="button" data-file-picker="file-passport">＋ Add passport</button><div class="file-meta" id="meta-passport" aria-live="polite"></div></div>
           </div>
           <div class="apply-field wide">
             <span>Academic Certificates &amp; Transcripts (up to 5 files · max 15 MB each)</span>
-            <div class="file-drop"><input type="file" id="file-transcripts" accept=".pdf,.jpg,.jpeg,.png,.webp,.doc,.docx" multiple><span class="file-meta" id="meta-transcripts"></span></div>
+            <div class="file-drop"><input type="file" id="file-transcripts" accept=".pdf,.jpg,.jpeg,.png,.webp,.doc,.docx" multiple hidden><button class="file-add" type="button" data-file-picker="file-transcripts">＋ Add certificate or transcript</button><div class="file-meta" id="meta-transcripts" aria-live="polite"></div></div>
           </div>
           <div class="apply-field wide">
             <span>Medical Form, Resume &amp; Other Documents (up to 5 files · max 15 MB each)</span>
-            <div class="file-drop"><input type="file" id="file-other" accept=".pdf,.jpg,.jpeg,.png,.webp,.doc,.docx" multiple><span class="file-meta" id="meta-other"></span></div>
+            <div class="file-drop"><input type="file" id="file-other" accept=".pdf,.jpg,.jpeg,.png,.webp,.doc,.docx" multiple hidden><button class="file-add" type="button" data-file-picker="file-other">＋ Add other document</button><div class="file-meta" id="meta-other" aria-live="polite"></div></div>
           </div>
         </div>
         <label class="consent-line"><input type="checkbox" required> I agree to share these documents with Chimwemwe Connect for admissions support.</label>
@@ -1380,14 +1385,59 @@ Kind regards,
       { id: 'file-transcripts', meta: 'meta-transcripts', prefix: 'transcripts', max: 5 },
       { id: 'file-other', meta: 'meta-other', prefix: 'other', max: 5 }
     ];
-    fileInputs.forEach(cfg => {
-      const input = document.getElementById(cfg.id);
+    function renderFileSelection(cfg, message = '') {
       const meta = document.getElementById(cfg.meta);
-      input.addEventListener('change', () => {
-        const files = [...input.files];
-        if (!files.length) { meta.textContent = ''; return; }
-        meta.textContent = files.map(f => `${f.name} (${(f.size / 1048576).toFixed(2)} MB)`).join(' · ');
+      const add = document.querySelector('[data-file-picker="' + cfg.id + '"]');
+      meta.replaceChildren();
+      const count = document.createElement('div');
+      count.textContent = cfg.selected.length + ' of ' + cfg.max + ' selected';
+      meta.append(count);
+      cfg.selected.forEach((file, index) => {
+        const row = document.createElement('div');
+        row.className = 'file-selection';
+        const name = document.createElement('span');
+        name.textContent = file.name + ' (' + (file.size / 1048576).toFixed(2) + ' MB)';
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.className = 'file-remove';
+        remove.textContent = 'Remove';
+        remove.setAttribute('aria-label', 'Remove ' + file.name);
+        remove.addEventListener('click', () => {
+          cfg.selected.splice(index, 1);
+          renderFileSelection(cfg);
+          add.focus();
+        });
+        row.append(name, remove);
+        meta.append(row);
       });
+      if (message) {
+        const warning = document.createElement('div');
+        warning.className = 'file-warning';
+        warning.textContent = message;
+        meta.append(warning);
+      }
+      add.disabled = cfg.selected.length >= cfg.max;
+    }
+    fileInputs.forEach(cfg => {
+      cfg.selected = [];
+      const input = document.getElementById(cfg.id);
+      const add = document.querySelector('[data-file-picker="' + cfg.id + '"]');
+      add.addEventListener('click', () => input.click());
+      input.addEventListener('change', () => {
+        const accepted = input.accept.split(',').map(ext => ext.trim().toLowerCase());
+        const warnings = [];
+        for (const file of input.files) {
+          const extension = '.' + file.name.split('.').pop().toLowerCase();
+          if (!accepted.includes(extension)) { warnings.push(file.name + ' has an unsupported format.'); continue; }
+          if (file.size > MAX_FILE_BYTES) { warnings.push(file.name + ' exceeds 15 MB.'); continue; }
+          if (cfg.selected.some(existing => existing.name === file.name && existing.size === file.size && existing.lastModified === file.lastModified)) continue;
+          if (cfg.selected.length >= cfg.max) { warnings.push('Only ' + cfg.max + ' file(s) allowed in this category.'); break; }
+          cfg.selected.push(file);
+        }
+        input.value = '';
+        renderFileSelection(cfg, warnings.join(' '));
+      });
+      renderFileSelection(cfg);
     });
     document.querySelectorAll('.js-upload-open').forEach(btn => btn.addEventListener('click', () => {
       if (applyDialog.open) applyDialog.close();
@@ -1402,7 +1452,7 @@ Kind regards,
     document.getElementById('upload-close').addEventListener('click', () => uploadDialog.close());
     uploadDialog.addEventListener('click', event => { if (event.target === uploadDialog) uploadDialog.close(); });
     document.getElementById('upload-more-btn').addEventListener('click', () => {
-      fileInputs.forEach(cfg => { document.getElementById(cfg.id).value = ''; document.getElementById(cfg.meta).textContent = ''; });
+      fileInputs.forEach(cfg => { cfg.selected = []; document.getElementById(cfg.id).value = ''; renderFileSelection(cfg); });
       uploadResult.classList.remove('visible');
       uploadProgress.classList.remove('visible');
     });
@@ -1419,7 +1469,7 @@ Kind regards,
       const studentTarget = String(fd.get('studentTarget') || '').trim();
       const queue = [];
       for (const cfg of fileInputs) {
-        const files = [...document.getElementById(cfg.id).files];
+        const files = cfg.selected;
         if (files.length > cfg.max) {
           uploadError.textContent = `Please select at most ${cfg.max} file(s) for ${cfg.prefix}.`;
           uploadError.classList.add('visible');
