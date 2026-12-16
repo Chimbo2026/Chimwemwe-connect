@@ -1,5 +1,5 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js';
-import { getAuth, signInWithEmailAndPassword, signInAnonymously, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/11.1.0/firebase-auth.js';
+import { getAuth, signInWithEmailAndPassword, signInAnonymously, signOut, onAuthStateChanged, sendPasswordResetEmail } from 'https://www.gstatic.com/firebasejs/11.1.0/firebase-auth.js';
 import { getFirestore, collection, doc, writeBatch, serverTimestamp, getDoc, getDocs, query, orderBy, limit, startAfter, setDoc } from 'https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js';
 import { getStorage, ref, uploadBytes, getBlob } from 'https://www.gstatic.com/firebasejs/11.1.0/firebase-storage.js';
 import { getFunctions, httpsCallable } from 'https://www.gstatic.com/firebasejs/11.1.0/firebase-functions.js';
@@ -223,6 +223,18 @@ $('admin-login').addEventListener('submit', async event => {
   $('admin-message').textContent = 'Signing in…';
   try { await signInWithEmailAndPassword(auth, $('admin-email').value, $('admin-password').value); $('admin-password').value = ''; }
   catch { $('admin-message').textContent = 'Sign-in failed. Check your email and password.'; }
+});
+$('admin-reset').addEventListener('click', async () => {
+  const email = $('admin-email');
+  if (!email.reportValidity()) return;
+  const button = $('admin-reset');
+  button.disabled = true;
+  try {
+    await sendPasswordResetEmail(auth, email.value.trim());
+    $('admin-message').textContent = 'If this account exists, a password setup link has been sent. Check your inbox and spam folder.';
+  } catch {
+    $('admin-message').textContent = 'Could not request a password link right now. Please try again later.';
+  } finally { button.disabled = false; }
 });
 $('admin-signout').addEventListener('click', () => signOut(auth));
 $('admin-refresh').addEventListener('click', loadAdmin);
