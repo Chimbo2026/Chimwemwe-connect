@@ -1,0 +1,186 @@
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js';
+import { getAuth, signInWithEmailAndPassword, signInAnonymously, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/11.1.0/firebase-auth.js';
+import { getFirestore, collection, doc, writeBatch, serverTimestamp, getDoc, getDocs, query, orderBy, limit, startAfter, setDoc } from 'https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js';
+import { getStorage, ref, uploadBytes, getBlob } from 'https://www.gstatic.com/firebasejs/11.1.0/firebase-storage.js';
+
+const config = {
+  apiKey: 'AIzaSyDlfNR1wJELzEeqX2rFZfDxOM-Fi2kM4Vg',
+  authDomain: 'chimwemwe-connect-e9ac7.firebaseapp.com',
+  projectId: 'chimwemwe-connect-e9ac7',
+  storageBucket: 'chimwemwe-connect-e9ac7.firebasestorage.app',
+  appId: '1:639654311859:web:66608f3d7c303a0b3cfdc6'
+};
+const app = initializeApp(config);
+const db = getFirestore(app);
+const auth = getAuth(app);
+const storage = getStorage(app);
+// Keep anonymous upload sessions separate from administrator sign-in.
+const uploadApp = initializeApp(config, 'document-upload');
+const uploadAuth = getAuth(uploadApp);
+const uploadStorage = getStorage(uploadApp);
+const uploadDb = getFirestore(uploadApp);
+let uploadSession;
+async function ensureUploadSession() {
+  if (!uploadSession) uploadSession = (async () => {
+    await uploadAuth.authStateReady();
+    return uploadAuth.currentUser || (await signInAnonymously(uploadAuth)).user;
+  })().catch(error => { uploadSession = null; throw error; });
+  return uploadSession;
+}
+
+window.__submitChimwemweApplication = async payload => {
+  const application = doc(collection(db, 'applications'));
+  const batch = writeBatch(db);
+  batch.set(application, { ...payload, createdAt: serverTimestamp() });
+  batch.set(doc(db, 'tracking', application.id), { status: 'Received', updatedAt: serverTimestamp() });
+  await batch.commit();
+  return application.id;
+};
+
+window.__uploadChimwemweFile = async (uploadId, filename, file) => {
+  const user = await ensureUploadSession();
+  const path = `studentUploads/${user.uid}/${uploadId}/${filename}`;
+  const extensions = { pdf: 'application/pdf', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp', doc: 'application/msword', docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' };
+  const contentType = extensions[filename.split('.').pop().toLowerCase()];
+  if (!contentType) throw new Error('Unsupported file format');
+  await uploadBytes(ref(uploadStorage, path), file, { contentType });
+  return path;
+};
+window.__recordChimwemweUpload = async (uploadId, details, paths) => {
+  const user = await ensureUploadSession();
+  await setDoc(doc(uploadDb, 'uploads', uploadId), {
+    ownerUid: user.uid, studentName: details.name.slice(0,120), contact: details.contact.slice(0,160),
+    target: details.target.slice(0,160), applicationRef: details.reference.slice(0,80),
+    paths, createdAt: serverTimestamp()
+  });
+};
+
+const $ = id => document.getElementById(id);
+const statuses = ['Received', 'In review', 'Documents needed', 'Submitted to university', 'Decision received', 'Closed'];
+const trackingDialog = $('tracking-dialog');
+const adminDialog = $('admin-dialog');
+document.querySelectorAll('.js-track-open').forEach(button => button.addEventListener('click', () => trackingDialog.showModal()));
+document.querySelectorAll('.js-admin-open').forEach(button => button.addEventListener('click', () => adminDialog.showModal()));
+document.querySelectorAll('[data-close-dialog]').forEach(button => button.addEventListener('click', () => $(button.dataset.closeDialog).close()));
+$('tracking-form').addEventListener('submit', async event => {
+  event.preventDefault();
+  const output = $('tracking-result');
+  const id = $('tracking-reference').value.trim();
+  output.textContent = 'Looking up your application…';
+  if (!/^[A-Za-z0-9]{20}$/.test(id)) { output.textContent = 'Enter the 20 character reference from your submission.'; return; }
+  try {
+    const result = await getDoc(doc(db, 'tracking', id));
+    output.textContent = result.exists() ? `Application status: ${result.data().status}` : 'Reference not found. Check your reference and try again.';
+  } catch { output.textContent = 'Tracking is unavailable. Please try again later.'; }
+});
+
+function clearAdmin() {
+  $('admin-applications').replaceChildren();
+  $('admin-uploads').replaceChildren();
+  $('admin-content').hidden = true;
+  $('admin-login').hidden = false;
+}
+function element(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+async function loadAdmin() {
+  $('admin-message').textContent = 'Loading applications…';
+  try {
+    async function allRecords(name) {
+      const records = [];
+      let cursor;
+      while (true) {
+        const constraints = [orderBy('createdAt', 'desc'), limit(100)];
+        if (cursor) constraints.push(startAfter(cursor));
+        const page = await getDocs(query(collection(db, name), ...constraints));
+        records.push(...page.docs);
+        if (page.size < 100) return records;
+        cursor = page.docs[page.docs.length - 1];
+      }
+    }
+    const [applications, uploads] = await Promise.all([allRecords('applications'), allRecords('uploads')]);
+    const list = $('admin-applications');
+    list.replaceChildren();
+    for (const entry of applications) {
+      const data = entry.data();
+      const card = element('article', '', 'admin-card');
+      card.append(element('h3', data.fullName || data.organization || 'Enquiry'));
+      card.append(element('p', `Reference ${entry.id} · ${data.email || ''} · ${data.country || ''}`));
+      card.append(element('p', [data.contact, data.degree, data.intake, data.major, data.phone].filter(Boolean).join(' · ')));
+      if (typeof data.documentsUrl === 'string' && data.documentsUrl.startsWith('https://')) {
+        const link = element('a', 'Open supplied document link');
+        link.href = data.documentsUrl;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        card.append(link);
+      }
+      if (data.shortlistedUniversities?.length) card.append(element('p', `Shortlist ${data.shortlistedUniversities.join(', ')}`));
+      if (data.goals || data.partnership) card.append(element('p', data.goals || data.partnership));
+      const trackRef = doc(db, 'tracking', entry.id);
+      const track = await getDoc(trackRef);
+      const select = element('select');
+      select.setAttribute('aria-label', `Status for ${entry.id}`);
+      for (const status of statuses) select.add(new Option(status, status));
+      select.value = track.exists() ? track.data().status : 'Received';
+      const save = element('button', 'Save status', 'button');
+      save.type = 'button';
+      save.addEventListener('click', async () => {
+        save.disabled = true;
+        try { await setDoc(trackRef, { status: select.value, updatedAt: serverTimestamp() }); save.textContent = 'Saved'; }
+        catch { save.textContent = 'Save failed · retry'; }
+        finally { save.disabled = false; }
+      });
+      const controls = element('div', '', 'admin-controls');
+      controls.append(select, save); card.append(controls); list.append(card);
+    }
+    if (!applications.length) list.append(element('p', 'No applications yet.'));
+    const uploadList = $('admin-uploads');
+    uploadList.replaceChildren();
+    for (const entry of uploads) {
+      const data = entry.data();
+      const card = element('article', '', 'admin-card');
+      card.append(element('h3', data.studentName || 'Document upload'));
+      card.append(element('p', [data.contact, data.target, data.applicationRef].filter(Boolean).join(' · ')));
+      for (const path of data.paths || []) {
+        const button = element('button', `Download ${path.split('/').pop()}`, 'button secondary');
+        button.type = 'button';
+        button.addEventListener('click', async () => {
+          button.disabled = true;
+          try {
+            const blob = await getBlob(ref(storage, path));
+            const url = URL.createObjectURL(blob);
+            const link = element('a'); link.href = url; link.download = path.split('/').pop(); link.click();
+            setTimeout(() => URL.revokeObjectURL(url), 10000);
+          } catch { $('admin-message').textContent = 'Could not download this file.'; }
+          finally { button.disabled = false; }
+        });
+        card.append(button);
+      }
+      uploadList.append(card);
+    }
+    if (!uploads.length) uploadList.append(element('p', 'No document uploads yet.'));
+    $('admin-message').textContent = `Showing ${applications.length} applications and ${uploads.length} uploads.`;
+  } catch { $('admin-message').textContent = 'Could not load records. Check your administrator access and Firebase setup.'; }
+}
+onAuthStateChanged(auth, async user => {
+  clearAdmin();
+  if (!user) return;
+  try {
+    const token = await user.getIdTokenResult(true);
+    if (token.claims.admin !== true) { await signOut(auth); $('admin-message').textContent = 'This account does not have administrator access.'; return; }
+    $('admin-login').hidden = true;
+    $('admin-content').hidden = false;
+    await loadAdmin();
+  } catch { $('admin-message').textContent = 'Unable to verify administrator access.'; }
+});
+$('admin-login').addEventListener('submit', async event => {
+  event.preventDefault();
+  $('admin-message').textContent = 'Signing in…';
+  try { await signInWithEmailAndPassword(auth, $('admin-email').value, $('admin-password').value); $('admin-password').value = ''; }
+  catch { $('admin-message').textContent = 'Sign-in failed. Check your email and password.'; }
+});
+$('admin-signout').addEventListener('click', () => signOut(auth));
+$('admin-refresh').addEventListener('click', loadAdmin);

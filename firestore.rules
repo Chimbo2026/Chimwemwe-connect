@@ -52,6 +52,29 @@ service cloud.firestore {
       return request.auth != null;
     }
 
+    function isAdmin() {
+      return isAuthenticated() && request.auth.token.admin == true;
+    }
+
+    function validStatus(status) {
+      return status in ['Received', 'In review', 'Documents needed', 'Submitted to university', 'Decision received', 'Closed'];
+    }
+
+    function validTracking(data) {
+      return data.keys().hasOnly(['status', 'updatedAt']) &&
+        data.keys().hasAll(['status', 'updatedAt']) && validStatus(data.status) &&
+        data.updatedAt == request.time;
+    }
+
+    function validUpload(data, uploadId) {
+      return isAuthenticated() && data.keys().hasOnly(['ownerUid', 'studentName', 'contact', 'target', 'applicationRef', 'paths', 'createdAt']) &&
+        data.keys().hasAll(['ownerUid', 'studentName', 'contact', 'target', 'applicationRef', 'paths', 'createdAt']) &&
+        data.ownerUid == request.auth.uid && validStringLength(data.studentName, 1, 120) &&
+        validStringLength(data.contact, 0, 160) && validStringLength(data.target, 0, 160) &&
+        validStringLength(data.applicationRef, 0, 80) && data.paths is list &&
+        data.paths.size() > 0 && data.paths.size() <= 11 && data.createdAt == request.time;
+    }
+
     // Check if the authenticated user owns the resource
     function isOwner(userId) {
       return isAuthenticated() && request.auth.uid == userId;
@@ -182,7 +205,25 @@ service cloud.firestore {
     // Applicant PII (email, phone, document links) is never client-readable.
     match /applications/{applicationId} {
       allow create: if isValidApplication(request.resource.data);
-      allow read, update, delete: if false;
+      allow read: if isAdmin();
+      allow update, delete: if false;
+    }
+
+    // Reference IDs are random Firestore IDs. Tracking exposes only the status.
+    match /tracking/{applicationId} {
+      allow get: if true;
+      allow list: if isAdmin();
+      allow create: if validTracking(request.resource.data) &&
+        (isAdmin() || (request.resource.data.status == 'Received' &&
+          getAfter(/databases/$(database)/documents/applications/$(applicationId)).data.createdAt == request.time));
+      allow update: if isAdmin() && validTracking(request.resource.data);
+      allow delete: if false;
+    }
+
+    match /uploads/{uploadId} {
+      allow create: if validUpload(request.resource.data, uploadId);
+      allow read: if isAdmin();
+      allow update, delete: if false;
     }
 
     // Default deny for all other collections and subcollections

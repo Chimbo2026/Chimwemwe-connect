@@ -1,0 +1,15 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isAdmin() {
+      return request.auth != null && request.auth.token.admin == true;
+    }
+    match /studentUploads/{uid}/{uploadId}/{filename} {
+      allow read: if isAdmin();
+      allow create: if request.auth != null && request.auth.uid == uid &&
+        request.resource.size <= 15 * 1024 * 1024 &&
+        request.resource.contentType.matches('application/pdf|image/jpeg|image/png|image/webp|application/msword|application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+      allow update, delete: if false;
+    }
+  }
+}

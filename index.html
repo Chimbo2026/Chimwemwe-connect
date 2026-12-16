@@ -407,6 +407,22 @@
       .apply-footer { align-items:flex-start; flex-direction:column; }
       footer .wrap { flex-direction:column; }
     }
+
+    .consent-line { display:flex; gap:10px; align-items:flex-start; margin-top:18px; font-size:.8rem; color:var(--muted); }
+    .consent-line input { margin-top:4px; accent-color:var(--green); }
+    .menu-action { border:0; background:transparent; color:var(--green); font:600 .78rem var(--sans); cursor:pointer; }
+    .admin-card { padding:16px; border:1px solid var(--line); border-radius:12px; margin:10px 0; overflow-wrap:anywhere; }
+    .admin-card h3 { margin:0 0 6px; }
+    .admin-card p { margin:4px 0; font-size:.85rem; }
+    .admin-controls { display:flex; flex-wrap:wrap; gap:10px; margin-top:10px; }
+    .admin-controls select { max-width:100%; padding:8px; }
+    @media(max-width:1050px) {
+      nav { flex-wrap:wrap; }
+      .menu-button { display:block; }
+      .navlinks { display:none; width:100%; padding:0 0 15px; flex-direction:column; align-items:stretch; gap:0; }
+      .navlinks.open { display:flex; }
+      .navlinks a, .navlinks .menu-action { padding:10px 2px; text-align:left; }
+    }
   </style>
 </head>
 <body>
@@ -416,7 +432,7 @@
       <a class="brand" href="#home"><span class="brand-mark">中</span><span>CHIMWEMWE CONNECT<br><small style="font-weight:500;color:#6a7b7e">UNIVERSITY ADMISSIONS</small></span></a>
       <button class="menu-button" aria-expanded="false" aria-controls="navlinks">Menu</button>
       <div class="navlinks" id="navlinks">
-        <a href="#majors">Bachelor majors</a><a href="#offers">University offers</a><a href="#deadlines">Deadlines</a><a href="#scholarships">Scholarships</a><a href="#cities">Cities</a><a href="#services">Services</a><a href="#documents">Documents</a><a href="#faq">FAQ</a>
+        <a href="#majors">Bachelor majors</a><a href="#offers">University offers</a><a href="#deadlines">Deadlines</a><a href="#scholarships">Scholarships</a><a href="#cities">Cities</a><a href="#services">Services</a><a href="#documents">Documents</a><a href="#faq">FAQ</a><button class="menu-action js-track-open" type="button">Track application</button>
         <button class="nav-cta js-apply-open" type="button">Apply Now <span aria-hidden="true">↗</span></button>
       </div>
     </nav>
@@ -426,8 +442,8 @@
       <div class="wrap hero-grid">
         <div>
           <div class="eyebrow">Your guide to higher education in China</div>
-          <h1>Make room for a <em>world of possibility.</em></h1>
-          <p class="hero-copy">Explore undergraduate, master's and PhD opportunities, prepare your documents, and find scholarship options for your next step in China.</p>
+          <h1>Study in China with <em>Chimwemwe Connect.</em></h1>
+          <p class="hero-copy">Compare universities and scholarships, plan your budget, and get help preparing your application to study in China.</p>
           <div class="hero-actions"><button class="button js-apply-open" type="button">Apply Now <span aria-hidden="true">&nbsp;↗</span></button><a class="button secondary" href="#majors">Explore bachelor's majors</a></div>
           <p class="hero-note">Start early. Some programs and supervisors may stop reviewing applications once places are filled.</p>
         </div>
@@ -660,7 +676,7 @@
         <div class="deadline-grid">
           <article class="deadline-main"><div><div class="eyebrow" id="deadline-main-eyebrow">Recommended</div><h3 id="deadline-main-title">Apply in the first round if you can.</h3><p id="deadline-main-copy">Applying in the first round gives you the best chance for priority review and scholarship consideration. Some supervisors stop reviewing applications once places fill.</p></div><div class="date-stamp" id="deadline-main-stamp">ROUND 1 &nbsp; · &nbsp; DEC 15, 2026</div></article>
           <div class="deadline-side">
-            <article class="date-card"><span>Round 1</span><strong>December 15, 2026</strong><p>Prepare your materials and submit before the deadline.</p></article>
+            <article class="date-card"><span>Round 1</span><strong>December 15, 2026</strong><p id="round-one-note">Check the first round status above.</p></article>
             <article class="date-card"><span>Round 2</span><strong>Mid-January 2027</strong><p>A second application window may be available, depending on the program.</p></article>
           </div>
         </div>
@@ -892,7 +908,8 @@ Kind regards,
           <label class="apply-field wide">Supporting Documents / Profile Link (optional)<input name="partnerDocumentsUrl" type="url" placeholder="https://drive.google.com/..." pattern="https://.*" disabled></label>
           <label class="apply-field wide">How would you like to partner?<textarea name="partnership" placeholder="Tell us about your organization and partnership idea." disabled></textarea></label>
         </div>
-        <div class="apply-footer"><p class="apply-privacy">Your enquiry and optional documents link are saved securely to Chimwemwe Connect admissions. Never include passwords or bank details.</p><button class="button" id="apply-submit-btn" type="submit">Submit Application <span aria-hidden="true">↗</span></button></div>
+        <label class="consent-line"><input type="checkbox" required> I agree to share my application details with Chimwemwe Connect for admissions support.</label>
+        <div class="apply-footer"><p class="apply-privacy">Your enquiry and optional documents link are shared with Chimwemwe Connect admissions for application support. Never include passwords or bank details.</p><button class="button" id="apply-submit-btn" type="submit">Submit Application <span aria-hidden="true">↗</span></button></div>
       </form>
       <div class="apply-result" id="apply-result" role="status" aria-live="polite"><h3 id="apply-result-title">Application submitted</h3><p id="apply-result-copy">Your enquiry has been received by Chimwemwe Connect. Send it on WhatsApp for a faster reply or upload your PDFs below.</p><pre id="apply-summary"></pre><div class="apply-result-actions"><a class="result-btn wa-btn" id="wa-send-summary" href="https://wa.me/8613123905978" target="_blank" rel="noopener">Send on WhatsApp ↗</a><button class="js-upload-open" type="button">Upload Documents (PDF) ↑</button><button type="button" id="copy-summary">Copy summary</button></div></div>
     </div>
@@ -904,6 +921,7 @@ Kind regards,
         <div class="apply-fields">
           <label class="apply-field">Full Name<input name="studentName" autocomplete="name" placeholder="Chimwemwe Mtonga" required></label>
           <label class="apply-field">WhatsApp / Email<input name="studentContact" placeholder="+260 977 000 000 or you@email.com" required></label>
+          <label class="apply-field wide">Application reference (optional)<input name="applicationRef" placeholder="Reference from your application"></label>
           <label class="apply-field wide">Target University &amp; Major (optional)<input name="studentTarget" placeholder="e.g. Hangzhou Dianzi University — Computer Science"></label>
           <div class="apply-field wide">
             <span>Passport Copy (PDF / JPG / PNG · max 15 MB)</span>
@@ -918,6 +936,7 @@ Kind regards,
             <div class="file-drop"><input type="file" id="file-other" accept=".pdf,.jpg,.jpeg,.png,.webp,.doc,.docx" multiple><span class="file-meta" id="meta-other"></span></div>
           </div>
         </div>
+        <label class="consent-line"><input type="checkbox" required> I agree to share these documents with Chimwemwe Connect for admissions support.</label>
         <div class="upload-progress" id="upload-progress">
           <div class="upload-progress-text"><span id="upload-progress-label">Uploading files…</span><span id="upload-progress-pct">0%</span></div>
           <div class="progress-track"><div class="progress-fill" id="upload-progress-fill"></div></div>
@@ -933,8 +952,31 @@ Kind regards,
       </div>
     </div>
   </dialog>
+
+  <dialog class="apply-dialog" id="tracking-dialog" aria-labelledby="tracking-title">
+    <div class="apply-shell">
+      <div class="apply-top"><div><h2 id="tracking-title">Track your application</h2><p>Enter the reference shown after submitting your application.</p></div><button class="dialog-close" type="button" data-close-dialog="tracking-dialog" aria-label="Close tracking">×</button></div>
+      <form id="tracking-form"><label class="apply-field">Application reference<input id="tracking-reference" required maxlength="20" autocomplete="off"></label><button class="button" type="submit">Check status</button></form>
+      <p id="tracking-result" role="status" aria-live="polite"></p>
+    </div>
+  </dialog>
+  <dialog class="apply-dialog" id="admin-dialog" aria-labelledby="admin-title">
+    <div class="apply-shell">
+      <div class="apply-top"><div><h2 id="admin-title">Admissions dashboard</h2><p>For authorized Chimwemwe Connect administrators.</p></div><button class="dialog-close" type="button" data-close-dialog="admin-dialog" aria-label="Close dashboard">×</button></div>
+      <form id="admin-login"><div class="apply-fields">
+        <label class="apply-field wide">Email<input id="admin-email" type="email" autocomplete="username" required></label>
+        <label class="apply-field wide">Password<input id="admin-password" type="password" autocomplete="current-password" required></label>
+      </div><button class="button" type="submit">Sign in</button></form>
+      <p id="admin-message" role="status" aria-live="polite"></p>
+      <div id="admin-content" hidden>
+        <div class="admin-controls"><button class="button" id="admin-refresh" type="button">Refresh</button><button class="button secondary" id="admin-signout" type="button">Sign out</button></div>
+        <h3>Applications</h3><div id="admin-applications"></div>
+        <h3>Document uploads</h3><div id="admin-uploads"></div>
+      </div>
+    </div>
+  </dialog>
   <a class="wa-float" href="https://wa.me/8613123905978?text=Hello%20Chimwemwe%20Connect%2C%20I%20would%20like%20guidance%20on%20applying%20to%20a%20university%20in%20China." target="_blank" rel="noopener" aria-label="Chat with Chimwemwe Connect on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.94 9.94 0 0 0-8.6 14.92L2 22l5.22-1.37A9.94 9.94 0 1 0 12.04 2Zm5.8 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.14-.96-.32-1.65-.62-2.9-1.25-4.79-4.18-4.94-4.38-.14-.2-1.18-1.57-1.18-2.99 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .9 2.15.07.14.12.31.02.5-.1.2-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.2.72-.84.91-1.13.2-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.38Z"/></svg><span>WhatsApp</span></a>
-  <footer><div class="wrap"><span>CHIMWEMWE CONNECT · UNIVERSITY ADMISSIONS</span><div class="footer-links"><a href="https://wa.me/8613123905978" target="_blank" rel="noopener">WhatsApp: +86 131 2390 5978</a><button type="button" class="js-upload-open" style="padding:0;border:0;background:transparent;color:#c7dece;font:inherit;cursor:pointer">Upload Documents ↑</button><a href="#home">Back to top ↑</a></div><span>Study in China · Admissions &amp; Scholarship Guidance</span></div></footer>
+  <footer><div class="wrap"><span>CHIMWEMWE CONNECT · UNIVERSITY ADMISSIONS</span><div class="footer-links"><button class="menu-action js-track-open" type="button">Track application</button><button class="menu-action js-admin-open" type="button">Admin sign in</button><a href="https://wa.me/8613123905978" target="_blank" rel="noopener">WhatsApp: +86 131 2390 5978</a><button type="button" class="js-upload-open" style="padding:0;border:0;background:transparent;color:#c7dece;font:inherit;cursor:pointer">Upload Documents ↑</button><a href="#home">Back to top ↑</a></div><span>Study in China · Admissions &amp; Scholarship Guidance</span></div></footer>
   <script>
     const STORAGE_KEYS = { checklist: 'chimwemwe_checklist_v1', shortlist: 'chimwemwe_shortlist_v1' };
     function readStorage(key) { try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch { return []; } }
@@ -1160,6 +1202,7 @@ Kind regards,
       const mainCopy = document.getElementById('deadline-main-copy');
       const mainStamp = document.getElementById('deadline-main-stamp');
       const diffDays = Math.ceil((round1End - now) / 86400000);
+      document.getElementById('round-one-note').textContent = now > round1End ? 'This round has closed. Confirm the next opening with your university.' : 'Prepare your materials and submit before the deadline.';
       if (diffDays > 1) {
         heroNote.textContent = `${diffDays} days left in Round 1`;
       } else if (diffDays === 1 || diffDays === 0) {
@@ -1299,6 +1342,7 @@ Kind regards,
         const refId = await window.__submitChimwemweApplication(payload);
         applyResultTitle.textContent = 'Application submitted ✓';
         applyResultCopy.textContent = `Saved securely (Ref: ${refId}). Tap "Send on WhatsApp" for a faster reply, or upload your PDFs directly.`;
+        latestApplicationRef = refId;
         finalSummary = `Reference ID: ${refId}\n\n${summary}`;
       } catch (err) {
         console.error('Application submission error:', err);
@@ -1319,9 +1363,6 @@ Kind regards,
       catch { btn.textContent = 'Select and copy the summary above'; }
     });
 
-    const SUPABASE_URL = 'https://lcflqjgktysimyzbofsd.supabase.co';
-    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxjZmxxamdrdHlzaW15emJvZnNkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTczMjg4OTQsImV4cCI6MjExMjkwNDg5NH0.-d9Wzk6utC9vQbE6s_E7nJf3GjAMa7m2xiejjyFZl-k';
-    const SUPABASE_BUCKET = 'student-documents';
     const MAX_FILE_BYTES = 15 * 1024 * 1024;
     const uploadDialog = document.getElementById('upload-dialog');
     const uploadForm = document.getElementById('upload-form');
@@ -1332,6 +1373,7 @@ Kind regards,
     const uploadError = document.getElementById('upload-error');
     const uploadResult = document.getElementById('upload-result');
     const uploadSubmitBtn = document.getElementById('upload-submit-btn');
+    let latestApplicationRef = '';
     const fileInputs = [
       { id: 'file-passport', meta: 'meta-passport', prefix: 'passport', max: 1 },
       { id: 'file-transcripts', meta: 'meta-transcripts', prefix: 'transcripts', max: 5 },
@@ -1350,6 +1392,7 @@ Kind regards,
       if (applyDialog.open) applyDialog.close();
       const nameVal = applyForm.querySelector('[name="fullName"]')?.value?.trim();
       const contactVal = applyForm.querySelector('[name="email"]')?.value?.trim();
+      if (latestApplicationRef && !uploadForm.elements.applicationRef.value) uploadForm.elements.applicationRef.value = latestApplicationRef;
       if (nameVal && !uploadForm.querySelector('[name="studentName"]').value) uploadForm.querySelector('[name="studentName"]').value = nameVal;
       if (contactVal && !uploadForm.querySelector('[name="studentContact"]').value) uploadForm.querySelector('[name="studentContact"]').value = contactVal;
       uploadError.classList.remove('visible');
@@ -1395,9 +1438,8 @@ Kind regards,
         uploadError.classList.add('visible');
         return;
       }
-      const dateTag = new Date().toISOString().slice(0, 10);
-      const shortId = Math.random().toString(36).slice(2, 8);
-      const folder = `${dateTag}_${slugify(studentName)}_${shortId}`;
+      const folder = crypto.randomUUID();
+      const paths = [];
       uploadSubmitBtn.disabled = true;
       uploadSubmitBtn.textContent = 'Uploading…';
       uploadProgress.classList.add('visible');
@@ -1408,28 +1450,15 @@ Kind regards,
         for (let i = 0; i < queue.length; i++) {
           const { prefix, file } = queue[i];
           const safeFile = file.name.replace(/[^a-zA-Z0-9._-]+/g, '_');
-          const objectPath = `${folder}/${prefix}_${safeFile}`;
           uploadProgressLabel.textContent = `Uploading ${i + 1} of ${queue.length}: ${file.name}`;
-          const encodedPath = objectPath.split('/').map(encodeURIComponent).join('/');
-          const res = await fetch(`${SUPABASE_URL}/storage/v1/object/${SUPABASE_BUCKET}/${encodedPath}`, {
-            method: 'POST',
-            headers: {
-              apikey: SUPABASE_ANON_KEY,
-              Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
-              'x-upsert': 'false',
-              'Content-Type': file.type || 'application/octet-stream'
-            },
-            body: file
-          });
-          if (!res.ok) {
-            const errText = await res.text().catch(() => '');
-            throw new Error(`Upload failed for ${file.name} (${res.status}): ${errText}`);
-          }
+          if (!window.__uploadChimwemweFile) throw new Error('Upload service unavailable');
+          paths.push(await window.__uploadChimwemweFile(folder, `${i}_${prefix}_${safeFile}`, file));
           uploadedNames.push(`${prefix}: ${file.name}`);
           const pct = Math.round(((i + 1) / queue.length) * 100);
           uploadProgressFill.style.width = `${pct}%`;
           uploadProgressPct.textContent = `${pct}%`;
         }
+        await window.__recordChimwemweUpload(folder, { name: studentName, contact: studentContact, target: studentTarget, reference: String(fd.get('applicationRef') || '').trim() }, paths);
         const summary = [
           'Chimwemwe Connect — Documents Uploaded',
           '',
@@ -1455,30 +1484,6 @@ Kind regards,
       }
     });
   </script>
-  <script type="module">
-    import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js';
-    import { getFirestore, collection, addDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js';
-
-    const firebaseConfig = {
-      apiKey: 'AIzaSyDlfNR1wJELzEeqX2rFZfDxOM-Fi2kM4Vg',
-      authDomain: 'chimwemwe-connect-e9ac7.firebaseapp.com',
-      projectId: 'chimwemwe-connect-e9ac7',
-      storageBucket: 'chimwemwe-connect-e9ac7.firebasestorage.app',
-      messagingSenderId: '639654311859',
-      appId: '1:639654311859:web:66608f3d7c303a0b3cfdc6',
-      measurementId: 'G-4DYVR2LR8F'
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
-
-    window.__submitChimwemweApplication = async (payload) => {
-      const docRef = await addDoc(collection(db, 'applications'), {
-        ...payload,
-        createdAt: serverTimestamp()
-      });
-      return docRef.id;
-    };
-  </script>
+  <script type="module" src="./connect.js"></script>
 </body>
 </html>
