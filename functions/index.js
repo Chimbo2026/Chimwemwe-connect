@@ -133,7 +133,7 @@ exports.requestUploadGrant = onCall({
     const globalCount = globalSnap.data()?.count || 0;
     const userCount = userSnap.data()?.count || 0;
     // Allow students on shared networks to upload independently, while retaining abuse limits.
-    if (userCount >= 5 || ipCount >= 100 || globalCount >= 1000) {
+    if (userCount >= 5 || ipCount >= 100 || globalCount >= 10000) {
       throw new HttpsError('resource-exhausted', 'Daily upload limit reached. Please contact admissions.');
     }
     transaction.set(userCounter, { count: userCount + 1, day });
