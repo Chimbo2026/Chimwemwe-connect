@@ -163,7 +163,7 @@ exports.requestUploadGrant = onCall({
     const ipCount = ipSnap.data()?.count || 0;
     const globalCount = globalSnap.data()?.count || 0;
     const userCount = userSnap.data()?.count || 0;
-    if (userCount >= 30 || ipCount >= 200 || globalCount >= 3000) {
+    if (userCount >= 30 || ipCount >= 200 || globalCount >= 10000) {
       throw new HttpsError('resource-exhausted', 'Upload limit reached. Please try again after midnight UTC or contact admissions.');
     }
     transaction.set(ipCounter, { count: ipCount + 1, day });

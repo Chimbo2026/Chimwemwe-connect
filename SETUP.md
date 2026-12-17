@@ -26,7 +26,7 @@ reference private.
 Uploads use the `requestUploadGrant` callable function. Deploy Functions,
 Firestore rules, Storage rules and Hosting together. Set the
 `UPLOAD_RATE_KEY` Functions secret to a random value before deployment.
-The service limits grants to 30 per anonymous account, 200 per IP and 3,000
+The service limits grants to 30 per anonymous account, 200 per IP and 10,000
 globally per UTC day. Shared networks can reach the IP limit together.
 Each grant expires after 30 minutes and permits only the named files.
 The Firebase Storage service agent needs the
