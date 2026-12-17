@@ -1548,13 +1548,19 @@ Kind regards,
         uploadError.classList.add('visible');
         return;
       }
-      const filenames = queue.map(({ prefix, file }, i) => `${i}_${prefix}_${file.name.replace(/[^a-zA-Z0-9._-]+/g, '_')}`);
+      const filenames = queue.map(({ prefix, file }, i) => {
+        const dot = file.name.lastIndexOf('.');
+        const extension = file.name.slice(dot + 1).toLowerCase();
+        const base = file.name.slice(0, dot).replace(/[^a-zA-Z0-9._-]+/g, '_');
+        return `${i}_${prefix}_${base}`.slice(0, 171) + '.' + extension;
+      });
       const paths = [];
       uploadSubmitBtn.disabled = true;
       uploadSubmitBtn.textContent = 'Uploading…';
       uploadProgress.classList.add('visible');
       uploadProgressFill.style.width = '5%';
       uploadProgressPct.textContent = '0%';
+      uploadProgressLabel.textContent = 'Preparing upload…';
       const uploadedNames = [];
       try {
         if (!window.__requestChimwemweUpload) throw new Error('Upload service unavailable');
@@ -1587,9 +1593,15 @@ Kind regards,
         uploadResult.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       } catch (err) {
         console.error('Document upload error:', err);
-        uploadError.textContent = err.code === 'functions/resource-exhausted'
-          ? 'The daily upload limit has been reached. Please contact admissions on WhatsApp (+86 131 2390 5978).'
-          : 'Upload could not complete. Please try again or contact admissions on WhatsApp (+86 131 2390 5978).';
+        uploadProgress.classList.remove('visible');
+        const messages = {
+          'functions/resource-exhausted': 'The daily upload limit has been reached. Please try tomorrow or contact admissions on WhatsApp (+86 131 2390 5978).',
+          'auth/network-request-failed': 'Could not connect. Check your internet connection and try again.',
+          'storage/unauthorized': 'Secure storage rejected the upload. Please contact admissions on WhatsApp (+86 131 2390 5978).',
+          'functions/failed-precondition': 'The upload session or document screening could not complete. Please try again.',
+          'functions/unavailable': 'The upload service is temporarily unavailable. Please try again later.'
+        };
+        uploadError.textContent = messages[err.code] || 'Upload could not complete. Please try again or contact admissions on WhatsApp (+86 131 2390 5978).';
         uploadError.classList.add('visible');
       } finally {
         uploadSubmitBtn.disabled = false;

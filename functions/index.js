@@ -96,6 +96,10 @@ exports.requestUploadGrant = onCall({
   if (!request.auth || request.auth.token.firebase?.sign_in_provider !== 'anonymous') {
     throw new HttpsError('unauthenticated', 'An anonymous upload session is required.');
   }
+  const uploadId = request.data?.uploadId ?? randomUUID();
+  if (typeof uploadId !== 'string' || !/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(uploadId)) {
+    throw new HttpsError('invalid-argument', 'Invalid upload ID.');
+  }
   const filenames = request.data?.filenames;
   if (!Array.isArray(filenames) || filenames.length < 1 || filenames.length > 11 ||
       new Set(filenames).size !== filenames.length ||
@@ -109,17 +113,30 @@ exports.requestUploadGrant = onCall({
   const hash = createHmac('sha256', rateKey.value()).update(day + ':' + ip).digest('hex');
   const ipCounter = db.doc('uploadRateLimits/' + day + '_' + hash);
   const globalCounter = db.doc('uploadRateLimits/' + day + '_global');
-  const uploadId = randomUUID();
+  const userCounter = db.doc('uploadRateLimits/' + day + '_user_' + request.auth.uid);
   const grant = db.doc('uploadGrants/' + uploadId);
   await db.runTransaction(async transaction => {
-    const [ipSnap, globalSnap] = await Promise.all([
-      transaction.get(ipCounter), transaction.get(globalCounter)
+    const [existing, ipSnap, globalSnap, userSnap] = await Promise.all([
+      transaction.get(grant), transaction.get(ipCounter), transaction.get(globalCounter), transaction.get(userCounter)
     ]);
+    if (existing.exists) {
+      const data = existing.data();
+      if (data.ownerUid !== request.auth.uid || JSON.stringify(data.filenames) !== JSON.stringify(filenames)) {
+        throw new HttpsError('permission-denied', 'Invalid upload grant.');
+      }
+      if (data.expiresAt.toMillis() <= Date.now()) {
+        throw new HttpsError('failed-precondition', 'Upload session expired.', { reason: 'grant-expired' });
+      }
+      return;
+    }
     const ipCount = ipSnap.data()?.count || 0;
     const globalCount = globalSnap.data()?.count || 0;
-    if (ipCount >= 5 || globalCount >= 100) {
+    const userCount = userSnap.data()?.count || 0;
+    // Allow students on shared networks to upload independently, while retaining abuse limits.
+    if (userCount >= 5 || ipCount >= 100 || globalCount >= 1000) {
       throw new HttpsError('resource-exhausted', 'Daily upload limit reached. Please contact admissions.');
     }
+    transaction.set(userCounter, { count: userCount + 1, day });
     transaction.set(ipCounter, { count: ipCount + 1, day });
     transaction.set(globalCounter, { count: globalCount + 1, day });
     transaction.create(grant, {

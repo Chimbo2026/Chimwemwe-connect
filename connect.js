@@ -37,9 +37,21 @@ async function ensureUploadSession() {
   })().catch(error => { uploadSession = null; throw error; });
   return uploadSession;
 }
+let pendingGrant;
+const storedFiles = new Set();
 window.__requestChimwemweUpload = async filenames => {
   await ensureUploadSession();
-  return (await requestGrant({ filenames })).data.uploadId;
+  const signature = JSON.stringify(filenames);
+  if (!pendingGrant || pendingGrant.signature !== signature || Date.now() - pendingGrant.started >= 30 * 60 * 1000) {
+    pendingGrant = { signature, uploadId: crypto.randomUUID(), started: Date.now() };
+    storedFiles.clear();
+  }
+  try {
+    return (await requestGrant({ filenames, uploadId: pendingGrant.uploadId })).data.uploadId;
+  } catch (error) {
+    if (error.details?.reason === 'grant-expired') pendingGrant = null;
+    throw error;
+  }
 };
 
 window.__submitChimwemweApplication = async payload => {
@@ -58,7 +70,10 @@ window.__uploadChimwemweFile = async (uploadId, filename, file) => {
   const extensions = { pdf: 'application/pdf', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp', doc: 'application/msword', docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' };
   const contentType = extensions[filename.split('.').pop().toLowerCase()];
   if (!contentType) throw new Error('Unsupported file format');
-  await uploadBytes(ref(uploadStorage, path), file, { contentType });
+  if (!storedFiles.has(path)) {
+    await uploadBytes(ref(uploadStorage, path), file, { contentType });
+    storedFiles.add(path);
+  }
   await screenOwnUpload({ path });
   return path;
 };
@@ -69,6 +84,8 @@ window.__recordChimwemweUpload = async (uploadId, details, paths) => {
     target: details.target.slice(0,160), applicationRef: details.reference.slice(0,80),
     paths, createdAt: serverTimestamp()
   });
+  pendingGrant = null;
+  storedFiles.clear();
 };
 
 const $ = id => document.getElementById(id);
