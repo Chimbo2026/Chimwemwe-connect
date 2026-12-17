@@ -21,6 +21,7 @@ reference private.
    Sign out and back in after granting the claim.
 4. Open Admin sign in in the footer. New uploads appear under Document uploads.
    Enter the application reference when uploading separately to associate files.
+   Admin sign in is also available at `/?admin=1`.
 
 Uploads use the `requestUploadGrant` callable function. Deploy Functions,
 Firestore rules, Storage rules and Hosting together. Set the
@@ -60,3 +61,13 @@ deletion requests without retaining document contents.
 Upload grants and rate counters contain no document contents. Review and
 clean up expired grants and old counters periodically. Configure Firestore TTL
 or scheduled cleanup if automated housekeeping is needed.
+
+## File screening
+
+The upload client requests server screening after each file is uploaded.
+The server checks file signatures and content. The dashboard screens existing files before download. Storage
+rules allow administrator downloads only after screening passes. Legacy DOC
+files are held for review. Screening does not detect all malware, compressed
+PDF actions, or malicious image payloads. Configure a managed antivirus
+scanner before treating uploaded documents as safe to open. Review held files
+in an isolated environment using authorized Firebase console access.

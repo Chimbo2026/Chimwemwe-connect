@@ -61,12 +61,14 @@
     const linkForm = document.getElementById('link-form');
     const requestForm = document.getElementById('request-form');
     const newLink = document.getElementById('new-link');
-    function failed() {
+    function failed(error) {
       form.hidden = true;
       action.hidden = true;
       linkForm.hidden = false;
       newLink.hidden = false;
-      message.textContent = 'This link could not be verified. Try your newest link or request a new email below.';
+      message.textContent = error?.code === 'auth/network-request-failed'
+        ? 'Could not connect to Firebase. Check your connection and try the link again.'
+        : 'This link is invalid or expired. Request a new email and use only the newest link.';
     }
     newLink.addEventListener('click', () => {
       requestForm.hidden = !requestForm.hidden;
@@ -126,13 +128,13 @@
           catch { failed(); }
         });
       } else failed();
-    } catch { failed(); }
+    } catch (error) { failed(error); }
     }
     if (code) {
       await handleAction(mode, code);
     } else {
       title.textContent = 'Recover your password';
-      message.textContent = 'Copy the link from your latest Firebase password email and paste it here.';
+      message.textContent = 'Copy the full link from your newest Chimwemwe Connect password email and paste it here. Keep the link private.';
       linkForm.hidden = false;
     }
       linkForm.addEventListener('submit', async event => {
@@ -144,7 +146,7 @@
           const linkMode = url.searchParams.get('mode');
           const linkCode = url.searchParams.get('oobCode');
           if (url.protocol !== 'https:' || !allowed.includes(url.hostname) ||
-              (linkMode && linkMode !== 'resetPassword') || !linkCode) throw new Error('Invalid link');
+              linkMode !== 'resetPassword' || !linkCode) throw new Error('Invalid link');
           field.value = '';
           linkForm.hidden = true;
           await handleAction('resetPassword', linkCode);

@@ -71,6 +71,12 @@
     .round-card span { color:var(--muted); font-size:.72rem; }
     .stats { background:var(--white); border-block:1px solid var(--line); }
     .stats-grid { display:grid; grid-template-columns:repeat(3,1fr); }
+    .journey { padding:28px 0; background:#f1f6f1; border-block:1px solid var(--line); }
+    .journey-steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:10px; margin-top:12px; }
+    .journey-step { display:block; text-align:left; font:inherit; font-weight:650; color:var(--ink); background:white; border:1px solid var(--line); border-radius:12px; padding:12px; text-decoration:none; cursor:pointer; }
+    .journey-step:hover { border-color:var(--green); }
+    .journey-step span { display:block; font-size:.78rem; font-weight:500; color:var(--muted); }
+    .source-link { display:inline-block; margin-top:10px; color:var(--green); font-weight:650; }
     .stat { padding:25px 30px; border-right:1px solid var(--line); }
     .stat:first-child { padding-left:0; }
     .stat:last-child { border:0; }
@@ -435,7 +441,7 @@
   </style>
 </head>
 <body>
-  <div class="topline"><div class="wrap"><span>YOUR NEXT CHAPTER STARTS IN CHINA</span><span>2026–27 APPLICATION GUIDE</span></div></div>
+  <div class="topline"><div class="wrap"><span>YOUR NEXT CHAPTER STARTS IN CHINA</span><button class="menu-action js-admin-open" type="button" style="color:inherit">Admin sign in</button></div></div>
   <header>
     <nav class="wrap" aria-label="Main navigation">
       <a class="brand" href="#home"><span class="brand-mark">中</span><span>CHIMWEMWE CONNECT<br><small style="font-weight:500;color:#6a7b7e">UNIVERSITY ADMISSIONS</small></span></a>
@@ -461,6 +467,16 @@
         </div>
       </div>
     </section>
+    <section class="journey" aria-label="Student application steps"><div class="wrap">
+      <div class="eyebrow">Your application journey</div>
+      <div class="journey-steps">
+        <a class="journey-step" href="#majors">1. Choose a university<span>Explore bachelor’s majors</span></a>
+        <a class="journey-step" href="#offers">2. Compare costs<span>Review scholarships and fees</span></a>
+        <button class="journey-step js-apply-open" type="button">3. Apply<span>Submit your enquiry</span></button>
+        <button class="journey-step js-upload-open" type="button">4. Upload files<span>Add your documents</span></button>
+        <button class="journey-step js-track-open" type="button">5. Track<span>Check your application status</span></button>
+      </div>
+    </div></section>
     <div class="stats"><div class="wrap stats-grid">
       <div class="stat"><strong>3 study levels</strong><span>Undergraduate, master's and PhD</span></div>
       <div class="stat"><strong>3 scholarship paths</strong><span>Chinese Government, Beijing and Tsinghua</span></div>
@@ -676,6 +692,20 @@
           </details></article>
         </div>
         <p class="fineprint">These are 2026 estimates, not guarantees. Awards depend on eligibility, academic performance, availability and selection; later-year awards may be reviewed. Confirm current tuition, scholarship conditions, accommodation and extra charges directly with each university before paying.</p>
+        <div class="offer-details-head"><div class="eyebrow">Check with the university</div><h3>Official admissions and program sources</h3></div>
+        <p class="fineprint">Use these university pages to confirm current programs, scholarship eligibility and deadlines. The estimates above have not been confirmed for the 2027 intake.</p>
+        <div class="journey-steps">
+          <a class="journey-step" href="https://en.hhu.edu.cn/369/" target="_blank" rel="noopener noreferrer">Hohai University<span>International admissions ↗</span></a>
+          <a class="journey-step" href="https://cis.seu.edu.cn/_upload/article/files/0f/77/25e1b6864596852a1f98f4265835/a66738e4-f670-447a-8ef2-c6cd16e4b090.pdf" target="_blank" rel="noopener noreferrer">Southeast University<span>2027 undergraduate brochure ↗</span></a>
+          <a class="journey-step" href="https://intedu.hdu.edu.cn/intedu_en/13945/list.htm" target="_blank" rel="noopener noreferrer">Hangzhou Dianzi University<span>International education ↗</span></a>
+          <a class="journey-step" href="https://english.hzcu.edu.cn/Admission/Undergradute_Degree_Programs.htm" target="_blank" rel="noopener noreferrer">Hangzhou City University<span>Undergraduate programs ↗</span></a>
+          <a class="journey-step" href="https://english.zjgsu.edu.cn/List-18.html" target="_blank" rel="noopener noreferrer">Zhejiang Gongshang University<span>International programs ↗</span></a>
+          <a class="journey-step" href="https://admission.zstu.edu.cn/En/Application" target="_blank" rel="noopener noreferrer">Zhejiang Sci-Tech University<span>Admissions portal ↗</span></a>
+          <a class="journey-step" href="https://international.hznu.edu.cn/" target="_blank" rel="noopener noreferrer">Hangzhou Normal University<span>International education ↗</span></a>
+          <a class="journey-step" href="https://en.zafu.edu.cn/ADMISSION/International_Students.htm" target="_blank" rel="noopener noreferrer">Zhejiang A&amp;F University<span>International admissions and scholarships ↗</span></a>
+          <a class="journey-step" href="https://sie.cuz.edu.cn/info/1136/5491.htm" target="_blank" rel="noopener noreferrer">Communication University of Zhejiang<span>2026 undergraduate brochure ↗</span></a>
+        </div>
+        <p class="fineprint"><strong>Southeast University · 2027 published guide:</strong> Chinese taught undergraduate tuition is RMB 16,000–20,000/year and English taught tuition is RMB 30,000–50,000/year. The guide lists RMB 9,000/year for a shared room, RMB 800 application and RMB 800/year insurance. Application batches run November–February, March–May and June. Confirm the exact program and dates in the brochure.</p>
       </div>
     </section>
     <dialog class="offer-compare-dialog" id="offer-compare-dialog" aria-labelledby="offer-compare-title"><div class="offer-compare-shell"><div class="offer-compare-top"><div><h2 id="offer-compare-title">Your university comparison</h2><p>Compare selected awards, yearly cost estimates and separately listed fees.</p></div><button class="offer-compare-close" type="button" aria-label="Close comparison">×</button></div><div class="offer-compare-grid" id="offer-compare-results"></div><p class="offer-compare-note">These are 2026 estimates, not guarantees. Awards depend on eligibility and selection. Costs may exclude compulsory charges; confirm current figures with each university.</p></div></dialog>
@@ -920,7 +950,7 @@ Kind regards,
         <label class="consent-line"><input type="checkbox" required> I agree to share my application details with Chimwemwe Connect for admissions support.</label>
         <div class="apply-footer"><p class="apply-privacy">Your enquiry and optional documents link are shared with Chimwemwe Connect admissions for application support. Never include passwords or bank details.</p><button class="button" id="apply-submit-btn" type="submit">Submit Application <span aria-hidden="true">↗</span></button></div>
       </form>
-      <div class="apply-result" id="apply-result" role="status" aria-live="polite"><h3 id="apply-result-title">Application submitted</h3><p id="apply-result-copy">Your enquiry has been received by Chimwemwe Connect.</p><pre id="apply-summary"></pre><div class="apply-result-actions"><a class="result-btn wa-btn" id="wa-send-summary" href="https://wa.me/8613123905978" target="_blank" rel="noopener">Send on WhatsApp ↗</a><button class="js-upload-open" type="button">Upload Documents (PDF) ↑</button><button type="button" id="copy-summary">Copy summary</button></div></div>
+      <div class="apply-result" id="apply-result" role="status" aria-live="polite"><h3 id="apply-result-title">Application submitted</h3><p id="apply-result-copy">Your enquiry has been received by Chimwemwe Connect.</p><pre id="apply-summary"></pre><div class="apply-result-actions"><a class="result-btn wa-btn" id="wa-send-summary" href="https://wa.me/8613123905978" target="_blank" rel="noopener">Send on WhatsApp ↗</a><button class="js-upload-open" type="button">Upload Documents ↑</button><button class="js-track-open" id="result-track" type="button" hidden>Track application</button><button type="button" id="copy-summary">Copy summary</button></div></div>
     </div>
   </dialog>
   <dialog class="apply-dialog" id="upload-dialog" aria-labelledby="upload-title">
@@ -985,7 +1015,7 @@ Kind regards,
         <label class="apply-field wide">Email<input id="admin-email" type="email" autocomplete="username" required></label>
         <label class="apply-field wide">Password<input id="admin-password" type="password" autocomplete="current-password" required></label>
       </div><div class="admin-controls"><button class="button" type="submit">Sign in</button><button class="button secondary" id="admin-reset" type="button">Set or reset password</button></div></form>
-      <p><a href="/auth-action.html" target="_blank" rel="noopener noreferrer">Trouble with your reset link? Open recovery helper</a></p>
+      <p><a href="/auth-action.html" target="_blank" rel="noopener noreferrer">Open password recovery helper</a></p>
       <p id="admin-message" role="status" aria-live="polite"></p>
       <div id="admin-content" hidden>
         <div class="admin-controls"><button class="button" id="admin-refresh" type="button">Refresh</button><button class="button secondary" id="admin-signout" type="button">Sign out</button></div>
@@ -993,7 +1023,9 @@ Kind regards,
           <div class="admin-stat"><strong id="admin-total">0</strong>Applications</div>
           <div class="admin-stat"><strong id="admin-new">0</strong>Received</div>
           <div class="admin-stat"><strong id="admin-pending">0</strong>Pending</div>
+          <div class="admin-stat"><strong id="admin-submitted">0</strong>Submitted to university</div>
           <div class="admin-stat"><strong id="admin-file-count">0</strong>Upload groups</div>
+          <div class="admin-stat"><strong id="admin-files">0</strong>Files received</div>
         </div>
         <div class="apply-fields">
           <label class="apply-field wide">Search students or universities<input id="admin-search" type="search" placeholder="Name, email, reference or university"></label>
@@ -1373,8 +1405,11 @@ Kind regards,
         applyResultTitle.textContent = 'Application submitted ✓';
         applyResultCopy.textContent = `Application received. Keep reference ${refId} to track your status.`;
         latestApplicationRef = refId;
+        document.getElementById('result-track').dataset.reference = refId;
+        document.getElementById('result-track').hidden = false;
         finalSummary = `Reference ID: ${refId}\n\n${summary}`;
       } catch (err) {
+        document.getElementById('result-track').hidden = true;
         console.error('Application submission error:', err);
         applyResultTitle.textContent = 'Ready to send on WhatsApp';
         applyResultCopy.textContent = 'Tap "Send on WhatsApp" below to send your application directly, or copy the summary.';
@@ -1562,6 +1597,6 @@ Kind regards,
       }
     });
   </script>
-  <script type="module" src="./connect.js?v=707605d"></script>
+  <script type="module" src="./connect.js?v=20261217"></script>
 </body>
 </html>

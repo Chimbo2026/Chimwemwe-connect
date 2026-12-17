@@ -2,11 +2,92 @@ const { onCall, HttpsError } = require('firebase-functions/v2/https');
 const { defineSecret } = require('firebase-functions/params');
 const { initializeApp } = require('firebase-admin/app');
 const { getFirestore, Timestamp } = require('firebase-admin/firestore');
+const { getStorage } = require('firebase-admin/storage');
 const { createHmac, randomUUID } = require('node:crypto');
 
 initializeApp();
 const db = getFirestore();
 const rateKey = defineSecret('UPLOAD_RATE_KEY');
+const bucketName = 'chimwemwe-connect-e9ac7.firebasestorage.app';
+const maxBytes = 15 * 1024 * 1024;
+
+// Preliminary checks only. This is not a substitute for an antivirus engine.
+function screenBytes(bytes, name) {
+  const ext = name.split('.').pop().toLowerCase();
+  const head = bytes.subarray(0, 16);
+  if (bytes.includes(Buffer.from('EICAR-STANDARD-ANTIVIRUS-TEST-FILE'))) return 'quarantined';
+  if (ext === 'pdf') {
+    if (!head.toString('ascii').startsWith('%PDF-')) return 'quarantined';
+    if (/\/(JavaScript|JS|Launch|EmbeddedFile|OpenAction|AA)\b/i.test(bytes.toString('latin1'))) return 'quarantined';
+    return 'passed';
+  }
+  if (['jpg', 'jpeg'].includes(ext)) return head[0] === 0xff && head[1] === 0xd8 && head[2] === 0xff ? 'passed' : 'quarantined';
+  if (ext === 'png') return head.subarray(0, 8).equals(Buffer.from([137,80,78,71,13,10,26,10])) ? 'passed' : 'quarantined';
+  if (ext === 'webp') return head.toString('ascii', 0, 4) === 'RIFF' && head.toString('ascii', 8, 12) === 'WEBP' ? 'passed' : 'quarantined';
+  // Legacy binary Word files require a dedicated scanner and manual review.
+  if (ext === 'doc') return 'review';
+  if (ext !== 'docx' || bytes.readUInt32LE(0) !== 0x04034b50) return 'quarantined';
+  let end = -1;
+  for (let i = bytes.length - 22; i >= Math.max(0, bytes.length - 65557); i--) {
+    if (bytes.readUInt32LE(i) === 0x06054b50 && i + 22 + bytes.readUInt16LE(i + 20) === bytes.length) { end = i; break; }
+  }
+  if (end < 0) return 'quarantined';
+  const count = bytes.readUInt16LE(end + 10);
+  let offset = bytes.readUInt32LE(end + 16), total = 0;
+  const names = new Set();
+  if (!count || count > 1000 || offset >= end) return 'quarantined';
+  for (let i = 0; i < count; i++) {
+    if (offset + 46 > end || bytes.readUInt32LE(offset) !== 0x02014b50) return 'quarantined';
+    const flags = bytes.readUInt16LE(offset + 8), size = bytes.readUInt32LE(offset + 24);
+    const length = bytes.readUInt16LE(offset + 28), extra = bytes.readUInt16LE(offset + 30), comment = bytes.readUInt16LE(offset + 32);
+    if (offset + 46 + length + extra + comment > end || flags & 1) return 'quarantined';
+    const name = bytes.toString('utf8', offset + 46, offset + 46 + length);
+    total += size;
+    if (total > 100 * 1024 * 1024 || /(^\/|\\|\.\.|vbaProject|\/embeddings\/|\.(exe|dll|js|vbs|bat|cmd|bin)$)/i.test(name)) return 'quarantined';
+    names.add(name);
+    offset += 46 + length + extra + comment;
+  }
+  return names.has('[Content_Types].xml') && names.has('word/document.xml') ? 'passed' : 'quarantined';
+}
+
+async function screenFile(path) {
+  if (typeof path !== 'string' || !/^studentUploads\/[A-Za-z0-9]+\/[a-f0-9-]{36}\/[a-zA-Z0-9_-][a-zA-Z0-9._-]{0,170}\.(pdf|jpe?g|png|webp|docx?)$/i.test(path)) {
+    throw new Error('Invalid upload path');
+  }
+  const file = getStorage().bucket(bucketName).file(path);
+  const [metadata] = await file.getMetadata();
+  if (metadata.metadata?.scanVersion === '1' && ['passed', 'review', 'quarantined'].includes(metadata.metadata.scanStatus)) {
+    return metadata.metadata.scanStatus;
+  }
+  let status = 'quarantined';
+  if (Number(metadata.size) > 0 && Number(metadata.size) <= maxBytes) {
+    const [bytes] = await file.download();
+    try { status = screenBytes(bytes, path.split('/').pop()); } catch { status = 'quarantined'; }
+  }
+  await file.setMetadata({ metadata: { ...metadata.metadata, firebaseStorageDownloadTokens: null, scanStatus: status, scanVersion: '1' } });
+  return status;
+}
+
+// The client requests screening after upload. Unscreened files remain unreadable
+// through Storage rules, and administrators can screen abandoned uploads later.
+exports.screenOwnUpload = onCall({ maxInstances: 5, timeoutSeconds: 60 }, async request => {
+  const path = request.data?.path;
+  const parts = typeof path === 'string' ? path.split('/') : [];
+  if (!request.auth || request.auth.token.firebase?.sign_in_provider !== 'anonymous' ||
+      parts.length !== 4 || parts[0] !== 'studentUploads' || parts[1] !== request.auth.uid ||
+      !/^[a-f0-9-]{36}$/i.test(parts[2])) throw new HttpsError('permission-denied', 'Invalid upload.');
+  const grant = (await db.doc('uploadGrants/' + parts[2]).get()).data();
+  if (!grant || grant.ownerUid !== request.auth.uid || !grant.filenames.includes(parts[3]) ||
+      grant.expiresAt.toMillis() <= Date.now()) throw new HttpsError('permission-denied', 'Upload grant expired.');
+  try { return { status: await screenFile(path) }; }
+  catch { throw new HttpsError('failed-precondition', 'Document screening could not be completed.'); }
+});
+
+exports.screenDocument = onCall({ maxInstances: 5, timeoutSeconds: 60 }, async request => {
+  if (request.auth?.token.admin !== true) throw new HttpsError('permission-denied', 'Administrator access required.');
+  try { return { status: await screenFile(request.data?.path) }; }
+  catch { throw new HttpsError('failed-precondition', 'Document screening could not be completed.'); }
+});
 
 // Grants limit each upload to the named files and expire after 30 minutes.
 exports.requestUploadGrant = onCall({

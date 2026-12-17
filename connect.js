@@ -27,6 +27,8 @@ const uploadAuth = getAuth(uploadApp);
 const uploadStorage = getStorage(uploadApp);
 const uploadDb = getFirestore(uploadApp);
 const requestGrant = httpsCallable(getFunctions(uploadApp), 'requestUploadGrant');
+const screenDocument = httpsCallable(getFunctions(app), 'screenDocument');
+const screenOwnUpload = httpsCallable(getFunctions(uploadApp), 'screenOwnUpload');
 let uploadSession;
 async function ensureUploadSession() {
   if (!uploadSession) uploadSession = (async () => {
@@ -57,6 +59,7 @@ window.__uploadChimwemweFile = async (uploadId, filename, file) => {
   const contentType = extensions[filename.split('.').pop().toLowerCase()];
   if (!contentType) throw new Error('Unsupported file format');
   await uploadBytes(ref(uploadStorage, path), file, { contentType });
+  await screenOwnUpload({ path });
   return path;
 };
 window.__recordChimwemweUpload = async (uploadId, details, paths) => {
@@ -72,8 +75,15 @@ const $ = id => document.getElementById(id);
 const statuses = ['Received', 'In review', 'Documents needed', 'Submitted to university', 'Decision received', 'Closed'];
 const trackingDialog = $('tracking-dialog');
 const adminDialog = $('admin-dialog');
-document.querySelectorAll('.js-track-open').forEach(button => button.addEventListener('click', () => trackingDialog.showModal()));
+document.querySelectorAll('.js-track-open').forEach(button => button.addEventListener('click', () => {
+  if (button.dataset.reference) {
+    $('tracking-reference').value = button.dataset.reference;
+    $('tracking-result').textContent = '';
+  }
+  trackingDialog.showModal();
+}));
 document.querySelectorAll('.js-admin-open').forEach(button => button.addEventListener('click', () => adminDialog.showModal()));
+if (new URLSearchParams(location.search).get('admin') === '1') adminDialog.showModal();
 document.querySelectorAll('.js-privacy-open').forEach(button => button.addEventListener('click', () => $('privacy-dialog').showModal()));
 document.querySelectorAll('[data-close-dialog]').forEach(button => button.addEventListener('click', () => $(button.dataset.closeDialog).close()));
 $('tracking-form').addEventListener('submit', async event => {
@@ -111,7 +121,9 @@ function updateAdminView() {
   $('admin-total').textContent = cards.length;
   $('admin-new').textContent = cards.filter(card => card.dataset.status === 'Received').length;
   $('admin-pending').textContent = cards.filter(card => !['Closed', 'Decision received'].includes(card.dataset.status)).length;
+  $('admin-submitted').textContent = cards.filter(card => card.dataset.status === 'Submitted to university').length;
   $('admin-file-count').textContent = $('admin-uploads').querySelectorAll('.admin-card').length;
+  $('admin-files').textContent = [...$('admin-uploads').querySelectorAll('.admin-card')].reduce((sum, card) => sum + Number(card.dataset.files || 0), 0);
 }
 $('admin-search').addEventListener('input', updateAdminView);
 $('admin-filter').addEventListener('change', updateAdminView);
@@ -137,6 +149,11 @@ async function loadAdmin() {
       }
     }
     const [applications, uploads] = await Promise.all([allRecords('applications'), allRecords('uploads')]);
+    const tracks = new Map();
+    for (let i = 0; i < applications.length; i += 20) {
+      const batch = await Promise.all(applications.slice(i, i + 20).map(entry => getDoc(doc(db, 'tracking', entry.id))));
+      batch.forEach(entry => tracks.set(entry.id, entry));
+    }
     const list = $('admin-applications');
     list.replaceChildren();
     for (const entry of applications) {
@@ -155,7 +172,7 @@ async function loadAdmin() {
       if (data.shortlistedUniversities?.length) card.append(element('p', `Shortlist ${data.shortlistedUniversities.join(', ')}`));
       if (data.goals || data.partnership) card.append(element('p', data.goals || data.partnership));
       const trackRef = doc(db, 'tracking', entry.id);
-      const track = await getDoc(trackRef);
+      const track = tracks.get(entry.id);
       const select = element('select');
       select.setAttribute('aria-label', `Status for ${entry.id}`);
       for (const status of statuses) select.add(new Option(status, status));
@@ -183,20 +200,27 @@ async function loadAdmin() {
     for (const entry of uploads) {
       const data = entry.data();
       const card = element('article', '', 'admin-card');
+      card.dataset.files = (data.paths || []).length;
       card.append(element('h3', data.studentName || 'Document upload'));
       card.append(element('p', [data.contact, data.target, data.applicationRef].filter(Boolean).join(' · ')));
       for (const path of data.paths || []) {
-        const button = element('button', `Download ${path.split('/').pop()}`, 'button secondary');
+        const button = element('button', `Screen and download ${path.split('/').pop()}`, 'button secondary');
         button.type = 'button';
         button.addEventListener('click', async () => {
           button.disabled = true;
           try {
+            button.textContent = 'Screening…';
+            const result = await screenDocument({ path });
+            if (result.data.status !== 'passed') {
+              $('admin-message').textContent = 'File held for review. Ask the student for a PDF, image or DOCX copy, or review securely in Firebase.';
+              return;
+            }
             const blob = await getBlob(ref(storage, path));
             const url = URL.createObjectURL(blob);
             const link = element('a'); link.href = url; link.download = path.split('/').pop(); link.click();
             setTimeout(() => URL.revokeObjectURL(url), 10000);
           } catch { $('admin-message').textContent = 'Could not download this file.'; }
-          finally { button.disabled = false; }
+          finally { button.disabled = false; button.textContent = `Screen and download ${path.split('/').pop()}`; }
         });
         card.append(button);
       }
@@ -222,7 +246,11 @@ $('admin-login').addEventListener('submit', async event => {
   event.preventDefault();
   $('admin-message').textContent = 'Signing in…';
   try { await signInWithEmailAndPassword(auth, $('admin-email').value, $('admin-password').value); $('admin-password').value = ''; }
-  catch { $('admin-message').textContent = 'Sign-in failed. Check your email and password.'; }
+  catch (error) {
+    $('admin-message').textContent = error.code === 'auth/network-request-failed' ? 'Connection failed. Check your internet and retry.' :
+      error.code === 'auth/too-many-requests' ? 'Too many attempts. Please wait before trying again.' :
+      'Sign-in failed. Check your email and password, or use Set or reset password.';
+  }
 });
 $('admin-reset').addEventListener('click', async () => {
   const email = $('admin-email');
