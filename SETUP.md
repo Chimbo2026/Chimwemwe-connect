@@ -26,7 +26,8 @@ reference private.
 Uploads use the `requestUploadGrant` callable function. Deploy Functions,
 Firestore rules, Storage rules and Hosting together. Set the
 `UPLOAD_RATE_KEY` Functions secret to a random value before deployment.
-The service limits grants to five per IP and 100 globally per UTC day.
+The service limits grants to 30 per anonymous account, 200 per IP and 3,000
+globally per UTC day. Shared networks can reach the IP limit together.
 Each grant expires after 30 minutes and permits only the named files.
 The Firebase Storage service agent needs the
 `roles/firebaserules.firestoreServiceAgent` role for cross-service rules.
@@ -64,8 +65,9 @@ or scheduled cleanup if automated housekeeping is needed.
 
 ## File screening
 
-The upload client requests server screening after each file is uploaded.
-The server checks file signatures and content. The dashboard screens existing files before download. Storage
+The upload client sends each file to the authenticated server function.
+The server checks file signatures and content before saving it to Storage.
+The dashboard screens existing files before download. Storage
 rules allow administrator downloads only after screening passes. Legacy DOC
 files are held for review. Screening does not detect all malware, compressed
 PDF actions, or malicious image payloads. Configure a managed antivirus

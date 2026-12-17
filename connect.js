@@ -1,7 +1,7 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js';
 import { getAuth, signInWithEmailAndPassword, signInAnonymously, signOut, onAuthStateChanged, sendPasswordResetEmail } from 'https://www.gstatic.com/firebasejs/11.1.0/firebase-auth.js';
 import { getFirestore, collection, doc, writeBatch, serverTimestamp, getDoc, getDocs, query, orderBy, limit, startAfter, setDoc } from 'https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js';
-import { getStorage, ref, uploadBytes, getBlob } from 'https://www.gstatic.com/firebasejs/11.1.0/firebase-storage.js';
+import { getStorage, ref, getBlob } from 'https://www.gstatic.com/firebasejs/11.1.0/firebase-storage.js';
 import { getFunctions, httpsCallable } from 'https://www.gstatic.com/firebasejs/11.1.0/firebase-functions.js';
 
 const config = {
@@ -24,11 +24,10 @@ const storage = getStorage(app);
 // Keep anonymous upload sessions separate from administrator sign-in.
 const uploadApp = initializeApp(config, 'document-upload');
 const uploadAuth = getAuth(uploadApp);
-const uploadStorage = getStorage(uploadApp);
 const uploadDb = getFirestore(uploadApp);
 const requestGrant = httpsCallable(getFunctions(uploadApp), 'requestUploadGrant');
 const screenDocument = httpsCallable(getFunctions(app), 'screenDocument');
-const screenOwnUpload = httpsCallable(getFunctions(uploadApp), 'screenOwnUpload');
+const submitDocumentFile = httpsCallable(getFunctions(uploadApp), 'submitDocumentFile', { timeout: 120000 });
 let uploadSession;
 async function ensureUploadSession() {
   if (!uploadSession) uploadSession = (async () => {
@@ -53,14 +52,14 @@ window.__submitChimwemweApplication = async payload => {
 
 window.__uploadChimwemweFile = async (uploadId, filename, file) => {
   if (!DOCUMENT_UPLOADS_ENABLED) throw new Error('Document uploads are paused');
-  const user = await ensureUploadSession();
-  const path = `studentUploads/${user.uid}/${uploadId}/${filename}`;
-  const extensions = { pdf: 'application/pdf', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp', doc: 'application/msword', docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' };
-  const contentType = extensions[filename.split('.').pop().toLowerCase()];
-  if (!contentType) throw new Error('Unsupported file format');
-  await uploadBytes(ref(uploadStorage, path), file, { contentType });
-  await screenOwnUpload({ path });
-  return path;
+  await ensureUploadSession();
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  let binary = '';
+  for (let offset = 0; offset < bytes.length; offset += 16384) {
+    binary += String.fromCharCode(...bytes.subarray(offset, offset + 16384));
+  }
+  const result = await submitDocumentFile({ uploadId, filename, content: btoa(binary) });
+  return result.data.path;
 };
 window.__recordChimwemweUpload = async (uploadId, details, paths) => {
   const user = await ensureUploadSession();

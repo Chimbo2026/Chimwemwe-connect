@@ -3,7 +3,7 @@ const { defineSecret } = require('firebase-functions/params');
 const { initializeApp } = require('firebase-admin/app');
 const { getFirestore, Timestamp } = require('firebase-admin/firestore');
 const { getStorage } = require('firebase-admin/storage');
-const { createHmac, randomUUID } = require('node:crypto');
+const { createHmac, createHash, randomUUID } = require('node:crypto');
 
 initializeApp();
 const db = getFirestore();
@@ -89,6 +89,49 @@ exports.screenDocument = onCall({ maxInstances: 5, timeoutSeconds: 60 }, async r
   catch { throw new HttpsError('failed-precondition', 'Document screening could not be completed.'); }
 });
 
+// The server writes screened files to Storage so uploads do not depend on
+// cross-service Storage rules or browser access to the bucket.
+exports.submitDocumentFile = onCall({ maxInstances: 5, concurrency: 2, timeoutSeconds: 120, memory: '512MiB' }, async request => {
+  const { uploadId, filename, content } = request.data || {};
+  if (!request.auth || request.auth.token.firebase?.sign_in_provider !== 'anonymous' ||
+      typeof uploadId !== 'string' || !/^[a-f0-9-]{36}$/i.test(uploadId)) {
+    throw new HttpsError('permission-denied', 'An upload session is required.');
+  }
+  const grant = (await db.doc('uploadGrants/' + uploadId).get()).data();
+  if (!grant || grant.ownerUid !== request.auth.uid || grant.expiresAt.toMillis() <= Date.now() ||
+      !grant.filenames.includes(filename)) throw new HttpsError('permission-denied', 'Upload session expired.');
+  if (typeof content !== 'string' || !content.length || content.length > Math.ceil(maxBytes / 3) * 4) {
+    throw new HttpsError('invalid-argument', 'File must be between 1 byte and 15 MB.');
+  }
+  const bytes = Buffer.from(content, 'base64');
+  if (!bytes.length || bytes.length > maxBytes || bytes.toString('base64') !== content) {
+    throw new HttpsError('invalid-argument', 'Invalid file data.');
+  }
+  const types = { pdf: 'application/pdf', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png',
+    webp: 'image/webp', doc: 'application/msword', docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' };
+  const type = types[filename.split('.').pop().toLowerCase()];
+  if (!type) throw new HttpsError('invalid-argument', 'Unsupported file format.');
+  let status;
+  try { status = screenBytes(bytes, filename); } catch { status = 'quarantined'; }
+  if (status === 'quarantined') throw new HttpsError('invalid-argument', 'This file could not be screened. Please export a new PDF or photo.');
+  const path = 'studentUploads/' + request.auth.uid + '/' + uploadId + '/' + filename;
+  const file = getStorage().bucket(bucketName).file(path);
+  const digest = createHash('sha256').update(bytes).digest('hex');
+  try {
+    await file.save(bytes, { resumable: false, metadata: { contentType: type,
+      metadata: { scanStatus: status, scanVersion: '1', sha256: digest } },
+      preconditionOpts: { ifGenerationMatch: 0 } });
+  } catch (error) {
+    if (Number(error.code) !== 412) {
+      console.error('Document storage failed', { code: String(error.code || 'unknown') });
+      throw new HttpsError('unavailable', 'Storage is temporarily unavailable. Please retry.');
+    }
+    const [metadata] = await file.getMetadata();
+    if (metadata.metadata?.sha256 !== digest) throw new HttpsError('already-exists', 'A different file already uses this name.');
+  }
+  return { path, status };
+});
+
 // Grants limit each upload to the named files and expire after 30 minutes.
 exports.requestUploadGrant = onCall({
   secrets: [rateKey], maxInstances: 5, timeoutSeconds: 30
@@ -108,20 +151,24 @@ exports.requestUploadGrant = onCall({
   const day = new Date().toISOString().slice(0, 10);
   const hash = createHmac('sha256', rateKey.value()).update(day + ':' + ip).digest('hex');
   const ipCounter = db.doc('uploadRateLimits/' + day + '_' + hash);
+  const userHash = createHmac('sha256', rateKey.value()).update(day + ':user:' + request.auth.uid).digest('hex');
+  const userCounter = db.doc('uploadRateLimits/' + day + '_user_' + userHash);
   const globalCounter = db.doc('uploadRateLimits/' + day + '_global');
   const uploadId = randomUUID();
   const grant = db.doc('uploadGrants/' + uploadId);
   await db.runTransaction(async transaction => {
-    const [ipSnap, globalSnap] = await Promise.all([
-      transaction.get(ipCounter), transaction.get(globalCounter)
+    const [ipSnap, globalSnap, userSnap] = await Promise.all([
+      transaction.get(ipCounter), transaction.get(globalCounter), transaction.get(userCounter)
     ]);
     const ipCount = ipSnap.data()?.count || 0;
     const globalCount = globalSnap.data()?.count || 0;
-    if (ipCount >= 5 || globalCount >= 100) {
-      throw new HttpsError('resource-exhausted', 'Daily upload limit reached. Please contact admissions.');
+    const userCount = userSnap.data()?.count || 0;
+    if (userCount >= 30 || ipCount >= 200 || globalCount >= 3000) {
+      throw new HttpsError('resource-exhausted', 'Upload limit reached. Please try again after midnight UTC or contact admissions.');
     }
     transaction.set(ipCounter, { count: ipCount + 1, day });
     transaction.set(globalCounter, { count: globalCount + 1, day });
+    transaction.set(userCounter, { count: userCount + 1, day });
     transaction.create(grant, {
       ownerUid: request.auth.uid, filenames,
       expiresAt: Timestamp.fromMillis(Date.now() + 30 * 60 * 1000)

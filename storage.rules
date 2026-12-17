@@ -4,20 +4,10 @@ service firebase.storage {
     function isAdmin() {
       return request.auth != null && request.auth.token.admin == true;
     }
-    function hasGrant(uid, uploadId, filename) {
-      // Read the short-lived grant issued by the upload service.
-      let grant = firestore.get(/databases/(default)/documents/uploadGrants/$(uploadId)).data;
-      return grant.ownerUid == uid && request.time < grant.expiresAt &&
-        filename in grant.filenames;
-    }
     match /studentUploads/{uid}/{uploadId}/{filename} {
       allow read: if isAdmin() && resource.metadata.scanStatus == 'passed';
-      allow create: if request.auth != null && request.auth.uid == uid &&
-        hasGrant(uid, uploadId, filename) &&
-        request.resource.size > 0 && request.resource.size <= 15 * 1024 * 1024 &&
-        request.resource.metadata.keys().hasOnly([]) &&
-        request.resource.contentType.matches('application/pdf|image/jpeg|image/png|image/webp|application/msword|application/vnd.openxmlformats-officedocument.wordprocessingml.document');
-      allow update, delete: if false;
+      // Uploads are validated and written by the server.
+      allow write: if false;
     }
   }
 }
