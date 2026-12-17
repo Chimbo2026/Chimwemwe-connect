@@ -94,21 +94,37 @@ $('tracking-form').addEventListener('submit', async event => {
   try {
     const result = await getDoc(doc(db, 'tracking', id));
     output.textContent = result.exists() ? `Application status: ${result.data().status}` : 'Reference not found. Check your reference and try again.';
+    if (result.exists()) {
+      try {
+        const history = await getDoc(doc(db, 'statusHistory', id));
+        const events = history.data()?.events || [];
+        if (events.length) {
+          const list = element('ul');
+          for (const event of events) list.append(element('li', event.status + ' · ' + event.at.toDate().toLocaleString()));
+          output.append(element('p', 'Status history'), list);
+        }
+      } catch { /* Current status remains available if history cannot load. */ }
+    }
   } catch { output.textContent = 'Tracking is unavailable. Please try again later.'; }
 });
 
 function clearAdmin() {
   $('admin-applications').replaceChildren();
   $('admin-uploads').replaceChildren();
+  $('admin-notifications').replaceChildren();
   $('admin-content').hidden = true;
   $('admin-login').hidden = false;
 }
 function updateAdminView() {
   const search = $('admin-search').value.trim().toLowerCase();
   const status = $('admin-filter').value;
+  const university = $('admin-university').value;
+  const documents = $('admin-document-filter').value;
   let visible = 0;
   for (const card of $('admin-applications').querySelectorAll('.admin-card')) {
-    const matches = card.textContent.toLowerCase().includes(search) && (!status || card.dataset.status === status);
+    const matches = card.textContent.toLowerCase().includes(search) && (!status || card.dataset.status === status) &&
+      (!university || JSON.parse(card.dataset.universities).includes(university)) &&
+      (!documents || (documents === 'yes') === (card.dataset.hasUploads === 'true'));
     card.hidden = !matches;
     if (matches) visible++;
   }
@@ -126,6 +142,8 @@ function updateAdminView() {
 }
 $('admin-search').addEventListener('input', updateAdminView);
 $('admin-filter').addEventListener('change', updateAdminView);
+$('admin-university').addEventListener('change', updateAdminView);
+$('admin-document-filter').addEventListener('change', updateAdminView);
 function element(tag, text, className) {
   const node = document.createElement(tag);
   if (text) node.textContent = text;
@@ -148,6 +166,12 @@ async function loadAdmin() {
       }
     }
     const [applications, uploads] = await Promise.all([allRecords('applications'), allRecords('uploads')]);
+    const linked = new Set(uploads.map(entry => entry.data().applicationRef).filter(Boolean));
+    const universities = new Set(applications.flatMap(entry => entry.data().shortlistedUniversities || []));
+    const universityFilter = $('admin-university'), selected = universityFilter.value;
+    universityFilter.replaceChildren(new Option('All universities', ''));
+    for (const name of [...universities].sort()) universityFilter.add(new Option(name, name));
+    if (universities.has(selected)) universityFilter.value = selected;
     const tracks = new Map();
     for (let i = 0; i < applications.length; i += 20) {
       const batch = await Promise.all(applications.slice(i, i + 20).map(entry => getDoc(doc(db, 'tracking', entry.id))));
@@ -158,6 +182,8 @@ async function loadAdmin() {
     for (const entry of applications) {
       const data = entry.data();
       const card = element('article', '', 'admin-card');
+      card.dataset.universities = JSON.stringify(data.shortlistedUniversities || []);
+      card.dataset.hasUploads = String(linked.has(entry.id));
       card.append(element('h3', data.fullName || data.organization || 'Enquiry'));
       card.append(element('p', `Reference ${entry.id} · ${data.email || ''} · ${data.country || ''}`));
       card.append(element('p', [data.contact, data.degree, data.intake, data.major, data.phone].filter(Boolean).join(' · ')));
@@ -169,6 +195,7 @@ async function loadAdmin() {
         card.append(link);
       }
       if (data.shortlistedUniversities?.length) card.append(element('p', `Shortlist ${data.shortlistedUniversities.join(', ')}`));
+      card.append(element('p', linked.has(entry.id) ? 'Documents linked' : 'No uploads linked to this reference'));
       if (data.goals || data.partnership) card.append(element('p', data.goals || data.partnership));
       const trackRef = doc(db, 'tracking', entry.id);
       const track = tracks.get(entry.id);
@@ -227,6 +254,24 @@ async function loadAdmin() {
     }
     if (!uploads.length) uploadList.append(element('p', 'No document uploads yet.'));
     updateAdminView();
+    const inbox = $('admin-notifications');
+    inbox.replaceChildren();
+    const notices = await getDocs(query(collection(db, 'adminNotifications'), orderBy('createdAt', 'desc'), limit(50)));
+    for (const entry of notices.docs) {
+      const data = entry.data(), card = element('article', '', 'admin-card');
+      card.append(element('p', data.kind + ' · ' + data.reference));
+      if (!data.read) {
+        const button = element('button', 'Mark as read', 'button secondary');
+        button.type = 'button';
+        button.onclick = async () => {
+          try { await setDoc(entry.ref, { read: true }, { merge: true }); button.remove(); }
+          catch { button.textContent = 'Retry marking as read'; }
+        };
+        card.append(button);
+      }
+      inbox.append(card);
+    }
+    if (notices.empty) inbox.append(element('p', 'No recent notifications.'));
     $('admin-message').textContent = `Showing ${applications.length} applications and ${uploads.length} uploads.`;
   } catch { $('admin-message').textContent = 'Could not load records. Check your administrator access and Firebase setup.'; }
 }

@@ -73,3 +73,38 @@ files are held for review. Screening does not detect all malware, compressed
 PDF actions, or malicious image payloads. Configure a managed antivirus
 scanner before treating uploaded documents as safe to open. Review held files
 in an isolated environment using authorized Firebase console access.
+
+## Admissions updates and email
+
+Application and document submissions appear in the administrator inbox.
+Status changes appear in the student's reference-based tracking history.
+Email notices are queued for the admissions address and for students whose
+application includes an email address. Delivery requires a verified Resend
+sender and API key.
+
+Set `privateSettings/notifications` in Firestore with `adminEmail` and
+`from` (a verified sender email). Store the Resend API key in Google Secret
+Manager as `RESEND_API_KEY` and grant the Functions runtime service account
+Secret Manager Secret Accessor on that secret. Never put the key in source
+control or in a client-readable document. The scheduled worker retries
+delivery every five minutes. Review failed records in the private
+`notificationOutbox` collection and monitor function logs.
+
+## Antivirus
+
+The private Cloud Run service scans uploads with ClamAV. The upload function
+fails closed when scanning is unavailable. Existing files require a new
+scan before administrator download. Legacy Word files remain held for review.
+Cloud Run and Cloud Build incur usage charges. The scanner image contains
+signatures at build time and updates them with freshclam while running.
+Rebuild regularly to keep cold starts current. The deployment helper in
+`admin-tools/deploy-scanner.cjs` requires a short-lived Google access token
+and appropriate project permissions. Update the scanner URL in
+`functions/index.js` if the service URL changes.
+
+## Custom domain
+
+Register a domain you control, add it under Firebase Hosting custom domains,
+and follow the DNS verification and routing records shown by Firebase.
+Wait for the managed TLS certificate before sharing the new address.
+Configure a verified sending domain with Resend separately for email.

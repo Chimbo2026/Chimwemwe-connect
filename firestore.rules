@@ -248,6 +248,19 @@ service cloud.firestore {
       allow update, delete: if false;
     }
 
+    match /adminNotifications/{id} {
+      allow read: if isAdmin();
+      allow update: if isAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read']) &&
+        request.resource.data.read is bool;
+      allow create, delete: if false;
+    }
+
+    // A reference is a random 20-character ID. History contains only status and time.
+    match /statusHistory/{id} {
+      allow get: if id.matches('^[A-Za-z0-9]{20}$');
+      allow list, write: if false;
+    }
+
     // Default deny for all other collections and subcollections
     match /{document=**} {
       allow read, write: if false;

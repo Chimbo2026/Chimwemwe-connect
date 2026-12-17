@@ -4,12 +4,31 @@ const { initializeApp } = require('firebase-admin/app');
 const { getFirestore, Timestamp } = require('firebase-admin/firestore');
 const { getStorage } = require('firebase-admin/storage');
 const { createHmac, createHash, randomUUID } = require('node:crypto');
+const { GoogleAuth } = require('google-auth-library');
 
 initializeApp();
 const db = getFirestore();
+Object.assign(exports, require('./admissions'));
 const rateKey = defineSecret('UPLOAD_RATE_KEY');
 const bucketName = 'chimwemwe-connect-e9ac7.firebasestorage.app';
 const maxBytes = 15 * 1024 * 1024;
+const scannerUrl = 'https://chimwemwe-scanner-xq2lyclkwa-uc.a.run.app';
+let scannerClient;
+async function antivirus(bytes) {
+  const client = await (scannerClient ||= new GoogleAuth().getIdTokenClient(scannerUrl).catch(error => {
+    scannerClient = null;
+    throw error;
+  }));
+  const headers = await client.getRequestHeaders();
+  const response = await fetch(scannerUrl + '/scan', {
+    method: 'POST', headers: { Authorization: headers.get('authorization'), 'Content-Type': 'application/octet-stream' },
+    body: bytes, signal: AbortSignal.timeout(110000)
+  });
+  if (!response.ok) throw new Error('Antivirus unavailable');
+  const result = await response.json();
+  if (!['clean', 'infected'].includes(result.status)) throw new Error('Invalid antivirus response');
+  return result.status;
+}
 
 // Preliminary checks only. This is not a substitute for an antivirus engine.
 function screenBytes(bytes, name) {
@@ -56,15 +75,16 @@ async function screenFile(path) {
   }
   const file = getStorage().bucket(bucketName).file(path);
   const [metadata] = await file.getMetadata();
-  if (metadata.metadata?.scanVersion === '1' && ['passed', 'review', 'quarantined'].includes(metadata.metadata.scanStatus)) {
+  if (metadata.metadata?.scanVersion === '2' && ['passed', 'review', 'quarantined'].includes(metadata.metadata.scanStatus)) {
     return metadata.metadata.scanStatus;
   }
   let status = 'quarantined';
   if (Number(metadata.size) > 0 && Number(metadata.size) <= maxBytes) {
     const [bytes] = await file.download();
     try { status = screenBytes(bytes, path.split('/').pop()); } catch { status = 'quarantined'; }
+    if (status !== 'quarantined' && await antivirus(bytes) !== 'clean') status = 'quarantined';
   }
-  await file.setMetadata({ metadata: { ...metadata.metadata, firebaseStorageDownloadTokens: null, scanStatus: status, scanVersion: '1' } });
+  await file.setMetadata({ metadata: { ...metadata.metadata, firebaseStorageDownloadTokens: null, scanStatus: status, scanVersion: '2' } });
   return status;
 }
 
@@ -83,7 +103,7 @@ exports.screenOwnUpload = onCall({ maxInstances: 5, timeoutSeconds: 60 }, async 
   catch { throw new HttpsError('failed-precondition', 'Document screening could not be completed.'); }
 });
 
-exports.screenDocument = onCall({ maxInstances: 5, timeoutSeconds: 60 }, async request => {
+exports.screenDocument = onCall({ maxInstances: 5, timeoutSeconds: 120 }, async request => {
   if (request.auth?.token.admin !== true) throw new HttpsError('permission-denied', 'Administrator access required.');
   try { return { status: await screenFile(request.data?.path) }; }
   catch { throw new HttpsError('failed-precondition', 'Document screening could not be completed.'); }
@@ -114,12 +134,18 @@ exports.submitDocumentFile = onCall({ maxInstances: 5, concurrency: 2, timeoutSe
   let status;
   try { status = screenBytes(bytes, filename); } catch { status = 'quarantined'; }
   if (status === 'quarantined') throw new HttpsError('invalid-argument', 'This file could not be screened. Please export a new PDF or photo.');
+  try {
+    if (await antivirus(bytes) !== 'clean') throw new HttpsError('invalid-argument', 'This file was flagged by the antivirus scanner.');
+  } catch (error) {
+    if (error instanceof HttpsError) throw error;
+    throw new HttpsError('unavailable', 'Antivirus scanning is temporarily unavailable. Please retry.');
+  }
   const path = 'studentUploads/' + request.auth.uid + '/' + uploadId + '/' + filename;
   const file = getStorage().bucket(bucketName).file(path);
   const digest = createHash('sha256').update(bytes).digest('hex');
   try {
     await file.save(bytes, { resumable: false, metadata: { contentType: type,
-      metadata: { scanStatus: status, scanVersion: '1', sha256: digest } },
+      metadata: { scanStatus: status, scanVersion: '2', sha256: digest } },
       preconditionOpts: { ifGenerationMatch: 0 } });
   } catch (error) {
     if (Number(error.code) !== 412) {
