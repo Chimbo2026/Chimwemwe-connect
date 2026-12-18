@@ -310,6 +310,12 @@
     .apply-tabs button { min-height:48px; border:0; border-radius:999px; background:transparent; color:var(--muted); font:700 .85rem var(--sans); cursor:pointer; }
     .apply-tabs button[aria-pressed="true"] { background:var(--green); color:white; box-shadow:0 8px 22px #1e695b30; }
     .apply-fields { display:grid; grid-template-columns:1fr 1fr; gap:15px 18px; }
+    .application-progress { margin:0 0 20px; color:var(--green); font-size:.82rem; font-weight:700; }
+    .application-progress progress { display:block; width:100%; height:7px; margin-top:8px; accent-color:var(--green); }
+    .application-step-title { margin:0 0 14px; font:500 1.45rem var(--serif); }
+    .application-step-actions { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:20px; }
+    .application-draft-note { color:var(--muted); font-size:.75rem; margin:10px 0; }
+    .application-review { white-space:pre-wrap; overflow-wrap:anywhere; color:var(--ink); font:400 .9rem/1.6 var(--sans); }
     .apply-field { display:grid; gap:6px; font-size:.8rem; font-weight:700; }
     .apply-field.wide { grid-column:1/-1; }
     .apply-field input,.apply-field select,.apply-field textarea { width:100%; min-height:47px; padding:11px 13px; border:1px solid #d7e0dc; border-radius:12px; background:white; color:var(--ink); font:400 .9rem var(--sans); box-shadow:0 2px 6px #102c360c; }
@@ -926,8 +932,11 @@ Kind regards,
       <div class="apply-top"><div><h2 id="apply-title">Start your application</h2><p>Tell us a little about your plans and prepare an enquiry summary.</p></div><button class="dialog-close" type="button" aria-label="Close application form">×</button></div>
       <div class="apply-tabs" role="group" aria-label="Application type"><button type="button" data-apply-type="student" aria-pressed="true">♧ &nbsp; Apply as a Student</button><button type="button" data-apply-type="partner" aria-pressed="false">↔ &nbsp; Apply as a Partner</button></div>
       <div class="apply-shortlist-banner" id="apply-shortlist-banner" hidden><strong>Included from your shortlist</strong><span id="apply-shortlist-names"></span></div>
-      <form id="apply-form">
-        <div class="apply-fields" id="student-fields">
+      <form id="apply-form" novalidate>
+        <div class="application-progress" aria-live="polite"><span id="application-step-label">Step 1 of 3</span><progress id="application-progress" max="3" value="1" aria-label="Application progress"></progress></div>
+        <h3 class="application-step-title" id="application-step-title" tabindex="-1">Personal details</h3>
+        <div id="student-fields">
+          <div class="apply-fields" data-application-step="0">
           <label class="apply-field">Full Name<input name="fullName" autocomplete="name" placeholder="Chimwemwe Mtonga" required></label>
           <label class="apply-field">Email Address<input name="email" type="email" autocomplete="email" placeholder="you@email.com" required></label>
           <label class="apply-field wide">WhatsApp / Phone Number<span class="phone-row"><select name="phoneCode" aria-label="Phone country code"><option value="+86" selected>+86</option><option value="+260">+260</option><option value="+1">+1</option><option value="+44">+44</option><option value="+91">+91</option><option value="+27">+27</option></select><input name="phone" type="tel" autocomplete="tel-national" placeholder="977 000 000"></span></label>
@@ -935,20 +944,36 @@ Kind regards,
           <label class="apply-field">Target degree level<select name="degree" required><option value="">Select degree level</option><option>Bachelor's</option><option>Master's</option><option>PhD</option><option>Language study</option></select></label>
           <label class="apply-field">Target intake<select name="intake" required><option value="">Select intake</option><option>2027</option><option>2028</option><option>Not sure yet</option></select></label>
           <label class="apply-field wide">Preferred Field / Major<input name="major" placeholder="Artificial Intelligence"></label>
+          </div>
+          <div class="apply-fields" data-application-step="1" hidden>
           <div class="apply-field wide"><div class="upload-inline"><div><strong>Application documents</strong><span class="upload-paused">Document uploads are temporarily paused while secure storage is configured. You can still submit your enquiry.</span><span class="uploads-available">Upload your passport, transcripts, medical form or CV here.</span></div><button class="button secondary js-upload-open" type="button">Upload PDFs <span aria-hidden="true">&nbsp;↑</span></button></div></div>
           <label class="apply-field wide">Or paste a Documents Folder Link (optional)<input name="documentsUrl" type="url" placeholder="https://drive.google.com/drive/folders/..." pattern="https://.*"></label>
           <label class="apply-field wide">Detailed Reason for Reaching Out<textarea name="goals" placeholder="Tell us about your goals, background and any questions you have."></textarea></label>
+          </div>
         </div>
-        <div class="apply-fields" id="partner-fields" hidden>
+        <div id="partner-fields" hidden>
+          <div class="apply-fields" data-application-step="0">
           <label class="apply-field">Organization name<input name="organization" autocomplete="organization" placeholder="Your school or organization" disabled></label>
           <label class="apply-field">Contact person<input name="contact" autocomplete="name" placeholder="Full name" disabled></label>
           <label class="apply-field">Email address<input name="partnerEmail" type="email" autocomplete="email" placeholder="you@organization.com" disabled></label>
           <label class="apply-field">Country<input name="partnerCountry" autocomplete="country-name" placeholder="Your country" disabled></label>
+          </div>
+          <div class="apply-fields" data-application-step="1" hidden>
           <label class="apply-field wide">Supporting Documents / Profile Link (optional)<input name="partnerDocumentsUrl" type="url" placeholder="https://drive.google.com/..." pattern="https://.*" disabled></label>
           <label class="apply-field wide">How would you like to partner?<textarea name="partnership" placeholder="Tell us about your organization and partnership idea." disabled></textarea></label>
+          </div>
         </div>
-        <label class="consent-line"><input type="checkbox" required> I agree to share my application details with Chimwemwe Connect for admissions support.</label>
-        <div class="apply-footer"><p class="apply-privacy">Your enquiry and optional documents link are shared with Chimwemwe Connect admissions for application support. Never include passwords or bank details.</p><button class="button" id="apply-submit-btn" type="submit">Submit Application <span aria-hidden="true">↗</span></button></div>
+        <div id="application-review-step" hidden>
+          <pre class="application-review" id="application-review"></pre>
+          <label class="consent-line"><input id="application-consent" type="checkbox" required> I agree to share my application details with Chimwemwe Connect for admissions support.</label>
+          <p class="apply-privacy">Your enquiry and optional documents link are shared with Chimwemwe Connect admissions for application support. Never include passwords or bank details.</p>
+        </div>
+        <div class="application-step-actions">
+          <button class="button secondary" id="application-back" type="button" hidden>Save and Back</button>
+          <button class="button" id="application-next" type="button">Save and Next</button>
+          <button class="button" id="apply-submit-btn" type="submit" hidden>Submit Application <span aria-hidden="true">↗</span></button>
+        </div>
+        <p class="application-draft-note" id="application-draft-note" role="status">Drafts are restored for 7 days on this device. Files and consent are not saved. Avoid saving on shared devices.</p>
       </form>
       <div class="apply-result" id="apply-result" role="status" aria-live="polite"><h3 id="apply-result-title">Application submitted</h3><p id="apply-result-copy">Your enquiry has been received by Chimwemwe Connect.</p><pre id="apply-summary"></pre><div class="apply-result-actions"><a class="result-btn wa-btn" id="wa-send-summary" href="https://wa.me/8613123905978" target="_blank" rel="noopener">Send on WhatsApp ↗</a><button class="js-upload-open" type="button">Upload Documents ↑</button><button class="js-track-open" id="result-track" type="button" hidden>Track application</button><button type="button" id="copy-summary">Copy summary</button></div></div>
     </div>
@@ -1335,6 +1360,96 @@ Kind regards,
     const applyResult = document.getElementById('apply-result');
     const shortlistBanner = document.getElementById('apply-shortlist-banner');
     const shortlistNames = document.getElementById('apply-shortlist-names');
+    const stepTitle = document.getElementById('application-step-title');
+    const stepLabel = document.getElementById('application-step-label');
+    const stepProgress = document.getElementById('application-progress');
+    const backStep = document.getElementById('application-back');
+    const nextStep = document.getElementById('application-next');
+    const draftNote = document.getElementById('application-draft-note');
+    const reviewStep = document.getElementById('application-review-step');
+    const draftSteps = { student: 0, partner: 0 };
+    const draftLifetime = 7 * 24 * 60 * 60 * 1000;
+    const draftKey = type => 'chimwemwe_application_draft_v1_' + type;
+    let applicationType = 'student';
+    const activeFields = () => applicationType === 'student' ? studentFields : partnerFields;
+    const draftFields = type => (type === 'student' ? studentFields : partnerFields).querySelectorAll('input,select,textarea');
+    function restoreDraft(type) {
+      try {
+        const raw = localStorage.getItem(draftKey(type));
+        if (!raw) return;
+        const draft = JSON.parse(raw);
+        if (!draft.savedAt || Date.now() - draft.savedAt > draftLifetime) {
+          localStorage.removeItem(draftKey(type));
+          return;
+        }
+        draftFields(type).forEach(field => {
+          if (typeof draft.values?.[field.name] === 'string') field.value = draft.values[field.name];
+        });
+        draftSteps[type] = Math.max(0, Math.min(2, Number(draft.step) || 0));
+        draftNote.textContent = 'Your saved draft was restored on this device. Files and consent must be added again.';
+      } catch { /* An unavailable or malformed draft must not block the form. */ }
+    }
+    function saveDraft(step) {
+      const values = {};
+      draftFields(applicationType).forEach(field => { if (field.name) values[field.name] = field.value; });
+      try {
+        localStorage.setItem(draftKey(applicationType), JSON.stringify({ values, step, savedAt: Date.now() }));
+        draftNote.textContent = 'Draft saved on this device. It can be restored for 7 days. Files and consent are not saved.';
+        return true;
+      } catch {
+        draftNote.textContent = 'Draft could not be saved. Check your browser storage settings and try again.';
+        return false;
+      }
+    }
+    function renderStep(focus = false) {
+      const step = draftSteps[applicationType];
+      activeFields().querySelectorAll('[data-application-step]').forEach(section => {
+        section.hidden = Number(section.dataset.applicationStep) !== step;
+      });
+      reviewStep.hidden = step !== 2;
+      stepLabel.textContent = 'Step ' + (step + 1) + ' of 3';
+      stepProgress.value = step + 1;
+      stepTitle.textContent = [applicationType === 'student' ? 'Personal details' : 'Organization details', 'Supporting information', 'Review and submit'][step];
+      backStep.hidden = step === 0;
+      nextStep.hidden = step === 2;
+      document.getElementById('apply-submit-btn').hidden = step !== 2;
+      if (step === 2) {
+        document.getElementById('application-review').textContent = [...draftFields(applicationType)]
+          .filter(field => field.name !== 'phoneCode' && field.value.trim())
+          .map(field => {
+            const label = field.closest('label')?.firstChild?.textContent.trim() || field.name;
+            const value = field.name === 'phone' ? activeFields().querySelector('[name="phoneCode"]').value + ' ' + field.value : field.value;
+            return label + ': ' + value;
+          }).join('\n');
+      }
+      if (focus) {
+        stepTitle.focus({ preventScroll: true });
+        applyDialog.querySelector('.apply-shell').scrollTop = 0;
+      }
+    }
+    function validateStep(step) {
+      const section = activeFields().querySelector('[data-application-step="' + step + '"]');
+      if (!section) return true;
+      const invalid = [...section.querySelectorAll('input,select,textarea')].find(field => !field.disabled && !field.checkValidity());
+      if (!invalid) return true;
+      draftSteps[applicationType] = step;
+      renderStep();
+      invalid.reportValidity();
+      return false;
+    }
+    function moveStep(direction) {
+      const step = draftSteps[applicationType];
+      if (direction > 0 && !validateStep(step)) return;
+      const destination = Math.max(0, Math.min(2, step + direction));
+      if (!saveDraft(destination)) return;
+      draftSteps[applicationType] = destination;
+      renderStep(true);
+    }
+    restoreDraft('student');
+    restoreDraft('partner');
+    renderStep();
+    nextStep.addEventListener('click', () => moveStep(1));
+    backStep.addEventListener('click', () => moveStep(-1));
     function syncApplyShortlistBanner() {
       const names = getShortlistedRows().map(row => row.dataset.name);
       const studentMode = partnerFields.hidden;
@@ -1352,6 +1467,7 @@ Kind regards,
     document.addEventListener('keydown', event => { if (event.key === 'Escape' && applyDialog.open) applyDialog.close(); });
     document.querySelectorAll('[data-apply-type]').forEach(button => button.addEventListener('click', () => {
       const studentMode = button.dataset.applyType === 'student';
+      applicationType = studentMode ? 'student' : 'partner';
       document.querySelectorAll('[data-apply-type]').forEach(tab => tab.setAttribute('aria-pressed', String(tab === button)));
       studentFields.hidden = !studentMode;
       partnerFields.hidden = studentMode;
@@ -1359,12 +1475,17 @@ Kind regards,
       partnerFields.querySelectorAll('input,select,textarea').forEach(field => { field.disabled = studentMode; field.required = !studentMode && ['organization', 'contact', 'partnerEmail', 'partnerCountry'].includes(field.name); });
       applyResult.classList.remove('visible');
       syncApplyShortlistBanner();
+      renderStep();
     }));
     const applySubmitBtn = document.getElementById('apply-submit-btn');
     const applyResultTitle = document.getElementById('apply-result-title');
     const applyResultCopy = document.getElementById('apply-result-copy');
     applyForm.addEventListener('submit', async event => {
       event.preventDefault();
+      if (draftSteps[applicationType] < 2) { moveStep(1); return; }
+      if (!validateStep(0) || !validateStep(1)) return;
+      const consent = document.getElementById('application-consent');
+      if (!consent.reportValidity()) return;
       const formData = new FormData(applyForm);
       const partnerMode = !partnerFields.hidden;
       const shortlistedList = getShortlistedRows().map(row => row.dataset.name).slice(0, 3);
@@ -1405,6 +1526,7 @@ Kind regards,
       try {
         if (!window.__submitChimwemweApplication) throw new Error('Submission service unavailable');
         const refId = await window.__submitChimwemweApplication(payload);
+        try { localStorage.removeItem(draftKey(applicationType)); } catch {}
         applyResultTitle.textContent = 'Application submitted ✓';
         applyResultCopy.textContent = `Application received. Keep reference ${refId} to track your status.`;
         latestApplicationRef = refId;
