@@ -7,7 +7,7 @@ const dashboard=()=>hasPage('student-dashboard')?'<a href="/student-dashboard">M
 const parents=()=>hasPage('parents')?'<a href="/parents">For parents</a>':'';
 const nav = [
   ['Bachelor majors','/majors'], ['University offers','/offers'], ['Deadlines','/deadlines'],
-  ['Scholarships','/scholarships'], ['Cities','/living-costs'], ['Services','/services'],
+  ['Scholarships','/scholarships'], ['Campus life','/campus-life'], ['Cities','/living-costs'], ['Services','/services'],
   ['Documents','/checklist'], ['FAQ','/faq'], ['Pricing','/pricing.html']
 ];
 function navigation(path, dialogs) {

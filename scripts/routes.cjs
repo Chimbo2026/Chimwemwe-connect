@@ -11,6 +11,7 @@ const {renderPrograms}=require('./programs.cjs');
 const {renderTrack}=require('./track-page.cjs');
 const {renderCity}=require('./cities.cjs');
 const {renderGallery}=require('./campus-gallery.cjs');
+const {renderHomeOverview}=require('./home-overview.cjs');
 const origin='https://chimwemwe-connect-e9ac7.web.app';
 const sections={majors:'majors',offers:'offers',deadlines:'deadlines',checklist:'documents','living-costs':'cities',faq:'faq',
   scholarships:'scholarships',graduate:'graduate',services:'services',steps:'steps'};
@@ -19,7 +20,7 @@ for(const u of universities) legacy['offer-'+u.key]='/universities/'+u.id;
 const escape=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>n==null?'Not published':'¥'+Math.round(n).toLocaleString('en-US');
 const range=r=>!r?'Not published':r.min===r.max?money(r.min):money(r.min)+'–'+money(r.max);
-const titles={majors:'Bachelor’s majors',offers:'University offers and costs',deadlines:'Application deadlines',checklist:'Application checklist','living-costs':'Living costs',visa:'Student visas',payments:'Tuition payments',faq:'Frequently asked questions',scholarships:'Scholarships',graduate:'Graduate study',services:'Admissions services',steps:'Application steps',parents:'Guide for parents','student-dashboard':'Student dashboard'};
+const titles={'campus-life':'Explore campus life',majors:'Bachelor’s majors',offers:'University offers and costs',deadlines:'Application deadlines',checklist:'Application checklist','living-costs':'Living costs',visa:'Student visas',payments:'Tuition payments',faq:'Frequently asked questions',scholarships:'Scholarships',graduate:'Graduate study',services:'Admissions services',steps:'Application steps',parents:'Guide for parents','student-dashboard':'Student dashboard'};
 function metadata(html,route,title,description){
   const url=origin+route;
   const tags='<title>'+escape(title)+' | Chimwemwe Connect</title>\n<meta name="description" content="'+escape(description)+'">\n<link rel="canonical" href="'+url+'">\n<meta property="og:type" content="website">\n<meta property="og:title" content="'+escape(title+' | Chimwemwe Connect')+'">\n<meta property="og:description" content="'+escape(description)+'">\n<meta property="og:url" content="'+url+'">\n<meta property="og:image" content="'+origin+'/assets/og-share.jpg">\n<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="'+escape(title+' | Chimwemwe Connect')+'">\n<meta name="twitter:description" content="'+escape(description)+'">\n<meta name="twitter:image" content="'+origin+'/assets/og-share.jpg">';
@@ -38,7 +39,7 @@ function redirectScript(){
 function sectionPage(home,route,id){
   // Keep the shared application dialogs and controls available to the existing handlers.
   const keep=route==='deadlines'?'#deadlines,.timeline':'#'+id;
-  const css='<style>main > section:not('+keep+') { display:none!important; }</style>';
+  const css='<style>main > section:not('+keep+') { display:none!important; }'+(route==='campus-life'?'main > .stats { display:none!important; }':'')+'</style>';
   return metadata(home.replace('</head>',css+'</head>'),'/'+route,titles[route],titles[route]+' for studying in China with Chimwemwe Connect.');
 }
 const pageStyle='<style>*{box-sizing:border-box}body{margin:0;background:#f5f4ee;color:#102c36;font:18px/1.55 system-ui,sans-serif}main,nav{max-width:820px;margin:auto;padding:20px}h1,h2{font-family:Georgia,serif;line-height:1.15}h1{font-size:clamp(32px,7vw,48px)}section,table{background:#fffefa;border:1px solid #cbd9d2;border-radius:16px;margin:18px 0;padding:18px}a{color:#176458}table{width:100%;border-collapse:separate;border-spacing:0}td,th{text-align:left;padding:8px;overflow-wrap:anywhere}button,.handoff{background:#1e695b;color:white;border:0;border-radius:24px;padding:12px 20px;font:inherit}small{overflow-wrap:anywhere}[hidden]{display:none!important}</style>';
@@ -67,7 +68,7 @@ function writeRoutes(out,rendered){
   function write(route,html){const dir=path.join(out,route);fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,'index.html'),applyShell(html,'/'+route));}
   rendered=rendered.replace('<div class="city-grid">','<p><a href="/cities/hangzhou.html">Hangzhou</a> · <a href="/cities/nanjing.html">Nanjing</a></p><div class="city-grid">');
   const home=base(rewriteLinks(rendered)).replace('<div class="faq-list">','<p><a href="/visa">Student visa guide →</a></p><div class="faq-list">').replace('</head>',redirectScript()+'</head>');
-  fs.writeFileSync(path.join(out,'index.html'),applyShell(metadata(home,'/','University admissions in China','Explore university programs, scholarships and application planning in China.'),'/'));
+  fs.writeFileSync(path.join(out,'index.html'),applyShell(metadata(renderHomeOverview(home),'/','University admissions in China','Explore university programs, scholarships and application planning in China.'),'/'));
   for(const page of pages) {
     const route='/'+page.file.replace(/\.html$/,'');
     const file=path.join(out,page.file);
@@ -78,6 +79,7 @@ function writeRoutes(out,rendered){
     fs.writeFileSync(file,applyShell(metadata(shell('<h1>'+escape(page.title)+'</h1>'+body,head),route,page.title,page.description),route));
   }
   for(const [route,id] of Object.entries(sections)) write(route,sectionPage(home,route,id));
+  write('campus-life',sectionPage(home,'campus-life','campuses'));
   for(const u of universities) write('universities/'+u.id,universityPage(u));
   const faq=rendered.match(/<article class="faq-item"><details><summary>What is the difference between an X1 and X2 student visa\?<\/summary>[\s\S]*?<\/article>/)?.[0]||'';
   write('visa',metadata(shell('<h1>Student visas</h1>'+faq.replace('<details>','<details open>')+'<p><a href="/faq">More questions</a></p>'),'/visa',titles.visa,'Read the site’s guidance on X1 and X2 student visas.'));
