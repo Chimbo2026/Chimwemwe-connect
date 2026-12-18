@@ -64,3 +64,5 @@ body[data-shell-page=auth] > main { margin:32px auto; }
 .guide-section { background:#f1f6f1; border-block:1px solid #cbd9d2; padding:24px 0; }
 .guide-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr)); gap:16px; }
 .guide-card { background:#fffefa; border:1px solid #cbd9d2; border-radius:16px; padding:18px; }
+
+#university-cost-cards{scroll-margin-top:140px}
