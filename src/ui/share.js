@@ -1,0 +1,36 @@
+(() => {
+  const $=id=>document.getElementById(id), data=ChimwemweData.universities;
+  const money=n=>n==null?'not published':'¥'+Math.round(n).toLocaleString('en-US');
+  const range=r=>!r?'not published':r.min===r.max?money(r.min):money(r.min)+'–'+money(r.max);
+  let state={ids:[]};
+  try {
+    const encoded=new URLSearchParams(location.search).get('state')||'';
+    if(encoded.length>4000) throw Error('Invalid state');
+    const binary=atob(encoded.replaceAll('-','+').replaceAll('_','/'));
+    state=JSON.parse(new TextDecoder().decode(Uint8Array.from(binary,c=>c.charCodeAt(0))));
+  } catch {}
+  $('intake').textContent=ChimwemweData.siteFacts.intake;
+  const selected=Array.isArray(state.ids)?[...new Set(state.ids)].slice(0,3).map(id=>data.find(u=>u.id===id)).filter(Boolean):[];
+  const summary=$('summary');
+  if(!selected.length) summary.textContent='No universities selected. Return to the site to create a shortlist.';
+  for(const u of selected) {
+    const card=document.createElement('article'), title=document.createElement('h2');title.textContent=u.name;card.append(title);
+    const costs=document.createElement('p');costs.textContent='Year 1 · Before '+range(u.year1.before)+' · After '+range(u.year1.after);card.append(costs);
+    const list=document.createElement('ul');
+    for(const [key,label] of [['applicationFee','Application'],['insurance','Insurance'],['residencePermit','Residence permit'],['medicalCheck','Medical check']]) {
+      const li=document.createElement('li');li.textContent=label+': '+money(u.extras[key]);list.append(li);
+    }
+    card.append(list);summary.append(card);
+  }
+  const dates=selected.flatMap(u=>(u.batches||[]).map(d=>u.shortName+': '+d));
+  for(const text of [dates.length?'Check application windows · '+dates.join('; '):'Confirm the application window with each university.','Prepare documents for the confirmed window.','Review costs and award conditions before applying.']) {
+    const li=document.createElement('li');li.textContent=text;$('steps').append(li);
+  }
+  const phone=ChimwemweCompany.whatsapp;
+  if(/^\d{8,15}$/.test(phone)) {
+    const a=document.createElement('a');a.href='https://wa.me/'+phone;a.textContent='WhatsApp Chimwemwe Connect';$('contact').append(a);
+  } else $('contact').textContent='WhatsApp contact is not configured.';
+  const a=document.createElement('a');a.href=new URL('/',location.href).href;a.textContent=a.href;$('site').append(a);
+  $('print').addEventListener('click',()=>window.print());
+  window.ChimwemweTrack?.('share_parent_opened',{});
+})();

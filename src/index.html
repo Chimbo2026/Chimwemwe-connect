@@ -200,6 +200,10 @@
     .faq-item details[open] > summary:after { content:"−"; }
     .faq-body { padding:0 22px 20px; border-top:1px solid #e9ede8; }
     .faq-body p { margin:14px 0 0; color:var(--muted); font-size:.84rem; }
+    [hidden] { display:none!important; }
+    .four-year-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(125px,1fr)); gap:10px; margin:12px 0; }
+    .four-year-grid > div { border:1px solid #ffffff55; border-radius:12px; padding:12px; }
+    .four-year-view { font-size:.85rem; }
     .calc-card { margin-top:26px; padding:26px; border:1px solid #b6c8bd; border-radius:18px; background:var(--white); }
     .calc-grid { display:grid; grid-template-columns:1.1fr .9fr; gap:24px; align-items:start; margin-top:18px; }
     .calc-inputs { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
@@ -1675,6 +1679,9 @@ Kind regards,
       }
     });
   </script>
+  <script src="./src/data/company.js"></script>
+  <script src="./src/data/eligibility.js"></script>
+  <script src="./src/ui/conversion.js"></script>
   <script type="module" src="./connect.js?v=20261217-upload"></script>
 </body>
 </html>

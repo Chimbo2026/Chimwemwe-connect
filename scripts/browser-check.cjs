@@ -30,11 +30,13 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
     await send('Runtime.enable');await send('Page.enable');
     for(const width of [360,414]){
       await send('Emulation.setDeviceMetricsOverride',{width,height:850,deviceScaleFactor:1,mobile:true});
-      await send('Page.navigate',{url:'http://127.0.0.1:'+server.address().port+'/?width='+width});await sleep(1800);
+      await send('Page.navigate',{url:'http://127.0.0.1:'+server.address().port+'/?width='+width});for(let i=0;i<120;i++){await sleep(250);if(await ev(`document.readyState==='complete' && !!document.querySelector('#eligibility-form')`)) break;}
       const result=await ev(`({ready:document.readyState,width:innerWidth,scroll:document.documentElement.scrollWidth,rows:document.querySelectorAll('[data-offer-row]').length,tiers:document.querySelector('#calc-tier').options.length, cards:document.querySelectorAll('#university-list .university-card').length})`);
       console.log(width,result);
       assert.equal(result.ready,'complete');assert.equal(result.width,width);assert.ok(result.scroll<=width+1,'Page overflows at '+width);
       assert.equal(result.rows,8);assert.ok(result.tiers>0);assert.equal(result.cards,9);
+      const features=await ev(`(()=>{document.querySelector('.calc-actions button:nth-child(2)').click();document.querySelector('#eligibility-form').requestSubmit();return {four:!document.querySelector('.four-year-view').hidden,scenarios:document.querySelectorAll('.four-year-grid > div').length,review:document.querySelector('#eligibility-results').textContent.includes('needs review'),share:!!document.querySelector('#shortlist-handoff button')}})()`);
+      assert.deepEqual(features,{four:true,scenarios:2,review:true,share:true});
     }
     assert.deepEqual(errors,[],'Browser console errors');
   } finally {ws?.close();chrome.kill();server.close()}

@@ -42,10 +42,11 @@ function build() {
   fs.rmSync(out, {recursive:true, force:true});
   fs.mkdirSync(out, {recursive:true});
   fs.writeFileSync(path.join(out, 'index.html'), renderIndex());
-  for (const file of ['auth-action.html','connect.js','assets','src/data/universities.js']) {
+  for (const file of ['auth-action.html','connect.js','assets','src/data','src/ui']) {
     fs.mkdirSync(path.dirname(path.join(out,file)), {recursive:true});
     fs.cpSync(path.join(root,file), path.join(out,file), {recursive:true, filter: src => !src.endsWith('google-form-header.jpg')});
   }
+  fs.copyFileSync(path.join(root,'src/share.html'),path.join(out,'share.html'));
   console.log('Built dist/index.html');
 }
 if (require.main === module) build();

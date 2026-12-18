@@ -1443,7 +1443,7 @@ function deriveUniversity(record) {
   record.calculator = record.calculator.map(t => {
     const basis = t.basis === 'reference' ? t.referenceTuition : tuition[t.basis];
     const award = t.awardIndex == null ? null : awards[t.awardIndex];
-    return { label:t.label, tuition:discountedTuition(basis, award), dorm:t.roomIndex < 0 ? 0 : dorm.roomTypes[t.roomIndex].annual };
+    return { label:t.label, tuition:discountedTuition(basis, award), dorm:t.roomIndex < 0 ? 0 : dorm.roomTypes[t.roomIndex].annual, listTuition:basis, listDorm:t.roomIndex < 0 ? dorm.minAnnual : dorm.roomTypes[t.roomIndex].annual };
   });
   return record;
 }
