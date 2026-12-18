@@ -44,7 +44,10 @@ if(announcement && announcementData){
 // The link remains a working home link when history or JavaScript is unavailable.
 document.querySelector('[data-shell-back]')?.addEventListener('click',event=>{
   if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey) return;
-  if(window.history.length>1){
+  if((location.pathname==='/'||location.pathname==='/index.html') && window.history.length<=1){
+    event.preventDefault();
+    window.scrollTo({top:0,behavior:'smooth'});
+  } else if(window.history.length>1){
     event.preventDefault();
     window.history.back();
   }

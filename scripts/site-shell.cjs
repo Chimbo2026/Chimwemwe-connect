@@ -15,7 +15,7 @@ function navigation(path, dialogs) {
   const apply=dialogs?'<button type="button" class="shell-apply js-apply-open">Apply</button>':'<a class="shell-apply" href="/?apply=1">Apply</a>';
   return '<header class="site-shell-header" id="site-top"><div class="shell-top"><div>'+announcementMarkup()+'<span>'+[dashboard(),parents(),'<label class="shell-currency" hidden>Currency <select id="site-currency"><option value="RMB">RMB</option><option value="USD">USD</option><option value="ZMW">ZMW</option></select></label>'].filter(Boolean).join(' · ')+'</span></div></div>'+
     '<nav class="shell-nav" aria-label="Main navigation"><a class="shell-brand" href="/"><span class="shell-mark" aria-hidden="true">中</span><span>CHIMWEMWE CONNECT<small>UNIVERSITY ADMISSIONS</small></span></a>'+
-    '<button type="button" class="menu-button" aria-expanded="false" aria-controls="navlinks">Menu</button><div id="navlinks" class="shell-nav-links">'+links+apply+'</div></nav></header>';
+    '<a class="shell-back" href="/" data-shell-back>← Back</a><button type="button" class="menu-button" aria-expanded="false" aria-controls="navlinks">Menu</button><div id="navlinks" class="shell-nav-links">'+links+apply+'</div></nav></header>';
 }
 function footer(dialogs) {
   const admin=dialogs?'<button type="button" class="js-admin-open">Admin sign in</button>':'<a href="/?admin=1">Admin sign in</a>';
@@ -30,8 +30,7 @@ function applyShell(html,path='/') {
     .replace(/<header(?:\s[^>]*)?>[\s\S]*?<\/header>/gi,'')
     .replace(/<nav(?:\s[^>]*)?>[\s\S]*?<\/nav>/gi,'')
     .replace(/<footer(?:\s[^>]*)?>[\s\S]*?<\/footer>/gi,'');
-  const back=path==='/'||path==='/index.html'||path==='/auth-action'?'':'<div class="shell-back-wrap"><a class="shell-back" href="/" data-shell-back>← Back</a></div>';
-  html=html.replace(/<body([^>]*)>/i,(_,attrs)=>'<body'+attrs+' class="site-shell-page" data-shell-page="'+(path==='/auth-action'?'auth':'public')+'">'+navigation(path,dialogs)+back);
+  html=html.replace(/<body([^>]*)>/i,(_,attrs)=>'<body'+attrs+' class="site-shell-page" data-shell-page="'+(path==='/auth-action'?'auth':'public')+'">'+navigation(path,dialogs));
   html=html.replace('</body>',footer(dialogs)+'\n</body>');
   return html.replace('</head>','<link rel="stylesheet" href="/src/ui/site-shell.css">\n<script src="/src/data/currency.js"></script><script src="/src/ui/currency.js"></script>\n<script defer src="/src/ui/site-shell.js"></script>\n</head>');
 }
