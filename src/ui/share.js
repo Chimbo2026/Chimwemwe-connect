@@ -1,6 +1,6 @@
 (() => {
   const $=id=>document.getElementById(id), data=ChimwemweData.universities;
-  const money=n=>n==null?'not published':'¥'+Math.round(n).toLocaleString('en-US');
+  const money=n=>n==null?'not published':(globalThis.ChimwemweCurrency?.format(n)||'¥'+Math.round(n).toLocaleString('en-US'));
   const range=r=>!r?'not published':r.min===r.max?money(r.min):money(r.min)+'–'+money(r.max);
   let state={ids:[]};
   try {
@@ -12,6 +12,8 @@
   $('intake').textContent=ChimwemweData.siteFacts.intake;
   const selected=Array.isArray(state.ids)?[...new Set(state.ids)].slice(0,3).map(id=>data.find(u=>u.id===id)).filter(Boolean):[];
   const summary=$('summary');
+  function renderSummary(){
+  summary.replaceChildren();
   if(!selected.length) summary.textContent='No universities selected. Return to the site to create a shortlist.';
   for(const u of selected) {
     const card=document.createElement('article'), title=document.createElement('h2');title.textContent=u.name;card.append(title);
@@ -30,6 +32,9 @@
     }
     card.append(list);summary.append(card);
   }
+  }
+  renderSummary();
+  document.addEventListener('chim-currency-change',renderSummary);
   const dates=selected.flatMap(u=>(u.batches||[]).map(d=>u.shortName+': '+d));
   const timeline=ChimwemweData.siteFacts.timeline;
   for(const text of [timeline[0]+' · Begin preparing your application.',timeline[1]+' · Review documents and confirmed university windows.',timeline[2]+' · Check admission results.']) {

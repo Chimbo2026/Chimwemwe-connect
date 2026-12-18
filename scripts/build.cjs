@@ -57,6 +57,15 @@ function build() {
     const html=fs.readFileSync(path.join(root,'src',page+'.html'),'utf8');
     fs.writeFileSync(path.join(out,page+'.html'),applyShell(html,'/'+page));
   }
+  const {annotate}=require('./currency-html.cjs');
+  function annotateFiles(dir){
+    for(const entry of fs.readdirSync(dir,{withFileTypes:true})){
+      const file=path.join(dir,entry.name);
+      if(entry.isDirectory())annotateFiles(file);
+      else if(file.endsWith('.html'))fs.writeFileSync(file,annotate(fs.readFileSync(file,'utf8')));
+    }
+  }
+  annotateFiles(out);
   console.log('Built dist/index.html');
 }
 if (require.main === module) build();

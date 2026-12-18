@@ -606,7 +606,7 @@
           <div class="offer-controls"><label class="visually-hidden" for="offer-search">Search universities or majors</label><input class="offer-search" id="offer-search" type="search" placeholder="Search university or major" autocomplete="off">
             <label class="visually-hidden" for="offer-scholarship-filter">Filter scholarship type</label><select id="offer-scholarship-filter"><option value="all">All scholarship types</option><option value="full">Full tuition waiver</option><option value="partial">Partial tuition reduction</option><option value="government">Government scholarship</option><option value="university">University award</option></select>
             <label class="visually-hidden" for="offer-sort">Sort universities</label><select id="offer-sort"><option value="cost">Lowest cost after award</option><option value="before">Lowest before award</option><option value="award">Largest award</option><option value="name">University name</option></select>
-            <span class="fineprint">≈ ¥{{site.cnyPerUsd}} / US$1</span><label class="visually-hidden" for="offer-currency">Display currency</label><select id="offer-currency"><option value="RMB">Currency: ¥ RMB</option><option value="USD">Currency: ~$ USD</option><option value="ZMW">Currency: ~K ZMW</option></select><span class="offer-selected" id="offer-selected-count" aria-live="polite">0 universities selected</span></div>
+            <input type="hidden" id="offer-currency" value="RMB"><span class="offer-selected" id="offer-selected-count" aria-live="polite">0 universities selected</span></div>
           <div class="offer-table-shell"><table class="offer-table"><thead><tr><th scope="col">University</th><th scope="col">Field</th><th scope="col">Tuition (list, per year)</th><th scope="col">Best listed award</th><th scope="col">Year 1 — before → after award</th></tr></thead><tbody id="offer-table-body">
 <!-- university:row:hdu -->
 <!-- university:row:hzcu -->
@@ -1109,8 +1109,8 @@ Kind regards,
     const comparisonResults = document.getElementById('offer-compare-results');
     const CURRENCIES = {
       RMB: { symbol: '¥', rate: 1, note: 'Estimates include tuition after the listed award and accommodation where available. Application fees, insurance and other compulsory charges may be extra. Awards are conditional.' },
-      USD: { symbol: '~$', rate: 1 / ChimwemweData.siteFacts.cnyPerUsd, note: 'Tuition and rooms are billed in RMB. USD amounts are approximate.' },
-      ZMW: { symbol: '~K', rate: ChimwemweData.siteFacts.zmwPerCny, note: 'Approximate ZMW conversion (¥1 ≈ K{{site.zmwPerCny}}) for planning only. Tuition and dorm fees are billed in RMB; application fees, insurance and other compulsory charges may be extra.' }
+      USD: { symbol: '~$', rate: ChimwemweCurrency.factors.USD, note: 'Tuition and rooms are billed in RMB. USD amounts are approximate.' },
+      ZMW: { symbol: '~K', rate: ChimwemweCurrency.factors.ZMW, note: 'ZMW amounts are estimates for planning only. Tuition and dorm fees are billed in RMB; application fees, insurance and other compulsory charges may be extra.' }
     };
     function formatRange(minRmb, maxRmb, code) {
       const cfg = CURRENCIES[code] || CURRENCIES.RMB;

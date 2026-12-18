@@ -3,7 +3,7 @@
   const data = ChimwemweData.universities;
   const site = ChimwemweData.siteFacts;
   const company = ChimwemweCompany;
-  const money = n => n == null ? 'not published' : '¥' + Math.round(n).toLocaleString('en-US');
+  const money = n => n == null ? 'not published' : (globalThis.ChimwemweCurrency?.format(n)||'¥'+Math.round(n).toLocaleString('en-US'));
   const range = r => !r ? 'not published' : r.min === r.max ? money(r.min) : money(r.min) + '–' + money(r.max);
   const selected = () => getShortlistedRows().map(row => data.find(u => u.key === row.dataset.id)).filter(Boolean);
   const phone = /^\d{8,15}$/.test(company.whatsapp) ? company.whatsapp : '';
@@ -69,6 +69,7 @@
     four.append(note,grid,delta);
   }
   for(const id of ['calc-university','calc-tier','calc-living','calc-months']) $(id).addEventListener('change',updateFour);
+  document.addEventListener('chim-currency-change',updateFour);
   const calcActions=document.createElement('div');calcSummary.append(calcActions);actions(calcActions,false);
   showYear(1);
   const section=document.createElement('section');section.className='calc-card';section.id='eligibility';

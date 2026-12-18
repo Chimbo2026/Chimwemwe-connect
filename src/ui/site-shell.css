@@ -56,3 +56,6 @@ body[data-shell-page=auth] > main { margin:32px auto; }
 #reference-form { display:grid; gap:12px; }
 #reference-form input { width:100%; min-height:44px; padding:10px; font:inherit; border:1px solid #9bb2a9; border-radius:8px; }
 #reference-form button { justify-self:start; min-height:44px; cursor:pointer; }
+.shell-currency { display:inline-flex; align-items:center; gap:5px; }
+.shell-currency[hidden] { display:none; }
+.shell-currency select { color:#102c36; background:#fffefa; border:1px solid #b6c8bd; border-radius:6px; padding:5px; font:inherit; min-height:32px; }
