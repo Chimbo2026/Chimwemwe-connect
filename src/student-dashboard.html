@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ee;color:#102c36;font:16px/1.55 system-ui,sans-serif}header,main{max-width:1000px;margin:auto;padding:20px}header{display:flex;gap:18px;flex-wrap:wrap;align-items:center}a{color:#176458}h1,h2,h3{line-height:1.18}h1,h2{font-family:Georgia,serif}h1{font-size:clamp(36px,7vw,58px);margin:15px 0}h2{font-size:clamp(24px,4vw,34px)}section{background:#fffefa;border:1px solid #cbd9d2;border-radius:18px;padding:22px;margin:18px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:15px}label.field{display:grid;gap:5px;font-weight:600}select,input[type=text]{width:100%;padding:11px;border:1px solid #a6bcb2;border-radius:9px;background:white;color:inherit;font:inherit}button,.action{display:inline-block;border:0;border-radius:24px;background:#1e695b;color:white;padding:11px 19px;font:inherit;cursor:pointer;text-decoration:none}button.secondary,.action.secondary{background:#e3eee7;color:#174b40}button:disabled{opacity:.55;cursor:not-allowed}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.muted,small{color:#52676a}progress{width:100%;height:17px;accent-color:#1e695b}.check{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid #dbe4df}.check input{width:19px;height:19px;flex-shrink:0;accent-color:#1e695b}.check small{display:block}.status{font-weight:650} [hidden]{display:none!important}
+</style></head><body>
+<header><a href="/">Chimwemwe Connect</a><a href="/offers">Universities</a><a href="/deadlines">Deadlines</a></header>
+<main><h1>My student dashboard</h1><p class="muted">Plan your application, keep a shortlist and track your preparation on this device.</p>
+<section><h2>My study plan</h2>
+<div class="grid">
+<label class="field">Degree level<select id="dash-degree"><option value="">Select degree</option><option>Bachelor’s</option><option>Master’s</option><option>PhD</option><option>Language study</option></select></label>
+<label class="field">Target university<select id="dash-university"><option value="">Select university</option></select></label>
+<label class="field">Teaching language<select id="dash-language"><option value="unknown">Not sure yet</option><option value="en">English</option><option value="zh">Chinese</option></select></label>
+</div><p id="dash-source" class="muted"></p><p id="dash-save" role="status" class="muted"></p>
+<div class="actions"><button class="secondary" id="dash-shortlist" type="button">Add to shortlist</button><a class="action secondary" href="/offers">Explore universities</a></div>
+<h3>Saved shortlist</h3><div id="dash-saved-list"></div></section>
+<section><h2>Preparation progress</h2><p id="dash-progress-label" class="status" aria-live="polite"></p><progress id="dash-progress" max="100" value="0" aria-label="Preparation progress"></progress>
+<p class="muted">Suggested items change with your degree and language. Confirm each requirement with your university. Check an item when it is ready.</p>
+<div id="dash-checklist"></div>
+<h3>Additional documents</h3><p class="muted">Include these when your university requests them.</p><div id="dash-optional"></div>
+</section>
+<section><h2>Application status</h2><p id="dash-draft-status" class="status"></p><p>Use the reference from your submitted enquiry to check its latest status.</p>
+<form id="dash-track-form"><label class="field">Application reference<input id="dash-reference" type="text" maxlength="20" autocomplete="off" required></label>
+<div class="actions"><button type="submit">Check status</button><button class="secondary" id="dash-save-reference" type="button">Save reference on this device</button><button class="secondary" id="dash-clear-reference" type="button" hidden>Forget reference</button></div></form>
+<p class="muted">Your reference can open your status. Save it only on a private device.</p><p id="dash-track-result" role="status"></p>
+<div class="actions"><a class="action" id="dash-resume" href="/?apply=1">Start or resume application</a><a class="action secondary" href="/checklist">General checklist</a></div></section>
+<section><h2>Device storage</h2><p class="muted">Your study plan and checklist stay in this browser. Clearing browser data removes them. Application drafts and shortlists have their own controls.</p><button class="secondary" id="dash-reset" type="button">Clear dashboard data</button><p id="dash-reset-message" role="status"></p></section>
+</main><script src="/src/data/universities.js"></script><script src="/src/data/dashboard.js"></script><script src="/src/ui/dashboard.js"></script><script type="module" src="/src/ui/dashboard-tracking.js"></script>
+</body></html>

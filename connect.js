@@ -115,6 +115,8 @@ $('tracking-form').addEventListener('submit', async event => {
       stepsList.append(li);
     });
     card.append(stepsList);
+    if (currentStatus === 'Documents needed') card.append(element('p', 'Your application needs documents. Check the upload options or contact admissions.'));
+    if (currentStatus === 'Closed') card.append(element('p', 'This application is closed. Contact admissions if you need clarification.'));
     output.replaceChildren(card);
     try {
       const history = await getDoc(doc(db, 'statusHistory', id));

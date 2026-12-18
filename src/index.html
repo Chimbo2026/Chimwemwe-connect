@@ -471,6 +471,27 @@
       .navlinks.open { display:flex; }
       .navlinks a, .navlinks .menu-action { padding:10px 2px; text-align:left; }
     }
+    .campus-photo { margin:0; min-width:0 }
+    .campus-photo img { display:block; width:100%; height:auto; border-radius:20px; aspect-ratio:4/3; object-fit:cover }
+    .campus-photo figcaption { margin-top:9px; font-size:.72rem; color:var(--muted); line-height:1.5 }
+    .campus-photo a { color:inherit }
+    .mobile-quick-links { display:none }
+    .comparison-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(225px,1fr)); gap:16px; margin:20px 0 }
+    .comparison-card { border:1px solid var(--line,#cbd9d2); border-radius:16px; padding:18px; background:#fffefa }
+    .comparison-card h3 { margin:0 0 8px; font-size:1.1rem }
+    .comparison-card p { margin:6px 0; font-size:.86rem }
+    .comparison-card a { color:#176458 }
+    .tracking-steps { padding-left:24px; margin:18px 0 }
+    .tracking-steps li { padding:5px 0; color:var(--muted) }
+    .tracking-steps .current { color:var(--ink); font-weight:700 }
+    .reminder-controls { display:flex; flex-wrap:wrap; align-items:end; gap:12px; margin-top:16px }
+    .reminder-controls label { display:grid; gap:5px; font-size:.85rem }
+    .reminder-controls input { font:inherit; padding:10px; border:1px solid #aabfb5; border-radius:9px }
+    @media(max-width:900px) {
+      .mobile-quick-links { display:flex; justify-content:space-around; gap:8px; padding:9px 12px; border-top:1px solid #d6e1dc; font-size:.8rem }
+      .mobile-quick-links a { color:var(--ink); text-decoration:none; font-weight:650 }
+    }
+    @media(min-width:901px) { .parent-nav { display:none } }
     .calc-summary .calc-actions .button { color:white!important; border-color:#ffffff80; }
     .calc-summary .calc-actions .button[aria-pressed="true"] { background:#1e695b; }
     .calc-mobile-total { display:none; }
@@ -498,16 +519,17 @@
   </style>
 </head>
 <body>
-  <div class="topline"><div class="wrap"><span>YOUR NEXT CHAPTER STARTS IN CHINA</span><button class="menu-action js-admin-open" type="button" style="color:inherit">Admin sign in</button></div></div>
+  <div class="topline"><div class="wrap"><span>YOUR NEXT CHAPTER STARTS IN CHINA</span><span><a href="/student-dashboard" style="color:inherit">My dashboard</a> · <a href="/parents" style="color:inherit">For parents</a></span></div></div>
   <header>
     <nav class="wrap" aria-label="Main navigation">
       <a class="brand" href="#home"><span class="brand-mark">中</span><span>CHIMWEMWE CONNECT<br><small style="font-weight:500;color:#6a7b7e">UNIVERSITY ADMISSIONS</small></span></a>
       <button class="menu-button" aria-expanded="false" aria-controls="navlinks">Menu</button>
-      <div class="navlinks" id="navlinks">
+      <div class="navlinks" id="navlinks"><a class="parent-nav" href="/parents">For parents</a>
         <a href="#majors">Bachelor majors</a><a href="#offers">University offers</a><a href="#deadlines">Deadlines</a><a href="#scholarships">Scholarships</a><a href="#cities">Cities</a><a href="#services">Services</a><a href="#documents">Documents</a><a href="#faq">FAQ</a><button class="menu-action js-track-open" type="button">Track application</button>
         <button class="nav-cta js-apply-open" type="button">Apply Now <span aria-hidden="true">↗</span></button>
       </div>
     </nav>
+    <div class="mobile-quick-links" aria-label="Quick links"><a href="/offers">Universities</a><a href="/deadlines">Deadlines</a><a href="/checklist">Checklist</a></div>
   </header>
   <main>
     <section class="hero" id="home">
@@ -515,13 +537,15 @@
         <div>
           <div class="eyebrow">Your guide to higher education in China</div>
           <h1>Study in China with <em>Chimwemwe Connect.</em></h1>
-          <p class="hero-copy">Compare universities and scholarships, plan your budget, and get help preparing your application to study in China.</p>
-          <div class="hero-actions"><button class="button js-apply-open" type="button">Apply Now <span aria-hidden="true">&nbsp;↗</span></button><a class="button secondary" href="#majors">Explore bachelor's majors</a></div>
+          <p class="hero-copy">For students in Zambia, Malawi and beyond. Compare Chinese universities, explore scholarships and plan your application with your family.</p>
+          <div class="hero-actions"><a class="button" href="#offers">Find my university <span aria-hidden="true">&nbsp;↗</span></a><button class="button secondary js-apply-open" type="button">Start application</button></div>
+          <p><a href="/student-dashboard">Open my student dashboard →</a></p>
           <p class="hero-note">Start early. Some programs and supervisors may stop reviewing applications once places are filled.</p>
         </div>
-        <div class="hero-art" role="img" aria-label="Illustration of a university building among green hills">
-          <div class="art-building"></div><div class="art-caption">A new perspective begins here.</div>
-        </div>
+        <figure class="campus-photo">
+          <img src="/assets/hdu-campus.jpg" alt="Hangzhou Dianzi University’s Wenyi campus in Hangzhou" width="1200" height="900">
+          <figcaption>Hangzhou Dianzi University · Wenyi campus. Photo by <a href="https://commons.wikimedia.org/wiki/File:Hangzhou_Dianzi_University_Wenyi_Campus.jpg" target="_blank" rel="noopener noreferrer">Nishino Asuka</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · resized.</figcaption>
+        </figure>
       </div>
     </section>
     <section class="journey" aria-label="Student application steps"><div class="wrap">
@@ -663,7 +687,7 @@
             </div>
           </div>
         </div>
-        <div class="offer-details-head"><div class="eyebrow">Full offer details</div><h3>Scholarship conditions and additional charges</h3></div>
+        <div class="offer-details-head"><div class="eyebrow">At a glance</div><h3>University cost cards</h3></div><p class="fineprint">Figures are published estimates. Awards are conditional. Open each university for sources and details.</p><div id="comparison-cards" class="comparison-cards"></div><div class="offer-details-head"><div class="eyebrow">Full offer details</div><h3>Scholarship conditions and additional charges</h3></div>
         <div class="offer-grid">
           <!-- university:panel:hdu -->
           <!-- university:panel:hzcu -->
@@ -709,6 +733,7 @@
               <li><a href="https://iec.zafu.edu.cn/">ZAFU</a></li>
               <li><a href="https://sie.cuz.edu.cn/">CUZ</a></li>
             </ul></article>
+            <article class="date-card"><strong>Set a personal reminder</strong><p>Choose a date to check the Southeast University application window. Exact closing days are unpublished.</p><form class="reminder-controls" id="reminder-form"><label>Reminder date<input type="date" required id="reminder-date"></label><button class="button secondary" type="submit">Download calendar reminder</button></form><p id="reminder-message" role="status"></p></article>
             <article class="date-card"><strong>Two things decide your timing</strong><p>Validity varies by university. HDU lists three months for non-criminal records, while HZNU asks for a record issued within six months. Check your target window before arranging documents. CSC Type A (embassy track) typically runs November to February; CSC Type B follows each university's own dates.</p></article>
           </div>
         </div>
@@ -972,7 +997,7 @@ Kind regards,
         </div>
         <p class="application-draft-note" id="application-draft-note" role="status">Drafts are restored for 7 days on this device. Files and consent are not saved. Avoid saving on shared devices.</p>
       </form>
-      <div class="apply-result" id="apply-result" role="status" aria-live="polite"><h3 id="apply-result-title">Application submitted</h3><p id="apply-result-copy">Your enquiry has been received by Chimwemwe Connect.</p><pre id="apply-summary"></pre><div class="apply-result-actions"><a class="result-btn wa-btn" id="wa-send-summary" data-whatsapp hidden target="_blank" rel="noopener">Send on WhatsApp ↗</a><button class="js-upload-open" type="button">Upload Documents ↑</button><button class="js-track-open" id="result-track" type="button" hidden>Track application</button><button type="button" id="copy-summary">Copy summary</button></div></div>
+      <div class="apply-result" id="apply-result" role="status" aria-live="polite"><h3 id="apply-result-title">Application submitted</h3><p id="apply-result-copy">Your enquiry has been received by Chimwemwe Connect.</p><pre id="apply-summary"></pre><div class="apply-result-actions"><a class="result-btn wa-btn" id="wa-send-summary" data-whatsapp hidden target="_blank" rel="noopener">Send on WhatsApp ↗</a><button id="save-reference-dashboard" type="button" hidden>Save to my dashboard</button><button class="js-upload-open" type="button">Upload Documents ↑</button><button class="js-track-open" id="result-track" type="button" hidden>Track application</button><button type="button" id="copy-summary">Copy summary</button></div></div>
     </div>
   </dialog>
   <dialog class="apply-dialog" id="upload-dialog" aria-labelledby="upload-title">
@@ -1063,7 +1088,7 @@ Kind regards,
     </div>
   </dialog>
   <a class="wa-float" data-whatsapp hidden target="_blank" rel="noopener" aria-label="Chat with Chimwemwe Connect on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.94 9.94 0 0 0-8.6 14.92L2 22l5.22-1.37A9.94 9.94 0 1 0 12.04 2Zm5.8 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.14-.96-.32-1.65-.62-2.9-1.25-4.79-4.18-4.94-4.38-.14-.2-1.18-1.57-1.18-2.99 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .9 2.15.07.14.12.31.02.5-.1.2-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.2.72-.84.91-1.13.2-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.38Z"/></svg><span>WhatsApp</span></a>
-  <footer><div class="wrap"><span>CHIMWEMWE CONNECT · UNIVERSITY ADMISSIONS</span><div class="footer-links"><button class="menu-action js-track-open" type="button">Track application</button><button class="menu-action js-admin-open" type="button">Admin sign in</button><a data-whatsapp data-phone-label hidden target="_blank" rel="noopener">WhatsApp</a><a href="./payments.html">Payments</a><button type="button" class="js-upload-open" style="padding:0;border:0;background:transparent;color:#c7dece;font:inherit;cursor:pointer">Upload Documents ↑</button><a href="#home">Back to top ↑</a></div><div data-identity></div><span>Study in China · Admissions &amp; Scholarship Guidance</span></div></footer>
+  <footer><div class="wrap"><span>CHIMWEMWE CONNECT · UNIVERSITY ADMISSIONS</span><div class="footer-links"><button class="menu-action js-track-open" type="button">Track application</button><button class="menu-action js-admin-open" type="button">Admin sign in</button><a data-whatsapp data-phone-label hidden target="_blank" rel="noopener">WhatsApp</a><a href="/student-dashboard">My dashboard</a><a href="/parents">For parents</a><a href="/payments">Payments</a><button type="button" class="js-upload-open" style="padding:0;border:0;background:transparent;color:#c7dece;font:inherit;cursor:pointer">Upload Documents ↑</button><a href="#home">Back to top ↑</a></div><div data-identity></div><span>Study in China · Admissions &amp; Scholarship Guidance</span></div></footer>
   <script src="./src/data/universities.js"></script>
   <script src="./src/ui/track.js"></script>
   <script>
@@ -1512,6 +1537,7 @@ Kind regards,
             goals: String(formData.get('goals') || '').trim().slice(0, 2000)
           };
 
+      document.getElementById('save-reference-dashboard').hidden = true;
       applySubmitBtn.disabled = true;
       applySubmitBtn.textContent = 'Submitting…';
       let finalSummary = summary;
@@ -1522,6 +1548,15 @@ Kind regards,
         applyResultTitle.textContent = 'Application submitted ✓';
         applyResultCopy.textContent = `Application received. Keep reference ${refId} to track your status.`;
         latestApplicationRef = refId;
+        const dashboardButton = document.getElementById('save-reference-dashboard');
+        dashboardButton.hidden = partnerMode;
+        dashboardButton.textContent = 'Save reference on this device';
+        dashboardButton.onclick = () => {
+          try {
+            localStorage.setItem('chimwemwe_dashboard_reference_v1', refId);
+            location.href = '/student-dashboard';
+          } catch { applyResultCopy.textContent = 'Could not save on this device. Keep your reference and enter it on the dashboard.'; }
+        };
         document.getElementById('result-track').dataset.reference = refId;
         document.getElementById('result-track').hidden = false;
         finalSummary = `Reference ID: ${refId}\n\n${summary}`;
@@ -1730,6 +1765,15 @@ Kind regards,
   <script src="./src/data/eligibility.js"></script>
   <script src="./src/ui/trust.js"></script>
   <script src="./src/ui/conversion.js"></script>
+  <script src="./src/ui/planning.js"></script>
+  <script>
+    if (new URLSearchParams(location.search).get('apply') === '1') {
+      const url = new URL(location.href);
+      url.searchParams.delete('apply');
+      history.replaceState(null, '', url);
+      document.querySelector('.js-apply-open')?.click();
+    }
+  </script>
   <script type="module" src="./connect.js?v=20261217-upload"></script>
 </body>
 </html>

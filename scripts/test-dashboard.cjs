@@ -1,0 +1,10 @@
+const assert = require('node:assert/strict');
+const {suggested, progress, items, optional} = require('../src/data/dashboard.js');
+const bachelor = suggested('Bachelor’s', 'en');
+const phd = suggested('PhD', 'zh');
+assert.ok(bachelor.includes('academic') && !bachelor.includes('proposal'));
+assert.ok(phd.includes('proposal') && phd.includes('references') && phd.includes('supervisor'));
+assert.ok([...phd, ...optional].every(id => items[id]));
+assert.deepEqual(progress(['passport','academic'], ['passport','passport','other']), {count:1,total:2,percent:50});
+assert.deepEqual(progress([], []), {count:0,total:0,percent:0});
+console.log('Dashboard planning tests passed');
