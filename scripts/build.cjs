@@ -1,0 +1,52 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const { universities, siteFacts } = require('../src/data/universities.js');
+const templates = require('../src/templates/universities.json');
+const root = path.resolve(__dirname, '..');
+const out = path.join(root, 'dist');
+const escapeHtml = value => String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const get = (obj, key) => key.split('.').reduce((v, k) => v?.[k], obj);
+function render(template, university) {
+  const majorList = '<ul class="major-list">' + university.programs.map(p =>
+    '<li>' + escapeHtml(p.name) + ' <span class="language-tag">' + escapeHtml(p.language) + '</span></li>').join('') + '</ul>';
+  template = template.replace('{{majorList}}', majorList);
+  return template.replace(/{{(fmt:)?([\w.]+)}}/g, (_, fmt, key) => {
+    const value = get(university, key);
+    if (value == null) throw Error('Missing ' + university.key + '.' + key);
+    return escapeHtml(fmt ? Number(value).toLocaleString('en-US') : value);
+  });
+}
+function renderIndex() {
+  let html = fs.readFileSync(path.join(root, 'src/index.html'), 'utf8');
+  html = html.replace(/<!-- university:(major|row|panel):([a-z]+) -->/g, (_, kind, key) => {
+    const u = universities.find(x => x.key === key);
+    if (!u || !templates[key]?.[kind]) throw Error('Missing university template ' + key);
+    let result = render(templates[key][kind], u);
+    if (kind === 'panel') {
+      const stamp = '<p class="fineprint">Verified ' + escapeHtml(u.verifiedOn) + ' · <a href="' + escapeHtml(u.sourceUrl) + '" target="_blank" rel="noopener noreferrer">Official notice ↗</a></p>';
+      result = result.replace('</details></article>', stamp + '</details></article>');
+    }
+    return result;
+  });
+  html = html.replace(/{{(fmt:)?(site|u)\.([\w.]+)}}/g, (_, fmt, type, key) => {
+    const parts = key.split('.');
+    const universityKey = type === 'u' ? parts.shift() : null;
+    const value = type === 'site' ? get(siteFacts, parts.join('.')) : get(universities.find(u=>u.key===universityKey), parts.join('.'));
+    if (value == null) throw Error('Missing site value ' + key);
+    return escapeHtml(fmt ? Number(value).toLocaleString('en-US') : value);
+  });
+  if (html.includes('<!-- university:')) throw Error('Unrendered university slot');
+  return html;
+}
+function build() {
+  fs.rmSync(out, {recursive:true, force:true});
+  fs.mkdirSync(out, {recursive:true});
+  fs.writeFileSync(path.join(out, 'index.html'), renderIndex());
+  for (const file of ['auth-action.html','connect.js','assets','src/data/universities.js']) {
+    fs.mkdirSync(path.dirname(path.join(out,file)), {recursive:true});
+    fs.cpSync(path.join(root,file), path.join(out,file), {recursive:true, filter: src => !src.endsWith('google-form-header.jpg')});
+  }
+  console.log('Built dist/index.html');
+}
+if (require.main === module) build();
+module.exports = { build, renderIndex, render, escapeHtml };

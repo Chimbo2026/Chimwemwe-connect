@@ -1,0 +1,10 @@
+{
+  "name": "chimwemwe-connect",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "export:csv": "node scripts/universities-csv.cjs export",
+    "import:csv": "node scripts/universities-csv.cjs import",
+    "test": "node scripts/test-data.cjs"
+  }
+}

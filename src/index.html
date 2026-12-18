@@ -137,6 +137,12 @@
     .offer-search { flex:1 1 220px; min-height:44px; padding:10px 13px; border:1px solid var(--line); border-radius:10px; background:white; color:var(--ink); font:400 .82rem var(--sans); }
     .offer-controls select { min-height:44px; padding:9px 12px; border:1px solid var(--line); border-radius:10px; background:white; color:var(--ink); font:500 .78rem var(--sans); }
     .offer-selected { margin-left:auto; color:var(--green); font-size:.76rem; font-weight:750; white-space:nowrap; }
+    .offer-row-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:5px; font-size:.68rem; color:var(--muted); }
+    .offer-row-actions label { display:inline-flex; align-items:center; gap:3px; }
+    .needs-confirmation td { background:#f6f8f4; font-weight:700; color:var(--muted); }
+    .premium-row { color:var(--muted); background:#f8f9f5; }
+    .cuz-cost-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .cuz-cost-grid span { padding:10px; border:1px solid var(--line); border-radius:10px; font-size:.78rem; }
     .offer-table-shell { overflow-x:auto; }
     .offer-table { width:100%; min-width:850px; border-collapse:collapse; background:var(--white); }
     .offer-table th { padding:13px 15px; background:#f6f8f4; color:#607378; text-align:left; font-size:.65rem; letter-spacing:.09em; text-transform:uppercase; }
@@ -411,6 +417,17 @@
       .service-card { min-height:240px; padding:25px; border-radius:22px; }
       .service-icon { width:62px; height:62px; margin-bottom:28px; }
       .service-icon svg { width:29px; height:29px; }
+      .offer-table-shell { overflow:visible; }
+      .offer-table,.offer-table tbody { display:block; min-width:0; background:transparent; }
+      .offer-table thead { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); }
+      .offer-table tr[data-offer-row] { display:grid; gap:5px; margin:12px 14px; padding:14px; border:1px solid var(--line); border-radius:14px; background:var(--white); }
+      .offer-table td { display:block; padding:0; border:0; }
+      .offer-table td[data-label="University"] { font-size:.95rem; }
+      .offer-table td[data-label="Year 1"] { order:1; }
+      .offer-table td[data-label="Year 1"] .offer-price { white-space:nowrap; }
+      .offer-table td[data-label="Best listed award"] { order:2; }
+      .offer-table .needs-confirmation td, .offer-table #offer-empty td { padding:10px 14px; }
+      .award-tag { white-space:normal; }
       .offer-shortlist { align-items:flex-start; flex-direction:column; }
       .offer-shortlist .button { width:100%; }
       .offer-selected { width:100%; margin-left:0; }
@@ -469,7 +486,7 @@
           <p class="hero-note">Start early. Some programs and supervisors may stop reviewing applications once places are filled.</p>
         </div>
         <div class="hero-art" role="img" aria-label="Illustration of a university building among green hills">
-          <div class="art-building"></div><div class="round-card"><small id="hero-round-label">First round</small><strong id="hero-round-date">Dec 15</strong><span id="hero-round-note">Recommended deadline</span></div><div class="art-caption">A new perspective begins here.</div>
+          <div class="art-building"></div><div class="art-caption">A new perspective begins here.</div>
         </div>
       </div>
     </section>
@@ -485,8 +502,8 @@
     </div></section>
     <div class="stats"><div class="wrap stats-grid">
       <div class="stat"><strong>3 study levels</strong><span>Undergraduate, master's and PhD</span></div>
-      <div class="stat"><strong>3 scholarship paths</strong><span>Chinese Government, Beijing and Tsinghua</span></div>
-      <div class="stat"><strong>One clear plan</strong><span>Dates, steps and documents in one place</span></div>
+      <div class="stat"><strong>8 award schemes</strong><span>National, provincial and university scholarships, up to full tuition</span></div>
+      <div class="stat"><strong>9 universities</strong><span>Hangzhou and Nanjing · 7 with published cost tables</span></div>
     </div></div>
     <section class="majors-section" id="majors">
       <div class="wrap">
@@ -500,84 +517,28 @@
             <option value="english">English-taught only</option>
             <option value="chinese">Chinese-taught only</option>
           </select>
-          <span class="majors-count" id="major-match-count" aria-live="polite">3 universities</span>
+          <span class="majors-count" id="major-match-count" aria-live="polite">9 universities</span>
         </div>
         <div class="university-list" id="university-list">
-          <article class="university-card"><details>
-            <summary><div><h3>Hohai University</h3><p>2027 international undergraduate majors · Chinese-taught</p></div></summary>
-            <div class="major-content"><p class="major-note">Hohai's current 2027 international undergraduate major list is published as Chinese-taught. The list below follows that 2027 catalogue.</p>
-              <ul class="major-list">
-                <li>Hydrology and Water Resources Engineering <span class="language-tag">Chinese</span></li><li>Water Engineering <span class="language-tag">Chinese</span></li>
-                <li>Water Conservancy and Hydropower Engineering <span class="language-tag">Chinese</span></li><li>Safety Engineering <span class="language-tag">Chinese</span></li>
-                <li>Harbor, Waterway and Coastal Engineering <span class="language-tag">Chinese</span></li><li>Marine Resources Development Technology <span class="language-tag">Chinese</span></li>
-                <li>Naval Architecture and Ocean Engineering <span class="language-tag">Chinese</span></li><li>Civil Engineering <span class="language-tag">Chinese</span></li>
-                <li>Traffic Engineering <span class="language-tag">Chinese</span></li><li>Intelligent Construction <span class="language-tag">Chinese</span></li>
-                <li>Environmental Engineering <span class="language-tag">Chinese</span></li><li>Environmental Science <span class="language-tag">Chinese</span></li>
-                <li>Water Supply and Drainage Science and Engineering <span class="language-tag">Chinese</span></li><li>Environmental Eco-Engineering <span class="language-tag">Chinese</span></li>
-                <li>Electrical Engineering and Automation <span class="language-tag">Chinese</span></li><li>Energy and Power Engineering <span class="language-tag">Chinese</span></li>
-                <li>Computer Science and Technology <span class="language-tag">Chinese</span></li><li>Software Engineering <span class="language-tag">Chinese</span></li>
-                <li>Engineering Mechanics <span class="language-tag">Chinese</span></li><li>Applied Physics <span class="language-tag">Chinese</span></li>
-                <li>Geological Engineering <span class="language-tag">Chinese</span></li><li>Geodesy and Geomatics Engineering <span class="language-tag">Chinese</span></li>
-                <li>Agricultural Water Conservancy Engineering <span class="language-tag">Chinese</span></li><li>Water and Soil Conservation and Desertification Control <span class="language-tag">Chinese</span></li>
-                <li>Mechanical Engineering <span class="language-tag">Chinese</span></li><li>Robotics Engineering <span class="language-tag">Chinese</span></li><li>Intelligent Manufacturing Engineering <span class="language-tag">Chinese</span></li><li>Communication Engineering <span class="language-tag">Chinese</span></li><li>Internet of Things Engineering <span class="language-tag">Chinese</span></li>
-                <li>Electronic Information Engineering <span class="language-tag">Chinese</span></li><li>Intelligent Science and Technology <span class="language-tag">Chinese</span></li>
-                <li>Artificial Intelligence <span class="language-tag">Chinese</span></li><li>Automation <span class="language-tag">Chinese</span></li>
-                <li>New Energy Science and Engineering <span class="language-tag">Chinese</span></li><li>Materials Science and Engineering <span class="language-tag">Chinese</span></li>
-                <li>Marine Science <span class="language-tag">Chinese</span></li><li>Marine Technology <span class="language-tag">Chinese</span></li>
-                <li>Physical Geography and Resource &amp; Environment <span class="language-tag">Chinese</span></li><li>Geographic Information Science <span class="language-tag">Chinese</span></li>
-                <li>Surveying Engineering <span class="language-tag">Chinese</span></li><li>Mathematics and Applied Mathematics <span class="language-tag">Chinese</span></li>
-                <li>Information and Computational Science <span class="language-tag">Chinese</span></li><li>Engineering Management <span class="language-tag">Chinese</span></li>
-                <li>Information Management and Information Systems <span class="language-tag">Chinese</span></li><li>Accounting <span class="language-tag">Chinese</span></li>
-                <li>Marketing <span class="language-tag">Chinese</span></li><li>Human Resources Management <span class="language-tag">Chinese</span></li>
-                <li>Big Data Management and Application <span class="language-tag">Chinese</span></li><li>Financial Engineering <span class="language-tag">Chinese</span></li>
-                <li>Labor and Social Security <span class="language-tag">Chinese</span></li><li>Sociology <span class="language-tag">Chinese</span></li>
-                <li>Law <span class="language-tag">Chinese</span></li><li>Ideological and Political Education <span class="language-tag">Chinese</span></li><li>English <span class="language-tag">Chinese</span></li>
-              </ul>
-              <a class="source-link" href="https://cie.hhu.edu.cn/2025/1009/c16489a308219/page.htm" target="_blank" rel="noopener">Hohai official 2027 major list ↗</a>
-            </div>
-          </details></article>
-          <article class="university-card"><details>
-            <summary><div><h3>Zhejiang A&amp;F University</h3><p>2026 autumn international undergraduate intake · English-taught</p></div></summary>
-            <div class="major-content"><p class="major-note">The university's 2026 autumn intake bulletin says all programs below are delivered in English.</p>
-              <ul class="major-list">
-                <li>International Economics and Trade <span class="language-tag">English</span></li><li>Computer Science and Technology <span class="language-tag">English</span></li>
-                <li>Civil Engineering <span class="language-tag">English</span></li><li>Digital Economy <span class="language-tag">English</span></li>
-                <li>Mechanical Design-Manufacturing and Automation <span class="language-tag">English</span></li><li>Electronic and Information Engineering <span class="language-tag">English</span></li>
-                <li>Urban and Rural Planning <span class="language-tag">English</span></li><li>Wood Science and Engineering <span class="language-tag">English</span></li>
-                <li>Forestry <span class="language-tag">English</span></li><li>Veterinary Medicine <span class="language-tag">English</span></li>
-                <li>Furniture Design and Engineering <span class="language-tag">English</span></li><li>Accounting <span class="language-tag">English</span></li>
-                <li>Horticulture <span class="language-tag">English</span></li><li>Tea Science <span class="language-tag">English</span></li>
-              </ul>
-              <a class="source-link" href="https://iec.zafu.edu.cn/info/1008/6736.htm" target="_blank" rel="noopener">Zhejiang A&amp;F official 2026 intake bulletin ↗</a>
-            </div>
-          </details></article>
-          <article class="university-card"><details>
-            <summary><div><h3>Southeast University</h3><p>2027 international undergraduate majors · Chinese and English-taught options</p></div></summary>
-            <div class="major-content"><p class="major-note">The 2027 brochure identifies the English-taught tracks by name; other listed programs are Chinese-taught.</p>
-              <ul class="major-list">
-                <li>Architecture <span class="language-tag">Chinese</span></li><li>Architecture <span class="language-tag">English</span></li><li>Urban Planning <span class="language-tag">English</span></li><li>Urban Planning <span class="language-tag">Chinese</span></li><li>Landscape Architecture <span class="language-tag">Chinese</span></li>
-                <li>Mechanical Engineering <span class="language-tag">Chinese</span></li><li>Energy and Power Engineering <span class="language-tag">Chinese</span></li><li>Nuclear Engineering and Technology <span class="language-tag">Chinese</span></li><li>Environment Engineering <span class="language-tag">Chinese</span></li><li>New Energy Science and Engineering <span class="language-tag">Chinese</span></li>
-                <li>Information Engineering <span class="language-tag">Chinese</span></li><li>Civil Engineering <span class="language-tag">Chinese</span></li><li>Civil Engineering <span class="language-tag">English</span></li><li>Water Supply and Sewerage Engineering <span class="language-tag">Chinese</span></li><li>Project Management <span class="language-tag">Chinese</span></li><li>Intelligent Building <span class="language-tag">Chinese</span></li><li>Engineering Mechanics <span class="language-tag">Chinese</span></li>
-                <li>Electronic Science and Technology <span class="language-tag">Chinese</span></li><li>Mathematics and Applied Mathematics <span class="language-tag">Chinese</span></li><li>Information and Computational Science <span class="language-tag">Chinese</span></li><li>Statistics <span class="language-tag">Chinese</span></li>
-                <li>Automation <span class="language-tag">Chinese</span></li><li>Robot Engineering <span class="language-tag">Chinese</span></li><li>Computer Science and Technology <span class="language-tag">Chinese</span></li><li>Physics <span class="language-tag">Chinese</span></li><li>Applied Physics <span class="language-tag">Chinese</span></li>
-                <li>Biomedical Engineering <span class="language-tag">Chinese</span></li><li>Biological Information <span class="language-tag">Chinese</span></li><li>Intelligent Medical Engineering <span class="language-tag">Chinese</span></li><li>Material Science and Engineering <span class="language-tag">Chinese</span></li>
-                <li>E-Business <span class="language-tag">Chinese</span></li><li>Logistics Management <span class="language-tag">Chinese</span></li><li>Business Administration <span class="language-tag">Chinese</span></li><li>Accounting <span class="language-tag">Chinese</span></li><li>International Economics and Trade <span class="language-tag">Chinese</span></li><li>International Economics and Trade <span class="language-tag">English</span></li>
-                <li>Electronic Engineering and Automation <span class="language-tag">Chinese</span></li><li>English <span class="language-tag">Chinese</span></li><li>Japanese <span class="language-tag">Chinese</span></li><li>Chemistry <span class="language-tag">Chinese</span></li><li>Chemical Engineering and Technology <span class="language-tag">Chinese</span></li><li>Pharmaceutical Engineering <span class="language-tag">Chinese</span></li>
-                <li>Transportation Engineering <span class="language-tag">English</span></li><li>Traffic Engineering <span class="language-tag">Chinese</span></li><li>Transportation <span class="language-tag">Chinese</span></li><li>Urban Underground Space Engineering <span class="language-tag">Chinese</span></li><li>Engineering of Roads, Bridges/Ferries <span class="language-tag">Chinese</span></li><li>Intelligent Transportation <span class="language-tag">Chinese</span></li>
-                <li>Intelligent Perception Engineering <span class="language-tag">Chinese</span></li><li>Measuring/Control Technology and Instrumentation <span class="language-tag">Chinese</span></li><li>Law <span class="language-tag">Chinese</span></li><li>Preventive Medicine <span class="language-tag">Chinese</span></li><li>Labor and Social Security <span class="language-tag">Chinese</span></li>
-                <li>Clinical Medicine <span class="language-tag">English</span></li><li>Clinical Medicine <span class="language-tag">Chinese</span></li><li>Medical Imaging <span class="language-tag">Chinese</span></li><li>Politics and Administration <span class="language-tag">Chinese</span></li><li>Sociology <span class="language-tag">Chinese</span></li><li>Chinese Literature <span class="language-tag">Chinese</span></li><li>Tourism Management <span class="language-tag">Chinese</span></li><li>Philosophy <span class="language-tag">Chinese</span></li><li>Animation <span class="language-tag">Chinese</span></li><li>Fine Arts <span class="language-tag">Chinese</span></li>
-              </ul>
-              <a class="source-link" href="https://cis.seu.edu.cn/_upload/article/files/0f/77/25e1b6864596852a1f98f4265835/a66738e4-f670-447a-8ef2-c6cd16e4b090.pdf" target="_blank" rel="noopener">Southeast official 2027 undergraduate brochure ↗</a>
-            </div>
-          </details></article>
+          <!-- university:major:hdu -->
+          <!-- university:major:hzcu -->
+          <!-- university:major:zjsu -->
+          <!-- university:major:zstu -->
+          <!-- university:major:hznu -->
+
+          <!-- university:major:cuz -->
+          <!-- university:major:hhu -->
+          <!-- university:major:zafu -->
+          <!-- university:major:seu -->
         </div>
+        <p class="fineprint" id="language-uncertain">5 universities do not publish a reliable teaching language here. They remain visible when filtering. Confirm with each university.</p>
         <div class="majors-empty" id="majors-empty" hidden>No bachelor's majors match your search or language filter. Try a broader term or switch to all teaching languages.</div>
         <p class="fineprint">Program offerings and teaching language can change by intake. Use each university's current admissions brochure as the final reference.</p>
       </div>
     </section>
     <section class="majors-section" id="offers">
       <div class="wrap">
-        <div class="section-head"><div><div class="eyebrow">Bachelor's offers · 2026 estimates</div><h2>Compare university scholarships and costs.</h2></div><p>Seven featured undergraduate scholarship offers for 2026. Estimated totals combine tuition after the listed scholarship with university accommodation; other compulsory charges may apply.</p></div>
+        <div class="section-head"><div><div class="eyebrow">Published {{site.previousIntake}} fees, for the {{site.intake}} intake</div><h2>Compare university scholarships and costs.</h2></div><p>Seven Zhejiang universities, plus Southeast as a premium option. Figures link to their university sources. Where a university hasn't published a number, the cell says so instead of guessing. Estimated totals combine tuition after the listed scholarship with university accommodation; other compulsory charges may apply.</p></div>
         <div class="matcher-card" id="matcher">
           <div class="matcher-head"><div><div class="eyebrow">Quick eligibility matcher</div><h3>Find your best-fit universities in seconds.</h3></div><p>Choose your field, yearly budget and scholarship goal to highlight matching offers below.</p></div>
           <div class="matcher-controls">
@@ -594,9 +555,9 @@
             <label class="matcher-field">Yearly budget (tuition + dorm)
               <select id="match-budget">
                 <option value="any">Any budget</option>
-                <option value="6000">Under ¥6,000 (~$830)</option>
-                <option value="15000">Under ¥15,000 (~$2,080)</option>
-                <option value="30000">Up to ¥28,000 (~$3,900)</option>
+                <option value="{{site.budgets.0}}">Under ¥{{fmt:site.budgets.0}} (~$845)</option>
+                <option value="{{site.budgets.1}}">Under ¥{{fmt:site.budgets.1}} (~$2,113)</option>
+                <option value="{{site.budgets.2}}">Up to ¥{{fmt:site.budgets.2}} (~$4,225)</option>
               </select>
             </label>
             <label class="matcher-field">Scholarship goal
@@ -613,22 +574,23 @@
         <div class="university-card">
           <div class="offer-controls"><label class="visually-hidden" for="offer-search">Search universities or majors</label><input class="offer-search" id="offer-search" type="search" placeholder="Search university or major" autocomplete="off">
             <label class="visually-hidden" for="offer-scholarship-filter">Filter scholarship type</label><select id="offer-scholarship-filter"><option value="all">All scholarship types</option><option value="full">Full tuition waiver</option><option value="partial">Partial tuition reduction</option><option value="government">Government scholarship</option><option value="university">University award</option></select>
-            <label class="visually-hidden" for="offer-sort">Sort universities</label><select id="offer-sort"><option value="cost">Sort: lowest estimated cost</option><option value="name">Sort: university name</option><option value="award">Sort: scholarship coverage</option></select>
-            <label class="visually-hidden" for="offer-currency">Display currency</label><select id="offer-currency"><option value="RMB">Currency: ¥ RMB</option><option value="USD">Currency: ~$ USD</option><option value="ZMW">Currency: ~K ZMW</option></select><span class="offer-selected" id="offer-selected-count" aria-live="polite">0 universities selected</span></div>
-          <div class="offer-table-shell"><table class="offer-table"><thead><tr><th scope="col">Shortlist</th><th scope="col">University</th><th scope="col">Scholarship example</th><th scope="col">Estimated yearly cost</th><th scope="col">Details</th></tr></thead><tbody id="offer-table-body">
-            <tr data-offer-row data-id="hdu" data-fields="tech business" data-name="Hangzhou Dianzi University" data-search="hangzhou dianzi hdu technology computer science engineering economics business" data-scholarship="full university" data-min="0" data-max="5400" data-award="4" data-award-text="First Class SONIS for outstanding new international students; Second Class award also listed." data-cost-text="¥0–5,400/year" data-fees-text="Confirm any additional compulsory charges with HDU."><td><input class="compare-check" type="checkbox" aria-label="Add Hangzhou Dianzi University to shortlist"></td><td><span class="offer-university">Hangzhou Dianzi University</span><span class="offer-sub">Technology · computing · engineering</span></td><td><span class="award-tag">SONIS · up to 100% tuition</span></td><td><span class="offer-price">¥0–5,400</span><span class="offer-sub">tuition + dorm estimate</span></td><td><a class="offer-link" href="#offer-hdu" data-offer-link="hdu">View offer →</a></td></tr>
-            <tr data-offer-row data-id="hzcu" data-fields="tech business education media" data-name="Hangzhou City University" data-search="hangzhou city hzcu undergraduate" data-scholarship="full partial university" data-min="3200" data-max="8600" data-award="3" data-award-text="First Prize: 100% tuition waiver. Second Prize: 70% tuition waiver." data-cost-text="¥3,200–8,600/year" data-fees-text="Insurance from ¥800/year is separate; other compulsory fees may apply."><td><input class="compare-check" type="checkbox" aria-label="Add Hangzhou City University to shortlist"></td><td><span class="offer-university">Hangzhou City University</span><span class="offer-sub">Undergraduate programs</span></td><td><span class="award-tag">100% or 70% tuition</span></td><td><span class="offer-price">¥3,200–8,600</span><span class="offer-sub">tuition + dorm estimate</span></td><td><a class="offer-link" href="#offer-hzcu" data-offer-link="hzcu">View offer →</a></td></tr>
-            <tr data-offer-row data-id="zjsu" data-fields="business" data-name="Zhejiang Gongshang University" data-search="zhejiang gongshang zjsu business accounting economics international finance management" data-scholarship="full partial university" data-min="3600" data-max="22800" data-award="4" data-award-text="Three classes: 100%, 70% or 40% tuition waiver." data-cost-text="¥3,600–22,800/year" data-fees-text="Application ¥400 and insurance ¥800/year are separate; medical, visa and other charges may apply."><td><input class="compare-check" type="checkbox" aria-label="Add Zhejiang Gongshang University to shortlist"></td><td><span class="offer-university">Zhejiang Gongshang University</span><span class="offer-sub">Business · finance · economics</span></td><td><span class="award-tag">100% / 70% / 40%</span></td><td><span class="offer-price">¥3,600–22,800</span><span class="offer-sub">varies by award and room</span></td><td><a class="offer-link" href="#offer-zjsu" data-offer-link="zjsu">View offer →</a></td></tr>
-            <tr data-offer-row data-id="zstu" data-fields="tech business media" data-name="Zhejiang Sci-Tech University" data-search="zhejiang sci-tech zstu engineering science fashion textiles technology business" data-scholarship="full partial university" data-min="5400" data-max="23000" data-award="4" data-award-text="Scholarship tiers include 100%, 50% and 20% tuition reductions." data-cost-text="¥5,400–23,000/year" data-fees-text="Application and registration fee ¥300 is separate."><td><input class="compare-check" type="checkbox" aria-label="Add Zhejiang Sci-Tech University to shortlist"></td><td><span class="offer-university">Zhejiang Sci-Tech University</span><span class="offer-sub">Science · engineering · arts</span></td><td><span class="award-tag">Up to 100% tuition</span></td><td><span class="offer-price">¥5,400–23,000</span><span class="offer-sub">tuition + dorm estimate</span></td><td><a class="offer-link" href="#offer-zstu" data-offer-link="zstu">View offer →</a></td></tr>
-            <tr data-offer-row data-id="hznu" data-fields="education tech business" data-name="Hangzhou Normal University" data-search="hangzhou normal hznu education economics computer science business" data-scholarship="government" data-min="7000" data-max="19000" data-award="3" data-award-text="Zhejiang Provincial Government undergraduate scholarship: ¥20,000, subject to eligibility and selection." data-cost-text="¥7,000–19,000/year" data-fees-text="Application ¥400, insurance from ¥800/year and residence permit charges are separate."><td><input class="compare-check" type="checkbox" aria-label="Add Hangzhou Normal University to shortlist"></td><td><span class="offer-university">Hangzhou Normal University</span><span class="offer-sub">Education · computing · business</span></td><td><span class="award-tag">¥20,000 government award</span></td><td><span class="offer-price">¥7,000–19,000</span><span class="offer-sub">tuition + dorm estimate</span></td><td><a class="offer-link" href="#offer-hznu" data-offer-link="hznu">View offer →</a></td></tr>
-            <tr data-offer-row data-id="zafu" data-fields="agri tech business" data-name="Zhejiang A&F University" data-search="zhejiang a&f zafu agriculture forestry environment science" data-scholarship="partial university" data-min="18400" data-max="28000" data-award="2" data-award-text="Conditional 50% tuition reduction; later students may apply for a government scholarship if eligible." data-cost-text="¥18,400–28,000/year (estimated)" data-fees-text="Application ¥600, insurance ¥1,000/year, residence permit about ¥400 and medical check about ¥714 are separate. Accommodation estimates need confirmation."><td><input class="compare-check" type="checkbox" aria-label="Add Zhejiang A and F University to shortlist"></td><td><span class="offer-university">Zhejiang A&amp;F University</span><span class="offer-sub">Agriculture · forestry · environment</span></td><td><span class="award-tag">Conditional 50% reduction</span></td><td><span class="offer-price">¥18,400–28,000</span><span class="offer-sub">tuition + dorm estimate</span></td><td><a class="offer-link" href="#offer-zafu" data-offer-link="zafu">View offer →</a></td></tr>
-            <tr data-offer-row data-id="cuz" data-fields="media" data-name="Communication University of Zhejiang" data-search="communication university zhejiang cuz media communication advertising journalism chinese film creative arts" data-scholarship="government university" data-min="20400" data-max="27000" data-award="2" data-award-text="Government and CUZ international scholarship opportunities listed; totals shown before deductions." data-cost-text="¥20,400–27,000/year before scholarship deduction" data-fees-text="Application ¥500 is separate. Confirm scholarship coverage before calculating final cost."><td><input class="compare-check" type="checkbox" aria-label="Add Communication University of Zhejiang to shortlist"></td><td><span class="offer-university">Communication University of Zhejiang</span><span class="offer-sub">Media · journalism · creative arts</span></td><td><span class="award-tag">Government + university awards</span></td><td><span class="offer-price">¥20,400–27,000</span><span class="offer-sub">before scholarship deduction</span></td><td><a class="offer-link" href="#offer-cuz" data-offer-link="cuz">View offer →</a></td></tr>
-            <tr id="offer-empty" hidden><td colspan="5" style="text-align:center;color:var(--muted)">No universities match your search. Try a different university, major or scholarship filter.</td></tr>
-          </tbody></table></div><p class="fineprint" id="offer-currency-note" style="padding:0 18px 16px;margin:14px 0 0">Estimates include tuition after the listed award and accommodation where available. Application fees, insurance and other compulsory charges may be extra. Awards are conditional.</p>
+            <label class="visually-hidden" for="offer-sort">Sort universities</label><select id="offer-sort"><option value="cost">Lowest cost after award</option><option value="before">Lowest before award</option><option value="award">Largest award</option><option value="name">University name</option></select>
+            <span class="fineprint">≈ ¥{{site.cnyPerUsd}} / US$1</span><label class="visually-hidden" for="offer-currency">Display currency</label><select id="offer-currency"><option value="RMB">Currency: ¥ RMB</option><option value="USD">Currency: ~$ USD</option><option value="ZMW">Currency: ~K ZMW</option></select><span class="offer-selected" id="offer-selected-count" aria-live="polite">0 universities selected</span></div>
+          <div class="offer-table-shell"><table class="offer-table"><thead><tr><th scope="col">University</th><th scope="col">Field</th><th scope="col">Tuition (list, per year)</th><th scope="col">Best listed award</th><th scope="col">Year 1 — before → after award</th></tr></thead><tbody id="offer-table-body">
+<!-- university:row:hdu -->
+<!-- university:row:hzcu -->
+<!-- university:row:zjsu -->
+<!-- university:row:zstu -->
+<!-- university:row:hznu -->
+<!-- university:row:zafu -->
+<!-- university:row:cuz -->
+<!-- university:row:seu -->
+<tr id="offer-empty" hidden><td colspan="5">No universities match your filters.</td></tr></tbody></table></div><p class="fineprint" id="offer-currency-note" style="padding:0 18px 16px;margin:14px 0 0"></p>
         </div>
+        <p class="fineprint">Tuition is the annual list price. Before shows the range of tuition plus room scenarios. Sorting by before uses the highest list tuition plus the cheapest listed room. After shows conditional award and room scenarios. These totals are calculated from the linked fees, not published prices. Application fees, insurance, medical checks and residence permits appear in the detail panels. Awards are conditional. Some award references predate {{site.previousIntake}}; confirm current terms with the university.</p>
         <div class="offer-shortlist"><div><h3>Your shortlist</h3><p>Select up to three universities to compare scholarship and cost details side by side.</p></div><button class="button" id="compare-offers" type="button" disabled>Compare selected</button></div>
         <div class="calc-card" id="calculator">
-          <div class="matcher-head"><div><div class="eyebrow">Year-1 budget estimator</div><h3>Estimate your full first-year cost.</h3></div><p>Combine tuition after scholarship, dorm, compulsory fees and monthly living expenses in RMB, USD or ZMW.</p></div>
+          <div class="matcher-head"><div><div class="eyebrow">Year-1 budget estimator</div><h3>Estimate your full first-year cost.</h3></div><p>Combine tuition, dorm, estimated fees and monthly living expenses in RMB, USD or ZMW. The fee estimate includes listed charges where available. Additional charges may apply. Award tiers require confirmation.</p></div>
           <div class="calc-grid">
             <div class="calc-inputs">
               <label class="matcher-field">University
@@ -639,9 +601,9 @@
               </label>
               <label class="matcher-field">Monthly living style
                 <select id="calc-living">
-                  <option value="1500">Frugal student (¥1,500/mo)</option>
-                  <option value="2000" selected>Balanced campus life (¥2,000/mo)</option>
-                  <option value="2800">Comfortable (¥2,800/mo)</option>
+                  <option value="{{site.livingStyles.0}}">Frugal student (¥{{fmt:site.livingStyles.0}}/mo)</option>
+                  <option value="{{site.livingStyles.1}}" selected>Balanced campus life (¥{{fmt:site.livingStyles.1}}/mo)</option>
+                  <option value="{{site.livingStyles.2}}">Comfortable (¥{{fmt:site.livingStyles.2}}/mo)</option>
                 </select>
               </label>
               <label class="matcher-field">Months in China (Year 1)
@@ -657,7 +619,7 @@
               <dl class="calc-breakdown">
                 <div><dt>Tuition after scholarship</dt><dd id="calc-tuition">¥0</dd></div>
                 <div><dt>Campus dormitory (est.)</dt><dd id="calc-dorm">¥0</dd></div>
-                <div><dt>Compulsory fees (app, insurance, visa/med)</dt><dd id="calc-fees">¥0</dd></div>
+                <div><dt>Listed fees estimate (varies by university — ZAFU ≈ ¥{{fmt:u.zafu.roundedExtras}})</dt><dd id="calc-fees">¥0</dd></div>
                 <div><dt>Living expenses</dt><dd id="calc-living-total">¥0</dd></div>
               </dl>
               <div class="calc-actions">
@@ -668,61 +630,51 @@
         </div>
         <div class="offer-details-head"><div class="eyebrow">Full offer details</div><h3>Scholarship conditions and additional charges</h3></div>
         <div class="offer-grid">
-          <article class="offer-card" id="offer-hdu"><details>
-            <summary><div><h3>Hangzhou Dianzi University (HDU)</h3><p>Technology, computing, engineering, economics and business</p></div></summary>
-            <div class="offer-content"><p>Annual tuition is listed as ¥18,000 for management, economics and humanities, or ¥20,000 for science and engineering. A double dorm is listed at ¥5,400/year.</p><ul><li>First Class SONIS: tuition ¥0; dormitory covered; estimated total ¥0/year.</li><li>Second Class: tuition ¥0; dormitory ¥5,400; estimated total ¥5,400/year.</li></ul><span class="offer-cost">Lowest listed estimate: ¥0/year</span></div>
-          </details></article>
-          <article class="offer-card" id="offer-hzcu"><details>
-            <summary><div><h3>Hangzhou City University (HZCU)</h3><p>First-year undergraduate scholarship</p></div></summary>
-            <div class="offer-content"><p>Tuition is ¥18,000/year and twin-sharing accommodation is ¥3,200/year.</p><ul><li>First Prize: 100% tuition waiver; estimated tuition + dorm ¥3,200/year.</li><li>Second Prize: 70% tuition waiver; remaining tuition ¥5,400; estimated total ¥8,600/year.</li><li>Insurance is listed separately from ¥800/year.</li></ul><span class="offer-cost">Estimated totals: ¥3,200–8,600/year</span></div>
-          </details></article>
-          <article class="offer-card" id="offer-zjsu"><details>
-            <summary><div><h3>Zhejiang Gongshang University (ZJSU)</h3><p>Business, accounting, economics, finance and management</p></div></summary>
-            <div class="offer-content"><p>Tuition is ¥18,000–25,000/year depending on program. Dormitory estimates are ¥3,600/year for a four-person room or ¥7,800/year for a double.</p><ul><li>First Class: 100% tuition waiver; tuition + dorm ¥3,600–7,800/year.</li><li>Second Class: 70% tuition waiver; estimated total ¥9,000–15,300/year.</li><li>Third Class: 40% tuition waiver; estimated total ¥14,400–22,800/year.</li><li>Application fee ¥400 and insurance ¥800/year are listed separately; medical, visa and other charges may apply.</li></ul><span class="offer-cost">Lowest listed estimate: ¥3,600/year</span></div>
-          </details></article>
-          <article class="offer-card" id="offer-zstu"><details>
-            <summary><div><h3>Zhejiang Sci-Tech University (ZSTU)</h3><p>Engineering, science, fashion, textiles and business-related fields</p></div></summary>
-            <div class="offer-content"><p>Annual tuition: liberal arts ¥15,000; science and engineering ¥18,000; arts ¥22,000. Twin-share dormitory is ¥5,400/year.</p><ul><li>100% tuition waiver: estimated ¥5,400/year across listed fields.</li><li>50% tuition reduction: estimated ¥12,900–16,400/year.</li><li>20% tuition reduction: estimated ¥17,400–23,000/year.</li><li>Application and registration fee ¥300 is listed separately.</li></ul><span class="offer-cost">Estimated totals: ¥5,400–23,000/year</span></div>
-          </details></article>
-          <article class="offer-card" id="offer-hznu"><details>
-            <summary><div><h3>Hangzhou Normal University (HZNU)</h3><p>Education, economics, computer science and business</p></div></summary>
-            <div class="offer-content"><p>Tuition is approximately ¥18,000–25,000/year, depending on program. Single-room accommodation is approximately ¥7,000–14,000/year.</p><ul><li>Zhejiang Provincial Government undergraduate scholarship: ¥20,000, subject to eligibility and selection.</li><li>After scholarship, listed tuition ranges from ¥0–5,000; estimated tuition + dorm total ¥7,000–19,000/year.</li><li>Application fee ¥400 and insurance from ¥800/year are separate; residence permit charges may apply.</li></ul><span class="offer-cost">Estimated totals: ¥7,000–19,000/year</span></div>
-          </details></article>
-          <article class="offer-card" id="offer-zafu"><details>
-            <summary><div><h3>Zhejiang A&amp;F University (ZAFU)</h3><p>Agriculture, forestry and environmental programs · Lin'an, Hangzhou</p></div></summary>
-            <div class="offer-content"><p>English-taught undergraduate tuition is listed as ¥20,000/year. The document describes a conditional 50% tuition reduction, leaving ¥10,000 tuition/year; later students may apply for a government scholarship if eligible.</p><ul><li>The document's at-a-glance estimate is ¥18,400–28,000/year for tuition plus accommodation.</li><li>Accommodation is also described as about ¥300–1,500/month; confirm the current room price and annual total with ZAFU.</li><li>Application ¥600, insurance ¥1,000/year, residence permit about ¥400 and medical check about ¥714 are listed separately.</li></ul><span class="offer-cost">Document estimate: ¥18,400–28,000/year</span></div>
-          </details></article>
-          <article class="offer-card" id="offer-cuz"><details>
-            <summary><div><h3>Communication University of Zhejiang (CUZ)</h3><p>Media, communication, advertising, journalism and creative arts</p></div></summary>
-            <div class="offer-content"><p>First-year tuition: Chinese-taught ¥15,000/year; English-taught ¥18,000/year. Dormitory: four-person room ¥5,400/year or twin room ¥9,000/year.</p><ul><li>The document lists Zhejiang Provincial Government and CUZ international student scholarship opportunities.</li><li>Before scholarship deductions, estimated tuition + dorm totals are ¥20,400/year (Chinese-taught + four-person room) or ¥27,000/year (English-taught + twin room).</li><li>Application fee ¥500 is separate.</li></ul><span class="offer-cost">Before scholarship: ¥20,400–27,000/year</span></div>
-          </details></article>
+          <!-- university:panel:hdu -->
+          <!-- university:panel:hzcu -->
+          <!-- university:panel:zjsu -->
+          <!-- university:panel:zstu -->
+          <!-- university:panel:hznu -->
+          <!-- university:panel:zafu -->
+          <!-- university:panel:cuz -->
+          <!-- university:panel:seu -->
         </div>
-        <p class="fineprint">These are 2026 estimates, not guarantees. Awards depend on eligibility, academic performance, availability and selection; later-year awards may be reviewed. Confirm current tuition, scholarship conditions, accommodation and extra charges directly with each university before paying.</p>
+        <p class="fineprint">These are Published fees and conditional award estimates, not guarantees. Awards depend on eligibility, academic performance, availability and selection; later-year awards may be reviewed. Confirm current tuition, scholarship conditions, accommodation and extra charges directly with each university before paying.</p>
         <div class="offer-details-head"><div class="eyebrow">Check with the university</div><h3>Official admissions and program sources</h3></div>
-        <p class="fineprint">Use these university pages to confirm current programs, scholarship eligibility and deadlines. The estimates above have not been confirmed for the 2027 intake.</p>
+        <p class="fineprint">Use these university pages to confirm current programs, scholarship eligibility and deadlines. The estimates above have not been confirmed for the {{site.intake}} intake.</p>
         <div class="journey-steps">
-          <a class="journey-step" href="https://en.hhu.edu.cn/369/" target="_blank" rel="noopener noreferrer">Hohai University<span>International admissions ↗</span></a>
-          <a class="journey-step" href="https://cis.seu.edu.cn/_upload/article/files/0f/77/25e1b6864596852a1f98f4265835/a66738e4-f670-447a-8ef2-c6cd16e4b090.pdf" target="_blank" rel="noopener noreferrer">Southeast University<span>2027 undergraduate brochure ↗</span></a>
-          <a class="journey-step" href="https://intedu.hdu.edu.cn/intedu_en/13945/list.htm" target="_blank" rel="noopener noreferrer">Hangzhou Dianzi University<span>International education ↗</span></a>
-          <a class="journey-step" href="https://english.hzcu.edu.cn/Admission/Undergradute_Degree_Programs.htm" target="_blank" rel="noopener noreferrer">Hangzhou City University<span>Undergraduate programs ↗</span></a>
-          <a class="journey-step" href="https://english.zjgsu.edu.cn/List-18.html" target="_blank" rel="noopener noreferrer">Zhejiang Gongshang University<span>International programs ↗</span></a>
-          <a class="journey-step" href="https://admission.zstu.edu.cn/En/Application" target="_blank" rel="noopener noreferrer">Zhejiang Sci-Tech University<span>Admissions portal ↗</span></a>
-          <a class="journey-step" href="https://international.hznu.edu.cn/" target="_blank" rel="noopener noreferrer">Hangzhou Normal University<span>International education ↗</span></a>
-          <a class="journey-step" href="https://en.zafu.edu.cn/ADMISSION/International_Students.htm" target="_blank" rel="noopener noreferrer">Zhejiang A&amp;F University<span>International admissions and scholarships ↗</span></a>
-          <a class="journey-step" href="https://sie.cuz.edu.cn/info/1136/5491.htm" target="_blank" rel="noopener noreferrer">Communication University of Zhejiang<span>2026 undergraduate brochure ↗</span></a>
+          <a class="journey-step" href="https://en.hhu.edu.cn/369/" target="_blank" rel="noopener noreferrer">{{u.hhu.name}}<span>International admissions ↗</span></a>
+          <a class="journey-step" href="https://cis.seu.edu.cn/_upload/article/files/d6/b8/8818faaa4567a54a574886f4d74d/39cf1a05-ca81-4809-be8f-da1d642d9c7c.pdf" target="_blank" rel="noopener noreferrer">{{u.seu.name}}<span>{{site.intake}} undergraduate brochure ↗</span></a>
+          <a class="journey-step" href="https://intedu.hdu.edu.cn/intedu_en/13945/list.htm" target="_blank" rel="noopener noreferrer">{{u.hdu.name}}<span>International education ↗</span></a>
+          <a class="journey-step" href="https://english.hzcu.edu.cn/Admission/Undergradute_Degree_Programs.htm" target="_blank" rel="noopener noreferrer">{{u.hzcu.name}}<span>Undergraduate programs ↗</span></a>
+          <a class="journey-step" href="https://english.zjgsu.edu.cn/List-18.html" target="_blank" rel="noopener noreferrer">{{u.zjsu.name}}<span>International programs ↗</span></a>
+          <a class="journey-step" href="https://admission.zstu.edu.cn/En/Application" target="_blank" rel="noopener noreferrer">{{u.zstu.name}}<span>Admissions portal ↗</span></a>
+          <a class="journey-step" href="https://international.hznu.edu.cn/" target="_blank" rel="noopener noreferrer">{{u.hznu.name}}<span>International education ↗</span></a>
+          <a class="journey-step" href="https://en.zafu.edu.cn/ADMISSION/International_Students.htm" target="_blank" rel="noopener noreferrer">{{u.zafu.name}}<span>International admissions and scholarships ↗</span></a>
+          <a class="journey-step" href="https://sie.cuz.edu.cn/info/1136/5491.htm" target="_blank" rel="noopener noreferrer">{{u.cuz.name}}<span>{{site.previousIntake}} undergraduate brochure ↗</span></a>
         </div>
-        <p class="fineprint"><strong>Southeast University · 2027 published guide:</strong> Chinese taught undergraduate tuition is RMB 16,000–20,000/year and English taught tuition is RMB 30,000–50,000/year. The guide lists RMB 9,000/year for a shared room, RMB 800 application and RMB 800/year insurance. Application batches run November–February, March–May and June. Confirm the exact program and dates in the brochure.</p>
+        <p class="fineprint"><strong>{{u.seu.name}} · {{site.intake}} published guide:</strong> Chinese taught undergraduate tuition is RMB {{fmt:u.seu.tuition.byLanguage.chinese.min}}–{{fmt:u.seu.tuition.byLanguage.chinese.max}}/year and English taught tuition is RMB {{fmt:u.seu.tuition.byLanguage.english.min}}–{{fmt:u.seu.tuition.byLanguage.english.max}}/year. The guide lists RMB {{fmt:u.seu.dorm.minAnnual}}/year for a shared room, RMB {{fmt:u.seu.extras.applicationFee}} application and RMB {{fmt:u.seu.extras.insurance}}/year insurance. Application batches run {{u.seu.batches.0}}, {{u.seu.batches.1}} and {{u.seu.batches.2}}. Confirm the exact program and dates in the brochure.</p>
       </div>
     </section>
-    <dialog class="offer-compare-dialog" id="offer-compare-dialog" aria-labelledby="offer-compare-title"><div class="offer-compare-shell"><div class="offer-compare-top"><div><h2 id="offer-compare-title">Your university comparison</h2><p>Compare selected awards, yearly cost estimates and separately listed fees.</p></div><button class="offer-compare-close" type="button" aria-label="Close comparison">×</button></div><div class="offer-compare-grid" id="offer-compare-results"></div><p class="offer-compare-note">These are 2026 estimates, not guarantees. Awards depend on eligibility and selection. Costs may exclude compulsory charges; confirm current figures with each university.</p></div></dialog>
+    <dialog class="offer-compare-dialog" id="offer-compare-dialog" aria-labelledby="offer-compare-title"><div class="offer-compare-shell"><div class="offer-compare-top"><div><h2 id="offer-compare-title">Your university comparison</h2><p>Compare selected awards, yearly cost estimates and separately listed fees.</p></div><button class="offer-compare-close" type="button" aria-label="Close comparison">×</button></div><div class="offer-compare-grid" id="offer-compare-results"></div><p class="offer-compare-note">These are Published fees and conditional award estimates, not guarantees. Awards depend on eligibility and selection. Costs may exclude compulsory charges; confirm current figures with each university.</p></div></dialog>
     <section class="deadline-section" id="deadlines">
       <div class="wrap">
-        <div class="section-head"><div><div class="eyebrow">Plan ahead</div><h2>Two rounds. One good reason to start early.</h2></div><p>Deadlines can vary by university and program. Check the current requirements for your target institution before submitting.</p></div>
+        <div class="section-head"><div><div class="eyebrow">Plan ahead</div><h2>Deadlines: there is no single deadline</h2></div><p>Every university sets its own dates, and several close individual programs as soon as places fill. Check the school, not the calendar.</p></div>
+        <p class="hero-note">Start early. Some programs and supervisors may stop reviewing applications once places are filled.</p>
         <div class="deadline-grid">
-          <article class="deadline-main"><div><div class="eyebrow" id="deadline-main-eyebrow">Recommended</div><h3 id="deadline-main-title">Apply in the first round if you can.</h3><p id="deadline-main-copy">Applying in the first round gives you the best chance for priority review and scholarship consideration. Some supervisors stop reviewing applications once places fill.</p></div><div class="date-stamp" id="deadline-main-stamp">ROUND 1 &nbsp; · &nbsp; DEC 15, 2026</div></article>
+          <article class="deadline-main"><div><h3>Open now</h3><p>{{u.seu.name}} — undergraduate applications in three batches: {{u.seu.batches.0}}, {{u.seu.batches.1}}, {{u.seu.batches.2}}. Exact closing days are not published, so apply in the earliest batch you can. Applicants sit the CSCA test before applying.</p></div><a class="source-link" style="color:white" href="https://cis.seu.edu.cn/_upload/article/files/d6/b8/8818faaa4567a54a574886f4d74d/39cf1a05-ca81-4809-be8f-da1d642d9c7c.pdf" target="_blank" rel="noopener">{{site.intake}} guide ↗</a></article>
           <div class="deadline-side">
-            <article class="date-card"><span>Round 1</span><strong>December 15, 2026</strong><p id="round-one-note">Check the first round status above.</p></article>
-            <article class="date-card"><span>Round 2</span><strong>Mid-January 2027</strong><p>A second application window may be available, depending on the program.</p></article>
+            <article class="date-card"><strong>Next window</strong><p>Check the official notices for the seven Zhejiang universities. Zhejiang Sci-Tech has posted a {{site.intake}} brochure. Confirm application dates and program availability with each university.</p>
+            <ul class="deadline-links">
+              <li><a href="https://intedu.hdu.edu.cn/intedu_en/13945/list.htm">HDU</a></li>
+              <li><a href="https://english.hzcu.edu.cn/Admission/Undergradute_Degree_Programs.htm">HZCU</a></li>
+              <li><a href="https://sie.zjgsu.edu.cn/gjen/2128/list.htm">ZJSU</a></li>
+              <li><a href="https://admission.zstu.edu.cn/en/NewsInfo/436">ZSTU {{site.intake}} brochure</a></li>
+              <li><a href="https://international.hznu.edu.cn/">HZNU</a></li>
+              <li><a href="https://iec.zafu.edu.cn/">ZAFU</a></li>
+              <li><a href="https://sie.cuz.edu.cn/">CUZ</a></li>
+            </ul></article>
+            <article class="date-card"><strong>Two things decide your timing</strong><p>Validity varies by university. HDU lists three months for non-criminal records, while HZNU asks for a record issued within six months. Check your target window before arranging documents. CSC Type A (embassy track) typically runs November to February; CSC Type B follows each university's own dates.</p></article>
           </div>
         </div>
       </div>
@@ -731,9 +683,9 @@
       <div class="wrap">
         <div class="section-head"><div><div class="eyebrow">Funding options</div><h2>Find the scholarship path that fits.</h2></div><p>Coverage depends on the university and award. Confirm the latest benefits and eligibility with the institution before applying.</p></div>
         <div class="scholarship-grid">
-          <article class="scholarship"><span class="number">01 / NATIONAL</span><h3>Chinese Government Scholarship</h3><ul><li>Full tuition coverage</li><li>Accommodation provided</li><li>Monthly stipend set by CSC</li></ul></article>
-          <article class="scholarship"><span class="number">02 / BEIJING</span><h3>Beijing Municipal Scholarship</h3><ul><li>Full tuition coverage</li><li>Accommodation provided</li><li>Guide lists stipend of RMB 1,500–3,000</li></ul></article>
-          <article class="scholarship"><span class="number">03 / UNIVERSITY</span><h3>Tsinghua University Scholarship</h3><ul><li>Full or partial tuition waiver</li><li>Monthly stipend for full awards</li><li>Medical insurance provided</li></ul></article>
+          <article class="scholarship"><span class="number">01 / NATIONAL</span><h3>{{site.scholarshipNames.0}}</h3><ul><li>Full tuition coverage</li><li>Accommodation provided</li><li>Monthly stipend set by CSC</li></ul></article>
+          <article class="scholarship"><span class="number">02 / BEIJING</span><h3>{{site.scholarshipNames.1}}</h3><ul><li>Full tuition coverage</li><li>Accommodation provided</li><li>Guide lists stipend of RMB {{fmt:site.beijingStipendMin}}–{{fmt:site.beijingStipendMax}}</li></ul></article>
+          <article class="scholarship"><span class="number">03 / UNIVERSITY</span><h3>{{site.scholarshipNames.2}}</h3><ul><li>Full or partial tuition waiver</li><li>Monthly stipend for full awards</li><li>Medical insurance provided</li></ul></article>
         </div>
         <p class="fineprint">Scholarship terms vary by award and year. Verify the latest benefits and eligibility directly with each university before applying.</p>
       </div>
@@ -746,10 +698,10 @@
             <article class="grad-card">
               <span class="city-tag">CSC Type A · Embassy Track</span>
               <h3>Apply via the Chinese Embassy in your country</h3>
-              <p>Handled through your home country's Chinese Embassy or Ministry of Education. Typically opens earlier (Nov–Feb) and allows listing up to 3 target universities.</p>
+              <p>Handled through your home country's Chinese Embassy or Ministry of Education. Typically opens earlier ({{site.cscWindow}}) and allows listing up to 3 target universities.</p>
               <ul>
                 <li>Full tuition, campus accommodation &amp; medical insurance</li>
-                <li>Standard CSC stipend: ¥3,000/mo (Master's) · ¥3,500/mo (PhD)</li>
+                <li>Standard CSC stipend: ¥{{fmt:site.cscMastersStipend}}/mo (Master's) · ¥{{fmt:site.cscPhdStipend}}/mo (PhD)</li>
               </ul>
             </article>
             <article class="grad-card">
@@ -766,13 +718,13 @@
             <span class="city-tag">Free Template · Ready to Copy</span>
             <h3>Professor Acceptance Letter Email</h3>
             <p>Email 3–5 professors whose research matches yours before submitting a Master's or PhD application. Attach your 2-page CV and transcripts.</p>
-            <pre id="supervisor-template">Subject: Prospective [Master's / PhD] Applicant – [Your Major] (2027 Intake)
+            <pre id="supervisor-template">Subject: Prospective [Master's / PhD] Applicant – [Your Major] ({{site.intake}} Intake)
 
 Dear Professor [Last Name],
 
 My name is [Your Full Name] from [Your Country]. I hold a [Bachelor's / Master's] degree in [Your Degree] from [Your University] (GPA: [Your GPA]).
 
-I have read your recent work on [Specific Research Topic] and am very interested in joining your research group at [University Name] for the 2027 intake under the [CSC / University] Scholarship.
+I have read your recent work on [Specific Research Topic] and am very interested in joining your research group at [University Name] for the {{site.intake}} intake under the [CSC / University] Scholarship.
 
 I have attached my CV, academic transcripts, and a brief research proposal for your review. Would you be open to supervising me or issuing a provisional acceptance letter if my background aligns with your lab?
 
@@ -800,7 +752,7 @@ Kind regards,
     </section>
     <section id="documents">
       <div class="wrap docs-grid">
-        <div class="docs-intro"><div class="eyebrow">Get organized</div><h2>Your application checklist.</h2><p>Use this checklist to prepare your application. Your progress is saved automatically in this browser; confirm the final requirements with your target program.</p><div class="progress-wrap"><div class="progress-label"><span>Checklist progress</span><span class="progress-actions"><span id="progress-text">0 of 10 ready</span><button class="reset-checklist" id="reset-checklist" type="button" hidden>Reset</button></span></div><div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div><div class="docs-cta-row"><button class="button js-upload-open" type="button">Upload Documents (PDF) <span aria-hidden="true">&nbsp;↑</span></button><button class="button secondary" type="button" id="print-plan-docs">Print / Save PDF Checklist</button></div></div></div>
+        <div class="docs-intro"><div class="eyebrow">Get organized</div><h2>Your application checklist.</h2><p>Use this checklist to prepare your application. Your progress is saved in this browser on this device. Use Reset to clear it. Confirm the final requirements with your target program.</p><div class="progress-wrap"><div class="progress-label"><span>Checklist progress</span><span class="progress-actions"><span id="progress-text">0 of 10 ready</span><button class="reset-checklist" id="reset-checklist" type="button" hidden>Reset</button></span></div><div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div><div class="docs-cta-row"><button class="button js-upload-open" type="button">Upload Documents (PDF) <span aria-hidden="true">&nbsp;↑</span></button><button class="button secondary" type="button" id="print-plan-docs">Print / Save PDF Checklist</button></div></div></div>
         <div class="checklist" id="checklist">
           <div class="check"><input id="doc-passport" type="checkbox"><div class="check-copy"><label for="doc-passport"><strong>1. Passport</strong></label><small>Copy of your valid passport.</small></div></div>
           <div class="check"><input id="doc-academic" type="checkbox"><div class="check-copy"><label for="doc-academic"><strong>2. Academic Certificates and Transcripts</strong></label><small>Prepare your highest qualification and academic record, with certified translations if required.</small></div></div>
@@ -817,14 +769,14 @@ Kind regards,
     </section>
     <section class="timeline">
       <div class="wrap">
-        <div class="section-head"><div><div class="eyebrow">2026–27 intake</div><h2>Key dates at a glance.</h2></div><p>Use this general timeline to plan your 2026–27 intake. Individual university schedules may differ.</p></div>
+        <div class="section-head"><div><div class="eyebrow">{{site.intakeLabel}} intake</div><h2>Key dates at a glance.</h2></div><p>Use this general timeline to plan your {{site.intakeLabel}} intake. Individual university schedules may differ.</p></div>
         <div class="timeline-grid">
-          <article class="time-item"><span>Mid-September 2026</span><h3>Applications open</h3><p>Begin preparing your university application.</p></article>
-          <article class="time-item"><span>Oct 2026 – Feb 2027</span><h3>Document review</h3><p>Interviews may take place during this period.</p></article>
-          <article class="time-item"><span>From March 2027</span><h3>Admission results</h3><p>Check your result through the application channel.</p></article>
+          <article class="time-item"><span>{{site.timeline.0}}</span><h3>Applications open</h3><p>Begin preparing your university application.</p></article>
+          <article class="time-item"><span>{{site.timeline.1}}</span><h3>Document review</h3><p>Interviews may take place during this period.</p></article>
+          <article class="time-item"><span>{{site.timeline.2}}</span><h3>Admission results</h3><p>Check your result through the application channel.</p></article>
           <article class="time-item"><span>After acceptance</span><h3>Visa preparation</h3><p>Prepare your student visa and travel documents.</p></article>
         </div>
-        <p class="fineprint" style="color:#b9ccca;margin-top:22px">Graduate programs typically carry an application fee (often around RMB 800). Check the exact fee and payment instructions with your university.</p>
+        <p class="fineprint" style="color:#b9ccca;margin-top:22px">Graduate programs typically carry an application fee (often around RMB {{site.typicalApplicationFee}}). Check the exact fee and payment instructions with your university.</p>
       </div>
     </section>
     <section class="cities-section" id="cities">
@@ -836,9 +788,9 @@ Kind regards,
             <h3>Hangzhou</h3>
             <p>China's e-commerce and tech hub—home to Alibaba, West Lake, modern metro lines and a large international student community across HDU, HZCU, ZJSU, ZSTU, HZNU, ZAFU and CUZ.</p>
             <dl class="city-costs">
-              <div><dt>Monthly food (campus + local)</dt><dd>¥1,000–1,600 / mo</dd></div>
-              <div><dt>Metro, phone &amp; essentials</dt><dd>¥300–500 / mo</dd></div>
-              <div><dt>Typical monthly living budget</dt><dd>¥1,500–2,500 (~$210–350)</dd></div>
+              <div><dt>Monthly food (campus + local)</dt><dd>¥{{fmt:site.cityCosts.0.0}}–{{fmt:site.cityCosts.0.1}} / mo</dd></div>
+              <div><dt>Metro, phone &amp; essentials</dt><dd>¥{{fmt:site.cityCosts.0.2}}–{{fmt:site.cityCosts.0.3}} / mo</dd></div>
+              <div><dt>Typical monthly living budget</dt><dd>¥{{fmt:site.cityCosts.0.4}}–{{fmt:site.cityCosts.0.5}} (~$210–350)</dd></div>
               <div><dt>High-speed train to Shanghai</dt><dd>~45–60 minutes</dd></div>
             </dl>
           </article>
@@ -847,9 +799,9 @@ Kind regards,
             <h3>Nanjing</h3>
             <p>One of China's historic capitals and top engineering &amp; research cities—known for affordable student living, green campuses and strong international engineering cohorts.</p>
             <dl class="city-costs">
-              <div><dt>Monthly food (campus + local)</dt><dd>¥900–1,500 / mo</dd></div>
-              <div><dt>Metro, phone &amp; essentials</dt><dd>¥250–450 / mo</dd></div>
-              <div><dt>Typical monthly living budget</dt><dd>¥1,300–2,200 (~$180–305)</dd></div>
+              <div><dt>Monthly food (campus + local)</dt><dd>¥{{fmt:site.cityCosts.1.0}}–{{fmt:site.cityCosts.1.1}} / mo</dd></div>
+              <div><dt>Metro, phone &amp; essentials</dt><dd>¥{{fmt:site.cityCosts.1.2}}–{{fmt:site.cityCosts.1.3}} / mo</dd></div>
+              <div><dt>Typical monthly living budget</dt><dd>¥{{fmt:site.cityCosts.1.4}}–{{fmt:site.cityCosts.1.5}} (~$180–305)</dd></div>
               <div><dt>High-speed train to Shanghai</dt><dd>~65–90 minutes</dd></div>
             </dl>
           </article>
@@ -916,12 +868,12 @@ Kind regards,
       <div class="wrap">
         <div class="section-head"><div><div class="eyebrow">Common questions</div><h2>Answers before you apply.</h2></div><p>Quick clarity on English-taught programs, scholarship renewals, visas and living in China.</p></div>
         <div class="faq-list">
-          <article class="faq-item"><details><summary>Can I study in China in English without knowing Chinese?</summary><div class="faq-body"><p>Yes. Many bachelor's, master's and PhD programs are fully English-taught (for example, Zhejiang A&amp;F University's featured intake and selected tracks at Southeast University). You will still take basic introductory Chinese classes during your degree to help with daily life.</p></div></details></article>
-          <article class="faq-item"><details><summary>Are scholarships guaranteed for all four years?</summary><div class="faq-body"><p>Chinese Government Scholarships (CSC) usually cover the full program duration subject to an annual academic review. University and provincial scholarships often cover the first year initially and are renewed each year based on your GPA, attendance and conduct.</p></div></details></article>
+          <article class="faq-item"><details><summary>Can I study in China in English without knowing Chinese?</summary><div class="faq-body"><p>Yes. Many bachelor's, master's and PhD programs are fully English-taught (for example, {{u.zafu.name}}'s featured intake and selected tracks at {{u.seu.name}}). You will still take basic introductory Chinese classes during your degree to help with daily life.</p></div></details></article>
+          <article class="faq-item"><details><summary>Are scholarships guaranteed for all four years?</summary><div class="faq-body"><p>{{site.scholarshipNames.0}}s (CSC) usually cover the full program duration subject to an annual academic review. University and provincial scholarships often cover the first year initially and are renewed each year based on your GPA, attendance and conduct.</p></div></details></article>
           <article class="faq-item"><details><summary>When should I complete my Medical Form and Non-Criminal Record?</summary><div class="faq-body"><p>Both documents typically have a 6-month validity window. Complete them close enough to your application and visa submission dates so they don't expire before your embassy appointment, and ensure every page of the Foreigner Physical Examination Form is stamped by a licensed hospital.</p></div></details></article>
           <article class="faq-item"><details><summary>What is the difference between an X1 and X2 student visa?</summary><div class="faq-body"><p>An <strong>X1 visa</strong> is for degree programs lasting longer than 180 days (bachelor's, master's, PhD) and is converted into a residence permit within 30 days of arriving in China. An <strong>X2 visa</strong> is for short-term study of 180 days or less.</p></div></details></article>
           <article class="faq-item"><details><summary>Can international students work part-time while studying in China?</summary><div class="faq-body"><p>International students on a student residence permit cannot work freely off-campus without written approval from both the university and the Exit-Entry Administration. Always budget to cover your living expenses through scholarships or personal/family funds rather than relying on part-time work.</p></div></details></article>
-          <article class="faq-item"><details><summary>Do I need to pay tuition before getting my admission letter?</summary><div class="faq-body"><p>No—typically you only pay the university's non-refundable application fee (often ¥300–800) when applying. Any tuition deposit or registration fee is requested only after you receive an official Pre-Admission or Admission Notice directly from the university.</p></div></details></article>
+          <article class="faq-item"><details><summary>Do I need to pay tuition before getting my admission letter?</summary><div class="faq-body"><p>No—typically you only pay the university's non-refundable application fee (often ¥{{fmt:site.applicationFeeMin}}–{{fmt:site.applicationFeeMax}}) when applying. Any tuition deposit or registration fee is requested only after you receive an official Pre-Admission or Admission Notice directly from the university.</p></div></details></article>
         </div>
       </div>
     </section>
@@ -942,7 +894,7 @@ Kind regards,
           <label class="apply-field wide">WhatsApp / Phone Number<span class="phone-row"><select name="phoneCode" aria-label="Phone country code"><option value="+86" selected>+86</option><option value="+260">+260</option><option value="+1">+1</option><option value="+44">+44</option><option value="+91">+91</option><option value="+27">+27</option></select><input name="phone" type="tel" autocomplete="tel-national" placeholder="977 000 000"></span></label>
           <label class="apply-field">Country of Origin<input name="country" autocomplete="country-name" placeholder="Zambia" required></label>
           <label class="apply-field">Target degree level<select name="degree" required><option value="">Select degree level</option><option>Bachelor's</option><option>Master's</option><option>PhD</option><option>Language study</option></select></label>
-          <label class="apply-field">Target intake<select name="intake" required><option value="">Select intake</option><option>2027</option><option>2028</option><option>Not sure yet</option></select></label>
+          <label class="apply-field">Target intake<select name="intake" required><option value="">Select intake</option><option>{{site.intake}}</option><option>{{site.nextIntake}}</option><option>Not sure yet</option></select></label>
           <label class="apply-field wide">Preferred Field / Major<input name="major" placeholder="Artificial Intelligence"></label>
           </div>
           <div class="apply-fields" data-application-step="1" hidden>
@@ -986,7 +938,7 @@ Kind regards,
           <label class="apply-field">Full Name<input name="studentName" autocomplete="name" placeholder="Chimwemwe Mtonga" required></label>
           <label class="apply-field">WhatsApp / Email<input name="studentContact" placeholder="+260 977 000 000 or you@email.com" required></label>
           <label class="apply-field wide">Application reference (optional)<input name="applicationRef" placeholder="Reference from your application"></label>
-          <label class="apply-field wide">Target University &amp; Major (optional)<input name="studentTarget" placeholder="e.g. Hangzhou Dianzi University — Computer Science"></label>
+          <label class="apply-field wide">Target University &amp; Major (optional)<input name="studentTarget" placeholder="e.g. {{u.hdu.name}} — Computer Science"></label>
           <div class="apply-field wide">
             <span>Passport Copy (PDF / JPG / PNG · max 15 MB)</span>
             <div class="file-drop"><input type="file" id="file-passport" accept=".pdf,.jpg,.jpeg,.png,.webp" hidden><button class="file-add" type="button" data-file-picker="file-passport">＋ Add passport</button><div class="file-meta" id="meta-passport" aria-live="polite"></div></div>
@@ -1067,6 +1019,7 @@ Kind regards,
   </dialog>
   <a class="wa-float" href="https://wa.me/8613123905978?text=Hello%20Chimwemwe%20Connect%2C%20I%20would%20like%20guidance%20on%20applying%20to%20a%20university%20in%20China." target="_blank" rel="noopener" aria-label="Chat with Chimwemwe Connect on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.94 9.94 0 0 0-8.6 14.92L2 22l5.22-1.37A9.94 9.94 0 1 0 12.04 2Zm5.8 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.14-.96-.32-1.65-.62-2.9-1.25-4.79-4.18-4.94-4.38-.14-.2-1.18-1.57-1.18-2.99 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .9 2.15.07.14.12.31.02.5-.1.2-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.2.72-.84.91-1.13.2-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.38Z"/></svg><span>WhatsApp</span></a>
   <footer><div class="wrap"><span>CHIMWEMWE CONNECT · UNIVERSITY ADMISSIONS</span><div class="footer-links"><button class="menu-action js-track-open" type="button">Track application</button><button class="menu-action js-admin-open" type="button">Admin sign in</button><a href="https://wa.me/8613123905978" target="_blank" rel="noopener">WhatsApp: +86 131 2390 5978</a><button type="button" class="js-upload-open" style="padding:0;border:0;background:transparent;color:#c7dece;font:inherit;cursor:pointer">Upload Documents ↑</button><a href="#home">Back to top ↑</a></div><span>Study in China · Admissions &amp; Scholarship Guidance</span></div></footer>
+  <script src="./src/data/universities.js"></script>
   <script>
     const STORAGE_KEYS = { checklist: 'chimwemwe_checklist_v1', shortlist: 'chimwemwe_shortlist_v1' };
     function readStorage(key) { try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch { return []; } }
@@ -1087,9 +1040,9 @@ Kind regards,
         const items = [...card.querySelectorAll('.major-list li')];
         let matched = 0;
         items.forEach(item => {
-          const tag = (item.querySelector('.language-tag')?.textContent || '').trim().toLocaleLowerCase();
-          const text = item.textContent.toLocaleLowerCase();
-          const show = (!query || text.includes(query)) && (lang === 'all' || tag === lang);
+          const tag = (item.querySelector('.language-tag')?.textContent || '').trim().toLocaleLowerCase().replace('-taught', '');
+          const text = (item.textContent + ' ' + card.querySelector('h3').textContent).toLocaleLowerCase();
+          const show = (!query || text.includes(query)) && (lang === 'all' || tag === lang || card.hasAttribute('data-language-unknown'));
           item.hidden = !show;
           if (show) matched++;
         });
@@ -1123,8 +1076,8 @@ Kind regards,
     const comparisonResults = document.getElementById('offer-compare-results');
     const CURRENCIES = {
       RMB: { symbol: '¥', rate: 1, note: 'Estimates include tuition after the listed award and accommodation where available. Application fees, insurance and other compulsory charges may be extra. Awards are conditional.' },
-      USD: { symbol: '~$', rate: 1 / 7.2, note: 'Approximate USD conversion (1 USD ≈ ¥7.2) for planning only. Tuition and dorm fees are billed in RMB; application fees, insurance and other compulsory charges may be extra.' },
-      ZMW: { symbol: '~K', rate: 3.8, note: 'Approximate ZMW conversion (¥1 ≈ K3.8) for planning only. Tuition and dorm fees are billed in RMB; application fees, insurance and other compulsory charges may be extra.' }
+      USD: { symbol: '~$', rate: 1 / ChimwemweData.siteFacts.cnyPerUsd, note: 'Tuition and rooms are billed in RMB. USD amounts are approximate.' },
+      ZMW: { symbol: '~K', rate: ChimwemweData.siteFacts.zmwPerCny, note: 'Approximate ZMW conversion (¥1 ≈ K{{site.zmwPerCny}}) for planning only. Tuition and dorm fees are billed in RMB; application fees, insurance and other compulsory charges may be extra.' }
     };
     function formatRange(minRmb, maxRmb, code) {
       const cfg = CURRENCIES[code] || CURRENCIES.RMB;
@@ -1133,18 +1086,36 @@ Kind regards,
     }
     function updateOfferCurrency() {
       const code = offerCurrency.value;
+      const formatTextRange = text => text.split('–').map(n => formatSingle(Number(n.replaceAll(',', '')), code)).join('–');
       offerRows.forEach(row => {
-        const priceEl = row.querySelector('.offer-price');
-        if (priceEl) priceEl.textContent = formatRange(Number(row.dataset.min), Number(row.dataset.max), code);
+        const price = row.querySelector('.offer-price');
+        if (code === 'RMB') price.textContent = '¥' + price.dataset.beforeText + ' → ' + (/^\d/.test(price.dataset.afterText) ? '¥' : '') + price.dataset.afterText;
+        else price.textContent = formatTextRange(price.dataset.beforeText) + ' → ' + (/^\d/.test(price.dataset.afterText) ? formatTextRange(price.dataset.afterText) : price.dataset.afterText);
       });
       offerCurrencyNote.textContent = (CURRENCIES[code] || CURRENCIES.RMB).note;
     }
     function updateOfferRows() {
       const query = offerSearch.value.trim().toLocaleLowerCase(), scholarship = offerFilter.value, sort = offerSort.value;
       const visible = offerRows.filter(row => row.dataset.search.includes(query) && (scholarship === 'all' || row.dataset.scholarship.split(' ').includes(scholarship)));
-      visible.sort((a, b) => sort === 'name' ? a.dataset.name.localeCompare(b.dataset.name) : sort === 'award' ? Number(b.dataset.award) - Number(a.dataset.award) || Number(a.dataset.min) - Number(b.dataset.min) : Number(a.dataset.min) - Number(b.dataset.min));
+      const unknown = row => row.dataset.min === '';
+      visible.sort((a,b) => {
+        if (unknown(a) !== unknown(b)) return unknown(a) ? 1 : -1;
+        if (sort === 'name') return a.dataset.name.localeCompare(b.dataset.name);
+        if (sort === 'before') return Number(a.dataset.before) - Number(b.dataset.before);
+        if (sort === 'award') return Number(b.dataset.award) - Number(a.dataset.award);
+        return Number(a.dataset.min) - Number(b.dataset.min);
+      });
       const tbody = document.getElementById('offer-table-body');
-      visible.forEach(row => { row.hidden = false; tbody.insertBefore(row, emptyOfferRow); });
+      tbody.querySelectorAll('.needs-confirmation').forEach(el => el.remove());
+      let dividerAdded = false;
+      visible.forEach(row => {
+        if (unknown(row) && !dividerAdded) {
+          const divider = document.createElement('tr'); divider.className = 'needs-confirmation';
+          const cell = document.createElement('td'); cell.colSpan = 5; cell.textContent = 'Needs confirmation'; divider.append(cell);
+          tbody.insertBefore(divider, emptyOfferRow); dividerAdded = true;
+        }
+        row.hidden = false; tbody.insertBefore(row, emptyOfferRow);
+      });
       offerRows.filter(row => !visible.includes(row)).forEach(row => { row.hidden = true; });
       emptyOfferRow.hidden = visible.length > 0;
     }
@@ -1176,7 +1147,7 @@ Kind regards,
         const card = document.createElement('article'); card.className = 'offer-compare-card';
         const title = document.createElement('h3'); title.textContent = row.dataset.name; card.append(title);
         const list = document.createElement('dl');
-        const costDisplay = offerCurrency.value === 'RMB' ? row.dataset.costText : `${formatRange(Number(row.dataset.min), Number(row.dataset.max), offerCurrency.value)}/year (${row.dataset.costText})`;
+        const costDisplay = row.dataset.costText;
         [['Scholarship', row.dataset.awardText], ['Estimated yearly total', costDisplay], ['Other fees / notes', row.dataset.feesText]].forEach(([label, value]) => { const term = document.createElement('dt'); term.textContent = label; const detail = document.createElement('dd'); detail.textContent = value; list.append(term, detail); });
         card.append(list); comparisonResults.append(card);
       });
@@ -1198,7 +1169,7 @@ Kind regards,
       const matches = offerRows.filter(row => {
         const fields = (row.dataset.fields || '').split(' ');
         const awards = (row.dataset.scholarship || '').split(' ');
-        return (field === 'all' || fields.includes(field)) && Number(row.dataset.min) <= budget && (scholarship === 'all' || awards.includes(scholarship));
+        return row.dataset.min !== '' && (field === 'all' || fields.includes(field)) && Number(row.dataset.min) <= budget && (scholarship === 'all' || awards.includes(scholarship));
       }).sort((a, b) => Number(a.dataset.min) - Number(b.dataset.min)).slice(0, 3);
       matcherResults.replaceChildren();
       if (matches.length === 0) {
@@ -1212,7 +1183,7 @@ Kind regards,
         const card = document.createElement('div'); card.className = 'matcher-hit';
         const info = document.createElement('div');
         const title = document.createElement('strong'); title.textContent = row.dataset.name;
-        const price = document.createElement('span'); price.textContent = `${formatRange(Number(row.dataset.min), Number(row.dataset.max), offerCurrency.value)}/year`;
+        const price = document.createElement('span'); price.textContent = row.dataset.costText;
         const note = document.createElement('small'); note.textContent = row.querySelector('.award-tag')?.textContent || '';
         info.append(title, price, note);
         const actions = document.createElement('div'); actions.className = 'matcher-hit-actions';
@@ -1236,21 +1207,19 @@ Kind regards,
     offerChecks.forEach(input => input.addEventListener('change', updateMatcher));
     updateMatcher();
 
-    const CALC_DATA = {
-      hdu: { name: 'Hangzhou Dianzi University', dorm: 5400, fees: 1900, tiers: [{ label: 'First Class SONIS (100% tuition + dorm)', tuition: 0, dorm: 0 }, { label: 'Second Class (100% tuition)', tuition: 0, dorm: 5400 }, { label: 'Self-funded estimate', tuition: 20000, dorm: 5400 }] },
-      hzcu: { name: 'Hangzhou City University', dorm: 3200, fees: 1900, tiers: [{ label: 'First Prize (100% tuition waiver)', tuition: 0, dorm: 3200 }, { label: 'Second Prize (70% tuition waiver)', tuition: 5400, dorm: 3200 }, { label: 'Self-funded estimate', tuition: 18000, dorm: 3200 }] },
-      zjsu: { name: 'Zhejiang Gongshang University', dorm: 3600, fees: 2300, tiers: [{ label: 'First Class (100% tuition waiver)', tuition: 0, dorm: 3600 }, { label: 'Second Class (70% tuition waiver)', tuition: 6000, dorm: 3600 }, { label: 'Third Class (40% tuition waiver)', tuition: 12000, dorm: 3600 }] },
-      zstu: { name: 'Zhejiang Sci-Tech University', dorm: 5400, fees: 2200, tiers: [{ label: '100% tuition waiver', tuition: 0, dorm: 5400 }, { label: '50% tuition reduction', tuition: 9000, dorm: 5400 }, { label: '20% tuition reduction', tuition: 14400, dorm: 5400 }] },
-      hznu: { name: 'Hangzhou Normal University', dorm: 7000, fees: 2300, tiers: [{ label: 'Zhejiang Gov Scholarship (¥20,000)', tuition: 2000, dorm: 7000 }, { label: 'Self-funded estimate', tuition: 20000, dorm: 7000 }] },
-      zafu: { name: 'Zhejiang A&F University', dorm: 8400, fees: 2714, tiers: [{ label: 'Conditional 50% tuition reduction', tuition: 10000, dorm: 8400 }, { label: 'Self-funded estimate', tuition: 20000, dorm: 8400 }] },
-      cuz: { name: 'Communication University of Zhejiang', dorm: 5400, fees: 2400, tiers: [{ label: 'English-taught (before scholarship)', tuition: 18000, dorm: 9000 }, { label: 'Chinese-taught (before scholarship)', tuition: 15000, dorm: 5400 }] }
-    };
+    document.querySelectorAll('select option').forEach(option => {
+      if (!option.hasAttribute('label')) option.label = option.textContent.trim();
+    });
+    const CALC_DATA = Object.fromEntries(ChimwemweData.universities.filter(u => u.offers).map(u => [u.key, {
+      name:u.name, dorm:u.dorm.minAnnual, fees:Object.values(u.extras).reduce((a,b)=>a+(b||0),0), tiers:u.calculator
+    }]));
     const calcUni = document.getElementById('calc-university');
     const calcTier = document.getElementById('calc-tier');
     const calcLiving = document.getElementById('calc-living');
     const calcMonths = document.getElementById('calc-months');
+    calcUni.replaceChildren();
     Object.entries(CALC_DATA).forEach(([id, info]) => {
-      const opt = document.createElement('option'); opt.value = id; opt.textContent = info.name; calcUni.append(opt);
+      const opt = document.createElement('option'); opt.value = id; opt.label = info.name; opt.textContent = info.name; calcUni.append(opt);
     });
     function formatSingle(rmb, code) {
       const cfg = CURRENCIES[code] || CURRENCIES.RMB;
@@ -1260,7 +1229,7 @@ Kind regards,
       const uni = CALC_DATA[calcUni.value] || CALC_DATA.hdu;
       calcTier.replaceChildren();
       uni.tiers.forEach((tier, idx) => {
-        const opt = document.createElement('option'); opt.value = String(idx); opt.textContent = tier.label; calcTier.append(opt);
+        const opt = document.createElement('option'); opt.value = String(idx); opt.label = tier.label; opt.textContent = tier.label; calcTier.append(opt);
       });
       updateCalculator();
     }
@@ -1280,34 +1249,6 @@ Kind regards,
     calcUni.addEventListener('change', syncCalcTiers);
     [calcTier, calcLiving, calcMonths, offerCurrency].forEach(el => el.addEventListener('change', updateCalculator));
     syncCalcTiers();
-
-    (function syncDeadlineStatus() {
-      const now = new Date();
-      const round1End = new Date('2026-12-15T23:59:59+08:00');
-      const heroLabel = document.getElementById('hero-round-label');
-      const heroDate = document.getElementById('hero-round-date');
-      const heroNote = document.getElementById('hero-round-note');
-      const mainEyebrow = document.getElementById('deadline-main-eyebrow');
-      const mainTitle = document.getElementById('deadline-main-title');
-      const mainCopy = document.getElementById('deadline-main-copy');
-      const mainStamp = document.getElementById('deadline-main-stamp');
-      const diffDays = Math.ceil((round1End - now) / 86400000);
-      document.getElementById('round-one-note').textContent = now > round1End ? 'This round has closed. Confirm the next opening with your university.' : 'Prepare your materials and submit before the deadline.';
-      if (diffDays > 1) {
-        heroNote.textContent = `${diffDays} days left in Round 1`;
-      } else if (diffDays === 1 || diffDays === 0) {
-        heroNote.textContent = 'Closing today · Round 2 next';
-        mainEyebrow.textContent = 'Final day · Round 1';
-      } else {
-        heroLabel.textContent = 'Next planned window';
-        heroDate.textContent = 'Mid-Jan';
-        heroNote.textContent = 'Round 2 · 2027 intake';
-        mainEyebrow.textContent = 'Planned window · Round 2';
-        mainTitle.textContent = 'Round 2 is your next target window.';
-        mainCopy.textContent = 'Round 1 closed on Dec 15, 2026. Prepare your documents and confirm the next opening directly with your university.';
-        mainStamp.textContent = 'ROUND 2 · MID-JAN 2027';
-      }
-    })();
 
     document.getElementById('copy-supervisor-template').addEventListener('click', async event => {
       const btn = event.currentTarget;
