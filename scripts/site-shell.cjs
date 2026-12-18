@@ -2,6 +2,8 @@
 const fs=require('node:fs'), path=require('node:path');
 const {announcementMarkup}=require('./announcements.cjs');
 const rates=require('../src/data/currency.js');
+const shellCss=fs.readFileSync(path.join(__dirname,'../src/ui/site-shell.css'),'utf8');
+const shellJs=fs.readFileSync(path.join(__dirname,'../src/ui/site-shell.js'),'utf8');
 const hasPage=name=>fs.existsSync(path.join(__dirname,'../src',name+'.html'));
 const dashboard=()=>hasPage('student-dashboard')?'<a href="/student-dashboard">My dashboard</a>':'';
 const parents=()=>hasPage('parents')?'<a href="/parents">For parents</a>':'';
@@ -33,6 +35,6 @@ function applyShell(html,path='/') {
     .replace(/<footer(?:\s[^>]*)?>[\s\S]*?<\/footer>/gi,'');
   html=html.replace(/<body([^>]*)>/i,(_,attrs)=>'<body'+attrs+' class="site-shell-page" data-shell-page="'+(path==='/auth-action'?'auth':'public')+'">'+navigation(path,dialogs));
   html=html.replace('</body>',footer(dialogs)+'\n</body>');
-  return html.replace('</head>','<link rel="stylesheet" href="/src/ui/site-shell.css">\n<script src="/src/data/currency.js"></script><script src="/src/ui/currency.js"></script>\n<script defer src="/src/ui/site-shell.js"></script>\n</head>');
+  return html.replace('</head>','<style data-site-shell-styles>\n'+shellCss+'\n</style>\n<script src="/src/data/currency.js"></script><script src="/src/ui/currency.js"></script>\n<script>document.addEventListener("DOMContentLoaded",()=>{\n'+shellJs+'\n});</script>\n</head>');
 }
 module.exports={applyShell,nav};

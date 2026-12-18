@@ -110,3 +110,16 @@ body[data-shell-page=auth] > main { margin:32px auto; }
   .site-shell-header .shell-nav .shell-back svg{width:16px;height:16px}
 }
 @media(max-width:360px){.site-shell-header .shell-nav .shell-mark{display:none}}
+/* Keep Back and Menu together at every screen width. */
+.shell-js .site-shell-header .shell-nav{flex-wrap:wrap;gap:10px}
+.site-shell-header .shell-nav .shell-back{margin-left:auto}
+.shell-js .site-shell-header .shell-nav .menu-button{
+  display:inline-flex;align-items:center;justify-content:center;margin-left:0;
+  min-height:44px;padding:9px 17px;border:1.5px solid #b0c5ba;border-radius:999px;
+  background:#fffefa;color:#102c36;font:700 16px/1.2 system-ui,sans-serif
+}
+.shell-js .site-shell-header .shell-nav .shell-nav-links{width:100%;justify-content:flex-start}
+.shell-js .site-shell-header .shell-nav .shell-nav-links:not(.open){display:none}
+@media(max-width:480px){
+  .shell-js .site-shell-header .shell-nav .menu-button,.site-shell-header .shell-nav .shell-back{padding:8px 11px;font-size:14px}
+}

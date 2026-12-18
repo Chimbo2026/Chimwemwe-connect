@@ -20,7 +20,7 @@ for(const file of files(root)) {
   const html=fs.readFileSync(file,'utf8');
   assert.equal((html.match(/<header class="site-shell-header"/g)||[]).length,1,file+' header');
   assert.equal((html.match(/<footer class="site-shell-footer"/g)||[]).length,1,file+' footer');
-  assert.ok(html.includes('/src/ui/site-shell.css'),file+' stylesheet');
+  assert.ok(html.includes('data-site-shell-styles'),file+' stylesheet');
   const header=html.match(/<header class="site-shell-header"[\s\S]*?<\/header>/)[0];
   for(const href of [...header.matchAll(/href="([^"]+)"/g)].map(m=>m[1])) assert.ok(exists(href),file+' '+href);
 }
