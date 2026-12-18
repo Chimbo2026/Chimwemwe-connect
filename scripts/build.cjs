@@ -37,6 +37,7 @@ function renderIndex() {
     return escapeHtml(fmt ? Number(value).toLocaleString('en-US') : value);
   });
   html = html.replace('<div data-pricing></div>', '<p><a href="/pricing.html">View pricing and payment information →</a></p>');
+  html = html.replace('Applicants sit the CSCA test before applying.', 'Applicants sit the <a href="/csca.html">CSCA test</a> before applying.');
   if (html.includes('<!-- university:')) throw Error('Unrendered university slot');
   return html;
 }

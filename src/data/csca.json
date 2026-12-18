@@ -1,0 +1,64 @@
+{
+  "definition": {
+    "value": "TODO_OWNER_CSCA_DEFINITION",
+    "sourceUrl": "TODO_OWNER_CSCA_DEFINITION_SOURCE_URL",
+    "verifiedOn": "TODO_OWNER_CSCA_DEFINITION_VERIFIED_ON"
+  },
+  "who": {
+    "value": "Southeast University’s 2027 undergraduate guide requires applicants to take the CSCA and submit the official score report.",
+    "sourceUrl": "https://cis.seu.edu.cn/_upload/article/files/0f/77/25e1b6864596852a1f98f4265835/a66738e4-f670-447a-8ef2-c6cd16e4b090.pdf#page=3",
+    "verifiedOn": "2026-12-18"
+  },
+  "timing": {
+    "value": "For Southeast University’s 2027 application, obtain your CSCA result before submitting the application.",
+    "sourceUrl": "https://cis.seu.edu.cn/_upload/article/files/0f/77/25e1b6864596852a1f98f4265835/a66738e4-f670-447a-8ef2-c6cd16e4b090.pdf#page=4",
+    "verifiedOn": "2026-12-18"
+  },
+  "subjects": {
+    "value": "TODO_OWNER_CSCA_SUBJECTS",
+    "sourceUrl": "TODO_OWNER_CSCA_SUBJECTS_SOURCE_URL",
+    "verifiedOn": "TODO_OWNER_CSCA_SUBJECTS_VERIFIED_ON"
+  },
+  "scoring": {
+    "value": "TODO_OWNER_CSCA_SCORING",
+    "sourceUrl": "TODO_OWNER_CSCA_SCORING_SOURCE_URL",
+    "verifiedOn": "TODO_OWNER_CSCA_SCORING_VERIFIED_ON"
+  },
+  "registration": {
+    "value": "TODO_OWNER_CSCA_REGISTRATION",
+    "sourceUrl": "TODO_OWNER_CSCA_REGISTRATION_SOURCE_URL",
+    "verifiedOn": "TODO_OWNER_CSCA_REGISTRATION_VERIFIED_ON"
+  },
+  "dates": {
+    "value": "TODO_OWNER_CSCA_DATES",
+    "sourceUrl": "TODO_OWNER_CSCA_DATES_SOURCE_URL",
+    "verifiedOn": "TODO_OWNER_CSCA_DATES_VERIFIED_ON"
+  },
+  "fees": {
+    "value": "TODO_OWNER_CSCA_FEES",
+    "sourceUrl": "TODO_OWNER_CSCA_FEES_SOURCE_URL",
+    "verifiedOn": "TODO_OWNER_CSCA_FEES_VERIFIED_ON"
+  },
+  "locations": {
+    "zambia": {
+      "value": "TODO_OWNER_CSCA_ZAMBIA_CENTRES",
+      "sourceUrl": "TODO_OWNER_CSCA_ZAMBIA_CENTRES_SOURCE_URL",
+      "verifiedOn": "TODO_OWNER_CSCA_ZAMBIA_CENTRES_VERIFIED_ON"
+    },
+    "malawi": {
+      "value": "TODO_OWNER_CSCA_MALAWI_CENTRES",
+      "sourceUrl": "TODO_OWNER_CSCA_MALAWI_CENTRES_SOURCE_URL",
+      "verifiedOn": "TODO_OWNER_CSCA_MALAWI_CENTRES_VERIFIED_ON"
+    },
+    "nearest": {
+      "value": "TODO_OWNER_CSCA_NEAREST_CENTRE",
+      "sourceUrl": "TODO_OWNER_CSCA_NEAREST_CENTRE_SOURCE_URL",
+      "verifiedOn": "TODO_OWNER_CSCA_NEAREST_CENTRE_VERIFIED_ON"
+    }
+  },
+  "support": {
+    "value": "TODO_OWNER_CSCA_SUPPORT",
+    "sourceUrl": "TODO_OWNER_CSCA_SUPPORT_SOURCE_URL",
+    "verifiedOn": "TODO_OWNER_CSCA_SUPPORT_VERIFIED_ON"
+  }
+}

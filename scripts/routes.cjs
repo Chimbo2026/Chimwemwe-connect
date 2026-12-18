@@ -5,6 +5,8 @@ const {applyShell}=require('./site-shell.cjs');
 const {pages}=require('./page-paths.cjs');
 const pricing=require('../src/data/pricing.json');
 const {renderPricing}=require('./pricing.cjs');
+const csca=require('../src/data/csca.json');
+const {renderCsca}=require('./csca.cjs');
 const origin='https://chimwemwe-connect-e9ac7.web.app';
 const sections={majors:'majors',offers:'offers',deadlines:'deadlines',checklist:'documents','living-costs':'cities',faq:'faq',
   scholarships:'scholarships',graduate:'graduate',services:'services',steps:'steps'};
@@ -51,6 +53,7 @@ function universityPage(u){
     '<section><h2>Separately listed fees</h2><table><tbody>'+extras+'</tbody></table></section>'+
     '<p><small>Verified '+escape(u.verifiedOn)+' · <a href="'+escape(u.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Official notice</a></small></p>'+
     (phone?'<p><a class="handoff" href="https://wa.me/'+phone+'?text='+encodeURIComponent('Hi Chimwemwe Connect, I would like guidance on '+u.name+'.')+'" data-university-handoff="'+escape(u.id)+'" target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a></p>':'')+
+    (u.key==='seu'?'<p><a href="/csca.html">CSCA guidance</a></p>':'')+
     '<p><a href="/offers">Compare university offers</a></p></div><script src="/src/data/universities.js"></script><script src="/src/ui/track.js"></script>';
   return metadata(shell(body),'/universities/'+u.id,u.name+' international tuition and scholarships '+siteFacts.intake,
     u.name+' in '+u.city+': tuition, accommodation, listed awards and application costs.');
@@ -64,9 +67,9 @@ function writeRoutes(out,rendered){
     const route='/'+page.file.replace(/\.html$/,'');
     const file=path.join(out,page.file);
     fs.mkdirSync(path.dirname(file),{recursive:true});
-    const isPricing=page.file==='pricing.html';
-    const body=isPricing?renderPricing(pricing,company):page.body;
-    const head=isPricing?'<link rel="stylesheet" href="/src/ui/pricing.css">':'';
+    const isPricing=page.file==='pricing.html', isCsca=page.file==='csca.html';
+    const body=isPricing?renderPricing(pricing,company):isCsca?renderCsca(csca):page.body;
+    const head=isPricing?'<link rel="stylesheet" href="/src/ui/pricing.css">':isCsca?'<link rel="stylesheet" href="/src/ui/csca.css">':'';
     fs.writeFileSync(file,applyShell(metadata(shell('<h1>'+escape(page.title)+'</h1>'+body,head),route,page.title,page.description),route));
   }
   for(const [route,id] of Object.entries(sections)) write(route,sectionPage(home,route,id));

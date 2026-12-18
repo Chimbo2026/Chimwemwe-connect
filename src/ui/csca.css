@@ -1,0 +1,9 @@
+/* Static CSCA guidance, including verification status. */
+.csca-page { display:grid; gap:16px; margin:20px 0 32px; }
+.csca-page section { margin:0; padding:20px; scroll-margin-top:110px; }
+.csca-page h2 { margin:0 0 10px; font-size:clamp(24px,5vw,32px); }
+.csca-page h3 { margin:14px 0 4px; font-size:18px; }
+.csca-page p { margin:8px 0; }
+.csca-pending { padding:10px 12px; border-left:3px solid #90aa9a; background:#e6efe7; color:#38535a; }
+.csca-source { display:block; color:#52676a; font-size:14px; }
+@media(max-width:650px) { .csca-page section { padding:16px; } }
