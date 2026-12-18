@@ -40,15 +40,61 @@ if(announcement && announcementData){
   }
 }
 
-// Use the browser's history so returning visitors retain their previous position.
-// The link remains a working home link when history or JavaScript is unavailable.
-document.querySelector('[data-shell-back]')?.addEventListener('click',event=>{
-  if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey) return;
-  if((location.pathname==='/'||location.pathname==='/index.html') && window.history.length<=1){
-    event.preventDefault();
-    window.scrollTo({top:0,behavior:'smooth'});
-  } else if(window.history.length>1){
-    event.preventDefault();
-    window.history.back();
+// Remember the page a visitor left, including its section and scroll position.
+const pageKey = url => url.origin + url.pathname.replace(/\/$/, '') + url.search;
+const storageKey = 'chim-navigation-return';
+function readReturn() {
+  try { return JSON.parse(sessionStorage.getItem(storageKey) || 'null'); } catch { return null; }
+}
+function saveReturn(value) {
+  try { sessionStorage.setItem(storageKey, JSON.stringify(value)); } catch {}
+}
+function localUrl(value) {
+  try {
+    const url = new URL(value, location.href);
+    return url.origin === location.origin && /^https?:$/.test(url.protocol) ? url : null;
+  } catch { return null; }
+}
+const pendingReturn = readReturn();
+let returnTarget = history.state?.chimReturn || null;
+if (!returnTarget && pendingReturn && pendingReturn.to === pageKey(new URL(location.href))) {
+  returnTarget = pendingReturn.from;
+  saveReturn(null);
+}
+if (!returnTarget && document.referrer) {
+  const ref = localUrl(document.referrer);
+  if (ref && pageKey(ref) !== pageKey(new URL(location.href))) returnTarget = ref.href;
+}
+if (returnTarget && localUrl(returnTarget)) {
+  try { history.replaceState({ ...history.state, chimReturn: returnTarget }, ''); } catch {}
+}
+document.addEventListener('click', event => {
+  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const link = event.target.closest('a[href]');
+  if (!link || link.hasAttribute('data-shell-back') || link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
+  const destination = localUrl(link.href);
+  if (destination && pageKey(destination) !== pageKey(new URL(location.href))) {
+    saveReturn({ to: pageKey(destination), from: location.href });
   }
+}, true);
+
+// Prefer the actual originating page and skip intermediate section entries.
+document.querySelector('[data-shell-back]')?.addEventListener('click', event => {
+  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  const target = returnTarget && localUrl(returnTarget);
+  if (!target || pageKey(target) === pageKey(new URL(location.href))) {
+    location.replace('/');
+    return;
+  }
+  if (window.navigation?.entries) {
+    const current = window.navigation.currentEntry;
+    const entries = window.navigation.entries();
+    const entry = entries.filter(item => item.index < current.index && item.url === target.href).at(-1);
+    if (entry) {
+      window.navigation.traverseTo(entry.key).finished.catch(() => location.replace(target.href));
+      return;
+    }
+  }
+  location.replace(target.href);
 });
