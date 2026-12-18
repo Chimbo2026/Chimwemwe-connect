@@ -23,6 +23,8 @@
       img.alt = photo.querySelector('img').alt;
     });
     gallery.querySelector('.gallery-caption').textContent = thumbs[selected].dataset.label+' · '+(selected+1)+' of '+thumbs.length;
+    const pill = gallery.querySelector('[data-gallery-pill]');
+    if (pill) pill.textContent = (selected+1)+' / '+thumbs.length;
     if (dialog.open) renderDialog();
   }
   function renderDialog() {
