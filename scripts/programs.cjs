@@ -12,7 +12,7 @@ function programEntries(u){
 }
 function renderPrograms(u){
   return '<ul class="program-list">'+programEntries(u).map(p=>{
-    return '<li id="program-'+p.slug+'" data-program="'+p.slug+'"><strong>'+escape(p.name)+'</strong><p>Teaching language · '+escape(p.language||'Confirm with university')+' · Tuition · '+(p.tuitionCny!=null?'¥'+Number(p.tuitionCny).toLocaleString('en-US'):'Confirm with university')+'</p></li>';
+    return '<li id="program-'+p.slug+'" data-program="'+p.slug+'"><strong>'+escape(p.name)+'</strong></li>';
   }).join('')+'</ul>';
 }
 module.exports={slug,programEntries,renderPrograms};
