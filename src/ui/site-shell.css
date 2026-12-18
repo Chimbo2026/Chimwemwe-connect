@@ -38,3 +38,10 @@ body[data-shell-page=auth] > main { margin:32px auto; }
   .site-shell-footer a,.site-shell-footer button { min-height:44px; display:inline-flex; align-items:center; }
 }
 @media print { .site-shell-header,.site-shell-footer { display:none!important; } }
+.shell-announcement { display:inline-flex; align-items:center; gap:8px; }
+.shell-announcement button { border:0; background:transparent; color:inherit; font:inherit; cursor:pointer; min-width:32px; min-height:32px; }
+.shell-top > div > span:last-child { margin-left:auto; flex:none; }
+@media(max-width:650px) {
+  .shell-top > div > .shell-announcement { display:inline-flex; flex:1 1 100%; }
+  .shell-top > div > span:last-child { margin-left:0; }
+}

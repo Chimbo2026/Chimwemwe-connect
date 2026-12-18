@@ -14,3 +14,28 @@ if (!document.getElementById('apply-dialog')) {
 } else if (new URLSearchParams(location.search).get('upload')==='1') {
   window.addEventListener('load',()=>document.querySelector('.js-upload-open')?.click());
 }
+
+const announcement=document.querySelector('[data-announcement]');
+const announcementData=document.getElementById('announcement-data');
+if(announcement && announcementData){
+  const today=new Date().toISOString().slice(0,10);
+  const entry=JSON.parse(announcementData.textContent).filter(x=>x.startsOn<=today&&today<=x.endsOn)
+    .sort((a,b)=>b.priority-a.priority)[0];
+  if(entry){
+    const key='chim-announcement:'+entry.text;
+    let dismissed=false;
+    try { dismissed=localStorage.getItem(key)==='1'; } catch {}
+    if(!dismissed){
+      const link=document.createElement('a');
+      link.href=entry.href; link.textContent=entry.text;
+      announcement.querySelector('[data-announcement-text]').replaceChildren(link);
+      const close=announcement.querySelector('[data-announcement-dismiss]');
+      close.hidden=false;
+      close.addEventListener('click',()=>{
+        announcement.querySelector('[data-announcement-text]').textContent='YOUR NEXT CHAPTER STARTS IN CHINA';
+        close.hidden=true;
+        try { localStorage.setItem(key,'1'); } catch {}
+      });
+    }
+  }
+}

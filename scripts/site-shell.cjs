@@ -1,5 +1,6 @@
 // Shared navigation and footer for every generated HTML page.
 const fs=require('node:fs'), path=require('node:path');
+const {announcementMarkup}=require('./announcements.cjs');
 const hasPage=name=>fs.existsSync(path.join(__dirname,'../src',name+'.html'));
 const dashboard=()=>hasPage('student-dashboard')?'<a href="/student-dashboard">My dashboard</a>':'';
 const parents=()=>hasPage('parents')?'<a href="/parents">For parents</a>':'';
@@ -11,7 +12,7 @@ const nav = [
 function navigation(path, dialogs) {
   const links=nav.map(([label,href])=>'<a href="'+href+'"'+(path===href||path===href.replace(/\.html$/,'')?' aria-current="page"':'')+'>'+label+'</a>').join('');
   const apply=dialogs?'<button type="button" class="shell-apply js-apply-open">Apply</button>':'<a class="shell-apply" href="/?apply=1">Apply</a>';
-  return '<header class="site-shell-header" id="site-top"><div class="shell-top"><div><span>YOUR NEXT CHAPTER STARTS IN CHINA</span><span>'+[dashboard(),parents()].filter(Boolean).join(' · ')+'</span></div></div>'+
+  return '<header class="site-shell-header" id="site-top"><div class="shell-top"><div>'+announcementMarkup()+'<span>'+[dashboard(),parents()].filter(Boolean).join(' · ')+'</span></div></div>'+
     '<nav class="shell-nav" aria-label="Main navigation"><a class="shell-brand" href="/"><span class="shell-mark" aria-hidden="true">中</span><span>CHIMWEMWE CONNECT<small>UNIVERSITY ADMISSIONS</small></span></a>'+
     '<button type="button" class="menu-button" aria-expanded="false" aria-controls="navlinks">Menu</button><div id="navlinks" class="shell-nav-links">'+links+apply+'</div></nav></header>';
 }
