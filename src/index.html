@@ -122,7 +122,8 @@
     .major-list li { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; padding:9px 0; border-bottom:1px solid #edf0eb; font-size:.82rem; }
     .language-tag { flex:none; color:var(--green); font-size:.68rem; font-weight:800; }
     .source-link { display:inline-block; margin-top:18px; color:var(--green); font-size:.77rem; font-weight:750; text-underline-offset:3px; }
-    .offer-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+    .offer-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; align-items:start; }
+    .offer-card > .fineprint, .offer-card details > .fineprint { padding:0 24px 18px; margin:0; }
     .offer-card { border:1px solid var(--line); border-radius:18px; background:var(--white); overflow:hidden; }
     .offer-card details > summary { display:grid; grid-template-columns:1fr auto; gap:16px; align-items:center; padding:22px 24px; cursor:pointer; list-style:none; }
     .offer-card details > summary::-webkit-details-marker { display:none; }
@@ -290,7 +291,7 @@
     .scholarship h3 { margin:22px 0 10px; font:500 1.4rem/1.15 var(--serif); }
     .scholarship ul { padding-left:17px; margin:0; color:var(--muted); font-size:.8rem; }
     .scholarship li+li { margin-top:4px; }
-    .fineprint { margin:19px 0 0; color:#718085; font-size:.74rem; }
+    .fineprint { margin:19px 0 0; color:#526469; font-size:.76rem; }
     .application-section { background:#e8ede5; }
     .steps { display:grid; grid-template-columns:repeat(5,1fr); gap:0; margin-top:40px; }
     .step { position:relative; padding:0 18px 0 0; }
@@ -504,11 +505,35 @@
     .campus-photo figcaption { margin-top:9px; font-size:.72rem; color:var(--muted); line-height:1.5 }
     .campus-photo a { color:inherit }
     .mobile-quick-links { display:none }
-    .comparison-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(225px,1fr)); gap:16px; margin:20px 0 }
-    .comparison-card { border:1px solid var(--line,#cbd9d2); border-radius:16px; padding:18px; background:#fffefa }
-    .comparison-card h3 { margin:0 0 8px; font-size:1.1rem }
-    .comparison-card p { margin:6px 0; font-size:.86rem }
-    .comparison-card a { color:#176458 }
+    .comparison-cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; margin:20px 0 }
+    .comparison-card { display:flex; flex-direction:column; border:1px solid var(--line,#cbd9d2); border-radius:18px; background:#fffefa; overflow:hidden; box-shadow:0 4px 16px rgba(16,44,54,.04); transition:box-shadow .18s, transform .18s }
+    .comparison-card:hover { transform:translateY(-2px); box-shadow:0 10px 26px rgba(16,44,54,.09) }
+    .comparison-card-media { position:relative; display:block; aspect-ratio:16/10; background:#dce7e1; overflow:hidden; text-decoration:none }
+    .comparison-card-media img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .28s }
+    .comparison-card:hover .comparison-card-media img { transform:scale(1.03) }
+    .comparison-city-pill { position:absolute; top:10px; left:10px; padding:4px 10px; border-radius:999px; background:rgba(16,44,54,.8); color:#fff; font:700 .7rem/1.2 var(--sans); backdrop-filter:blur(4px) }
+    .comparison-card-body { display:flex; flex-direction:column; flex:1; padding:18px }
+    .comparison-card h3 { margin:0 0 6px; font:600 1.18rem/1.22 var(--serif); color:var(--ink) }
+    .comparison-card-sub { margin:0 0 14px; font-size:.78rem; color:#4a5d62 }
+    .comparison-card-sub strong { color:var(--green) }
+    .comparison-dl { margin:0 0 14px; padding-top:12px; border-top:1px solid #e9ede8; display:grid; gap:7px; font-size:.78rem }
+    .comparison-dl div { display:flex; justify-content:space-between; gap:10px }
+    .comparison-dl dt { color:#526469 }
+    .comparison-dl dd { margin:0; font-weight:650; color:var(--ink); text-align:right }
+    .comparison-dl div.is-highlight { padding-top:7px; border-top:1px dashed #d5e0d9 }
+    .comparison-dl div.is-highlight dt { font-weight:700; color:var(--ink) }
+    .comparison-dl div.is-highlight dd { font-weight:800; color:var(--green) }
+    .comparison-card-footer { margin-top:auto; padding-top:14px; border-top:1px solid #e9ede8; display:flex; align-items:center; justify-content:space-between; gap:10px }
+    .comparison-card-footer a { color:#176458; font-size:.78rem; font-weight:750; text-decoration:none }
+    .comparison-card-footer a:hover { text-decoration:underline }
+    .comparison-check-label { display:inline-flex; align-items:center; gap:6px; font-size:.78rem; font-weight:650; color:var(--ink); cursor:pointer; white-space:nowrap }
+    .comparison-check-label input { width:16px; height:16px; margin:0; accent-color:var(--green) }
+    .comparison-check-label.is-disabled { color:#809297; cursor:not-allowed }
+    .comparison-confirm-note { font-size:.74rem; color:#526469; font-style:italic }
+    #eligibility-form label { display:grid; gap:6px; font-size:.76rem; font-weight:700; color:#38535a }
+    #eligibility-form select { min-height:42px; padding:8px 10px; border:1px solid #c6dbcd; border-radius:10px; background:white; color:var(--ink); font:500 .82rem var(--sans) }
+    @media(max-width:960px) { .comparison-cards { grid-template-columns:repeat(2,minmax(0,1fr)) } }
+    @media(max-width:640px) { .comparison-cards { grid-template-columns:1fr } }
     .tracking-steps { padding-left:24px; margin:18px 0 }
     .tracking-steps li { padding:5px 0; color:var(--muted) }
     .tracking-steps .current { color:var(--ink); font-weight:700 }
@@ -727,7 +752,7 @@
           <!-- university:panel:cuz -->
           <!-- university:panel:seu -->
         </div>
-        <p class="fineprint">These are Published fees and conditional award estimates, not guarantees. Awards depend on eligibility, academic performance, availability and selection; later-year awards may be reviewed. Confirm current tuition, scholarship conditions, accommodation and extra charges directly with each university before paying.</p>
+        <p class="fineprint">These are published fees and conditional award estimates, not guarantees. Awards depend on eligibility, academic performance, availability and selection; later-year awards may be reviewed. Confirm current tuition, scholarship conditions, accommodation and extra charges directly with each university before paying.</p>
         <div class="offer-details-head"><div class="eyebrow">Check with the university</div><h3>Official admissions and program sources</h3></div>
         <p class="fineprint">Use these university pages to confirm current programs, scholarship eligibility and deadlines. The estimates above have not been confirmed for the {{site.intake}} intake.</p>
         <div class="journey-steps">
@@ -744,7 +769,7 @@
         <p class="fineprint"><strong>{{u.seu.name}} · {{site.intake}} published guide:</strong> Chinese taught undergraduate tuition is RMB {{fmt:u.seu.tuition.byLanguage.chinese.min}}–{{fmt:u.seu.tuition.byLanguage.chinese.max}}/year and English taught tuition is RMB {{fmt:u.seu.tuition.byLanguage.english.min}}–{{fmt:u.seu.tuition.byLanguage.english.max}}/year. The guide lists RMB {{fmt:u.seu.dorm.minAnnual}}/year for a shared room, RMB {{fmt:u.seu.extras.applicationFee}} application and RMB {{fmt:u.seu.extras.insurance}}/year insurance. Application batches run {{u.seu.batches.0}}, {{u.seu.batches.1}} and {{u.seu.batches.2}}. Confirm the exact program and dates in the brochure.</p>
       </div>
     </section>
-    <dialog class="offer-compare-dialog" id="offer-compare-dialog" aria-labelledby="offer-compare-title"><div class="offer-compare-shell"><div class="offer-compare-top"><div><h2 id="offer-compare-title">Your university comparison</h2><p>Compare selected awards, yearly cost estimates and separately listed fees.</p></div><button class="offer-compare-close" type="button" aria-label="Close comparison">×</button></div><div class="offer-compare-grid" id="offer-compare-results"></div><p class="offer-compare-note">These are Published fees and conditional award estimates, not guarantees. Awards depend on eligibility and selection. Costs may exclude compulsory charges; confirm current figures with each university.</p></div></dialog>
+    <dialog class="offer-compare-dialog" id="offer-compare-dialog" aria-labelledby="offer-compare-title"><div class="offer-compare-shell"><div class="offer-compare-top"><div><h2 id="offer-compare-title">Your university comparison</h2><p>Compare selected awards, yearly cost estimates and separately listed fees.</p></div><button class="offer-compare-close" type="button" aria-label="Close comparison">×</button></div><div class="offer-compare-grid" id="offer-compare-results"></div><p class="offer-compare-note">These are published fees and conditional award estimates, not guarantees. Awards depend on eligibility and selection. Costs may exclude compulsory charges; confirm current figures with each university.</p></div></dialog>
     <section class="deadline-section" id="deadlines">
       <div class="wrap">
         <div class="section-head"><div><div class="eyebrow">Plan ahead</div><h2>Deadlines: there is no single deadline</h2></div><p>Every university sets its own dates, and several close individual programs as soon as places fill. Check the school, not the calendar.</p></div>

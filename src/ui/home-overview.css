@@ -9,7 +9,8 @@
 .overview-card-body{padding:16px;display:flex;flex-direction:column;align-items:flex-start;gap:7px;flex:1}
 .overview-card h3,.overview-steps h3{font:600 1.3rem/1.2 Georgia,serif;margin:0;color:#102c36}
 .overview-card p,.overview-steps p{margin:0;color:#52676a;font-size:.92rem}
-.overview-card small{font-size:.68rem;color:#52676a;margin-top:auto;overflow-wrap:anywhere}
+.overview-card .overview-link{margin-top:auto}
+.overview-card small{font-size:.68rem;color:#52676a;margin-top:6px;overflow-wrap:anywhere}
 .overview-card small a{color:inherit}
 .overview-link{display:inline-flex;align-items:center;justify-content:center;border:1px solid #9ab4aa;border-radius:999px;padding:9px 15px;color:#175c4f;background:#fffefa;font-weight:650;font-size:.9rem;text-decoration:none}
 .overview-link:hover{background:#dcebe1}
