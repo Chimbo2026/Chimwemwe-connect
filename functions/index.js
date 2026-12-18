@@ -109,6 +109,23 @@ exports.screenDocument = onCall({ maxInstances: 5, timeoutSeconds: 120 }, async 
   catch { throw new HttpsError('failed-precondition', 'Document screening could not be completed.'); }
 });
 
+// Return screened bytes through the authenticated callable. Browser access to
+// Storage blobs otherwise depends on bucket CORS configuration.
+exports.downloadScreenedDocument = onCall({ maxInstances: 5, timeoutSeconds: 180, memory: '512MiB' }, async request => {
+  if (request.auth?.token.admin !== true) throw new HttpsError('permission-denied', 'Administrator access required.');
+  const path = request.data?.path;
+  try {
+    const status = await screenFile(path);
+    if (status !== 'passed') return { status };
+    const [bytes] = await getStorage().bucket(bucketName).file(path).download();
+    if (!bytes.length || bytes.length > maxBytes) throw new Error('Invalid file size');
+    return { status, content: bytes.toString('base64') };
+  } catch (error) {
+    console.error('Screened download failed', { code: String(error.code || 'unknown') });
+    throw new HttpsError('unavailable', 'The file could not be screened or downloaded. Please retry.');
+  }
+});
+
 // The server writes screened files to Storage so uploads do not depend on
 // cross-service Storage rules or browser access to the bucket.
 exports.submitDocumentFile = onCall({ maxInstances: 5, concurrency: 2, timeoutSeconds: 120, memory: '512MiB' }, async request => {

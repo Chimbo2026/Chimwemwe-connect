@@ -1,7 +1,6 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js';
 import { getAuth, signInWithEmailAndPassword, signInAnonymously, signOut, onAuthStateChanged, sendPasswordResetEmail } from 'https://www.gstatic.com/firebasejs/11.1.0/firebase-auth.js';
 import { getFirestore, collection, doc, writeBatch, serverTimestamp, getDoc, getDocs, query, orderBy, limit, startAfter, setDoc } from 'https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js';
-import { getStorage, ref, getBlob } from 'https://www.gstatic.com/firebasejs/11.1.0/firebase-storage.js';
 import { getFunctions, httpsCallable } from 'https://www.gstatic.com/firebasejs/11.1.0/firebase-functions.js';
 
 const config = {
@@ -20,13 +19,12 @@ if (DOCUMENT_UPLOADS_ENABLED) {
 }
 const db = getFirestore(app);
 const auth = getAuth(app);
-const storage = getStorage(app);
 // Keep anonymous upload sessions separate from administrator sign-in.
 const uploadApp = initializeApp(config, 'document-upload');
 const uploadAuth = getAuth(uploadApp);
 const uploadDb = getFirestore(uploadApp);
 const requestGrant = httpsCallable(getFunctions(uploadApp), 'requestUploadGrant');
-const screenDocument = httpsCallable(getFunctions(app), 'screenDocument');
+const downloadScreenedDocument = httpsCallable(getFunctions(app), 'downloadScreenedDocument', { timeout: 180000 });
 const submitDocumentFile = httpsCallable(getFunctions(uploadApp), 'submitDocumentFile', { timeout: 120000 });
 let uploadSession;
 async function ensureUploadSession() {
@@ -231,24 +229,36 @@ async function loadAdmin() {
       card.append(element('p', [data.contact, data.target, data.applicationRef].filter(Boolean).join(' · ')));
       for (const path of data.paths || []) {
         const button = element('button', `Screen and download ${path.split('/').pop()}`, 'button secondary');
+        const fileMessage = element('p');
+        fileMessage.setAttribute('role', 'status');
         button.type = 'button';
         button.addEventListener('click', async () => {
           button.disabled = true;
+          fileMessage.textContent = 'Checking file…';
           try {
             button.textContent = 'Screening…';
-            const result = await screenDocument({ path });
+            const result = await downloadScreenedDocument({ path });
             if (result.data.status !== 'passed') {
-              $('admin-message').textContent = 'File held for review. Ask the student for a PDF, image or DOCX copy, or review securely in Firebase.';
+              fileMessage.textContent = result.data.status === 'quarantined'
+                ? 'Blocked by security checks. Request a fresh copy from the student.'
+                : 'Held for review. Request a PDF, image or DOCX copy.';
               return;
             }
-            const blob = await getBlob(ref(storage, path));
+            const binary = atob(result.data.content);
+            const bytes = Uint8Array.from(binary, character => character.charCodeAt(0));
+            const blob = new Blob([bytes], { type: 'application/octet-stream' });
             const url = URL.createObjectURL(blob);
             const link = element('a'); link.href = url; link.download = path.split('/').pop(); link.click();
+            fileMessage.textContent = 'Download started.';
             setTimeout(() => URL.revokeObjectURL(url), 10000);
-          } catch { $('admin-message').textContent = 'Could not download this file.'; }
+          } catch (error) {
+            fileMessage.textContent = error.code === 'functions/permission-denied'
+              ? 'Administrator access is required. Sign in again.'
+              : 'Could not screen or download this file. Please retry.';
+          }
           finally { button.disabled = false; button.textContent = `Screen and download ${path.split('/').pop()}`; }
         });
-        card.append(button);
+        card.append(button, fileMessage);
       }
       uploadList.append(card);
     }
