@@ -1,6 +1,6 @@
 # Automatic Firebase Hosting deployment
 
-Pushes to `main` build and test the site. Hosting deploys after tests pass when the two repository variables below are configured. Until then, the workflow reports a setup notice and leaves production unchanged.
+The workflow template at `deployment/hosting.workflow.yml` builds and tests pushes to `main` and deploys Hosting after tests pass. To enable it, a repository maintainer with workflow permission must copy it to `.github/workflows/hosting.yml`. Until the file and the variables below are configured, automatic deployment is inactive.
 
 ## One-time setup
 
