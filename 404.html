@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102c36">
+  <title>Page Not Found | Chimwemwe Connect</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%231e695b' d='M32 4a28 28 0 1 1 0 56H12a8 8 0 0 1-8-8V32A28 28 0 0 1 32 4Z'/%3E%3Ctext x='32' y='43' text-anchor='middle' fill='%23fffefa' font-family='Georgia,serif' font-size='32'%3E%E4%B8%AD%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      --ink: #102c36;
+      --muted: #5d7075;
+      --paper: #f5f4ee;
+      --white: #fffefa;
+      --green: #1e695b;
+      --orange: #e27a45;
+      --line: #dce3dc;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.55;
+    }
+    main {
+      width: min(100%, 560px);
+      padding: clamp(28px, 5vw, 48px);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: var(--white);
+      box-shadow: 0 18px 50px #102c3614;
+    }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--green);
+      font-size: .74rem;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 24px;
+      height: 2px;
+      background: var(--orange);
+    }
+    h1 {
+      margin: 16px 0 12px;
+      font: 500 clamp(2.2rem, 6vw, 3.2rem)/1.06 var(--serif);
+      letter-spacing: -.04em;
+    }
+    p {
+      margin: 0 0 24px;
+      color: var(--muted);
+      font-size: .95rem;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 11px 18px;
+      border-radius: 999px;
+      background: var(--green);
+      color: #fff;
+      text-decoration: none;
+      font-size: .84rem;
+      font-weight: 700;
+      transition: background .18s, transform .18s;
+    }
+    .button:hover { background: #155548; transform: translateY(-1px); }
+    .button.secondary {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid #b6c8bd;
+    }
+    .button.secondary:hover { background: #e7eee7; }
+    .quick-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      font-size: .82rem;
+    }
+    .quick-links a {
+      color: var(--green);
+      font-weight: 650;
+      text-decoration: none;
+    }
+    .quick-links a:hover { text-decoration: underline; }
+    a:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="eyebrow">404 · Chimwemwe Connect</div>
+    <h1>We couldn't find that page.</h1>
+    <p>The link may have moved or been mistyped. Return to Chimwemwe Connect to explore bachelor's majors, compare 2026–2027 scholarships, or start your application.</p>
+    <div class="actions">
+      <a class="button" href="/">Back to Home</a>
+      <a class="button secondary" href="/#offers">Compare Universities</a>
+      <a class="button secondary" href="https://wa.me/8613123905978" target="_blank" rel="noopener">WhatsApp Support ↗</a>
+    </div>
+    <nav class="quick-links" aria-label="Helpful sections">
+      <a href="/#majors">Bachelor's Majors</a>
+      <a href="/#calculator">Budget Estimator</a>
+      <a href="/#documents">Document Checklist</a>
+      <a href="/#guide">Payments &amp; Visa Guide</a>
+    </nav>
+  </main>
+</body>
+</html>

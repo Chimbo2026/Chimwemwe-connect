@@ -44,6 +44,10 @@
     .navlinks { display:flex; align-items:center; gap:20px; }
     .navlinks a { text-decoration:none; font-size:.82rem; font-weight:600; color:#38535a; white-space:nowrap; }
     .navlinks a:hover { color:var(--green); }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible { outline:3px solid var(--green); outline-offset:2px; }
+    input:user-invalid, select:user-invalid, textarea:user-invalid { border-color:#b84523; }
+    dialog:modal { overscroll-behavior:contain; }
+    dialog::backdrop { overflow:hidden; overscroll-behavior:contain; }
     .nav-cta, .button { display:inline-flex; justify-content:center; align-items:center; border:0; border-radius:999px; padding:12px 19px; background:var(--green); color:white!important; text-decoration:none; font:700 .83rem var(--sans); transition:transform .18s, background .18s; cursor:pointer; white-space:nowrap; }
     .nav-cta:hover, .button:hover { transform:translateY(-2px); background:#155548; }
     .menu-button { display:none; border:1px solid var(--line); background:var(--white); color:var(--ink); padding:9px 12px; border-radius:999px; font:600 .8rem var(--sans); }
@@ -156,14 +160,18 @@
     .matcher-head { display:flex; justify-content:space-between; align-items:flex-end; gap:18px; margin-bottom:16px; }
     .matcher-head h3 { margin:6px 0 0; font:500 1.6rem/1.1 var(--serif); }
     .matcher-head p { max-width:380px; margin:0; color:var(--muted); font-size:.8rem; }
-    .matcher-controls { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
-    .matcher-field { display:grid; gap:5px; font-size:.72rem; font-weight:750; color:#38535a; text-transform:uppercase; letter-spacing:.06em; }
-    .matcher-field select { min-height:44px; padding:9px 12px; border:1px solid #c6dbcd; border-radius:10px; background:white; color:var(--ink); font:500 .8rem var(--sans); }
+    .matcher-controls { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+    .matcher-field { display:grid; gap:6px; font-size:.72rem; font-weight:750; color:#38535a; text-transform:uppercase; letter-spacing:.06em; }
+    .matcher-field select { min-height:46px; padding:9px 12px; border:1px solid #c6dbcd; border-radius:10px; background:white; color:var(--ink); font:500 .82rem var(--sans); }
     .matcher-results { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:16px; }
-    .matcher-hit { padding:15px; border:1px solid var(--line); border-radius:14px; background:var(--white); display:flex; flex-direction:column; justify-content:space-between; gap:10px; }
+    .matcher-hit { padding:16px; border:1px solid var(--line); border-radius:14px; background:var(--white); display:flex; flex-direction:column; justify-content:space-between; gap:10px; }
     .matcher-hit strong { display:block; font:500 1.05rem/1.2 var(--serif); }
-    .matcher-hit span { display:block; margin-top:4px; color:var(--green); font-size:.76rem; font-weight:750; }
-    .matcher-hit small { display:block; margin-top:3px; color:var(--muted); font-size:.72rem; }
+    .matcher-hit span.matcher-price { display:block; margin-top:4px; color:var(--green); font-size:.78rem; font-weight:750; }
+    .matcher-hit small { display:block; margin-top:3px; color:var(--muted); font-size:.73rem; }
+    .match-badge { display:inline-flex; align-items:center; width:fit-content; margin-bottom:6px; padding:4px 9px; border-radius:999px; font-size:.66rem; font-weight:800; letter-spacing:.04em; text-transform:uppercase; }
+    .match-badge.strong { background:#d7efe2; color:#124e42; }
+    .match-badge.good { background:#fff1df; color:#8a4312; }
+    .match-badge.confirm { background:#e9eff1; color:#38535a; }
     .matcher-hit-actions { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
     .matcher-hit button { padding:6px 11px; border:1px solid #b6c8bd; border-radius:999px; background:white; color:var(--green); font:700 .71rem var(--sans); cursor:pointer; }
     .matcher-hit button:hover { background:#eff7f2; border-color:var(--green); }
@@ -198,6 +206,13 @@
     .calc-grid { display:grid; grid-template-columns:1.1fr .9fr; gap:24px; align-items:start; margin-top:18px; }
     .calc-inputs { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
     .calc-summary { padding:22px; border-radius:16px; background:var(--ink); color:white; }
+    .calc-summary-top { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px; }
+    .calc-period-toggle { display:inline-flex; gap:6px; padding:4px; border-radius:999px; background:rgba(255,255,255,.12); }
+    .calc-period-btn { border:1px solid transparent; border-radius:999px; padding:6px 13px; background:transparent; color:#e4f1e9; font:700 .74rem var(--sans); cursor:pointer; transition:background .15s, color .15s; }
+    .calc-period-btn:hover { background:rgba(255,255,255,.16); }
+    .calc-period-btn[aria-pressed="true"] { background:var(--white); color:var(--ink); }
+    .calc-currency-inline { padding:6px 10px; border:1px solid rgba(255,255,255,.28); border-radius:999px; background:rgba(255,255,255,.1); color:white; font:700 .74rem var(--sans); cursor:pointer; }
+    .calc-currency-inline option { color:var(--ink); background:white; }
     .calc-summary small { display:block; color:#b9ddc9; font-size:.7rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; }
     .calc-total { margin:8px 0 14px; font:500 clamp(1.9rem,3.4vw,2.5rem)/1.05 var(--serif); color:#f0b77c; }
     .calc-breakdown { display:grid; gap:8px; margin:0; padding-top:12px; border-top:1px solid #ffffff29; font-size:.78rem; }
@@ -205,6 +220,25 @@
     .calc-breakdown dt { color:#c3d4d4; }
     .calc-breakdown dd { margin:0; font-weight:700; color:white; }
     .calc-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
+    .calc-summary .button.secondary { color:white!important; border-color:rgba(255,255,255,.35); background:rgba(255,255,255,.08); }
+    .calc-summary .button.secondary:hover { background:rgba(255,255,255,.18); }
+    .guide-section { background:#f1f6f1; border-block:1px solid var(--line); }
+    .guide-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+    .guide-card { padding:26px; border:1px solid var(--line); border-radius:20px; background:var(--white); display:flex; flex-direction:column; justify-content:space-between; gap:16px; }
+    .guide-card h3 { margin:12px 0 8px; font:500 1.45rem/1.15 var(--serif); }
+    .guide-card p { margin:0 0 12px; color:var(--muted); font-size:.83rem; }
+    .guide-card ul, .guide-card ol { margin:0; padding-left:18px; color:var(--muted); font-size:.81rem; }
+    .guide-card li+li { margin-top:6px; }
+    .tracking-form { display:grid; gap:14px; margin-bottom:18px; }
+    .tracking-form .button { justify-self:start; }
+    .track-card { padding:16px 18px; border:1px solid #c6dbcd; border-radius:14px; background:#f4faf6; }
+    .track-status-head { margin:0 0 12px; font-weight:750; color:var(--ink); font-size:.94rem; }
+    .track-milestones { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; list-style:none; margin:0 0 14px; padding:0; }
+    .track-step { padding:8px 6px; border:1px solid var(--line); border-radius:10px; background:white; text-align:center; font-size:.69rem; font-weight:650; color:var(--muted); }
+    .track-step.done { border-color:#9fc9b5; background:#e4f3eb; color:#155548; }
+    .track-step.current { border-color:var(--green); background:var(--green); color:white; }
+    .track-history-title { margin:10px 0 6px; font-size:.76rem; font-weight:750; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); }
+    .track-history-list { margin:0; padding-left:18px; font-size:.8rem; color:var(--muted); }
     .grad-section { background:#f1f5ef; }
     .grad-grid { display:grid; grid-template-columns:1.05fr .95fr; gap:22px; align-items:start; }
     .grad-cards { display:grid; gap:14px; }
@@ -299,7 +333,7 @@
     .cta .button { background:var(--ink); }
     .apply-dialog { width:min(780px,calc(100% - 28px)); max-width:none; max-height:calc(100dvh - 28px); padding:0; border:0; border-radius:24px; background:var(--white); color:var(--ink); box-shadow:0 28px 90px #102c3640; }
     .apply-dialog::backdrop { background:#102c3688; backdrop-filter:blur(5px); }
-    .apply-shell { padding:clamp(24px,5vw,48px); overflow:auto; max-height:calc(100dvh - 28px); }
+    .apply-shell { padding:clamp(22px,4vw,38px); overflow:auto; max-height:calc(100dvh - 28px); }
     .apply-top { display:flex; justify-content:space-between; align-items:flex-start; gap:20px; }
     .apply-top h2 { margin:0 0 7px; font:500 clamp(2rem,5vw,2.8rem)/1.05 var(--serif); letter-spacing:-.04em; }
     .apply-top p { max-width:540px; margin:0 0 25px; color:var(--muted); font-size:.9rem; }
@@ -356,9 +390,13 @@
     .wa-float svg { width:18px; height:18px; fill:currentColor; flex:none; }
     footer { padding:26px 0; background:var(--ink); color:#d9e6df; font-size:.75rem; }
     footer .wrap { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px; }
-    footer a { color:#c7dece; text-decoration:none; }
-    footer a:hover { text-decoration:underline; }
-    .footer-links { display:flex; flex-wrap:wrap; gap:16px; }
+    footer a, footer .menu-action { color:#d4eadc; text-decoration:none; padding:0; font-size:inherit; }
+    footer a:hover, footer .menu-action:hover { text-decoration:underline; color:white; }
+    .footer-links { display:flex; flex-wrap:wrap; gap:16px; align-items:center; }
+    @media(max-width:960px) {
+      .matcher-controls { grid-template-columns:1fr 1fr; }
+      .guide-grid { grid-template-columns:1fr; }
+    }
     @media(max-width:900px) {
       .service-grid, .matcher-results { grid-template-columns:1fr 1fr; }
     }
@@ -422,13 +460,15 @@
       .cta { padding:60px 0; }
       .apply-fields { grid-template-columns:1fr; gap:12px; }
       .apply-field.wide { grid-column:auto; }
+      .apply-field input, .apply-field select, .apply-field textarea { font-size:1rem; }
+      .track-milestones { grid-template-columns:1fr 1fr; }
       .apply-footer { align-items:flex-start; flex-direction:column; }
       footer .wrap { flex-direction:column; }
     }
 
     .consent-line { display:flex; gap:10px; align-items:flex-start; margin-top:18px; font-size:.8rem; color:var(--muted); }
     .consent-line input { margin-top:4px; accent-color:var(--green); }
-    .menu-action { border:0; background:transparent; color:var(--green); font:600 .78rem var(--sans); cursor:pointer; }
+    .menu-action { border:0; background:transparent; color:var(--green); font:600 .8rem var(--sans); cursor:pointer; white-space:nowrap; }
     .admin-card { padding:16px; border:1px solid var(--line); border-radius:12px; margin:10px 0; overflow-wrap:anywhere; }
     .admin-card h3 { margin:0 0 6px; }
     .admin-card p { margin:4px 0; font-size:.85rem; }
@@ -453,7 +493,7 @@
       <a class="brand" href="#home"><span class="brand-mark">中</span><span>CHIMWEMWE CONNECT<br><small style="font-weight:500;color:#6a7b7e">UNIVERSITY ADMISSIONS</small></span></a>
       <button class="menu-button" aria-expanded="false" aria-controls="navlinks">Menu</button>
       <div class="navlinks" id="navlinks">
-        <a href="#majors">Bachelor majors</a><a href="#offers">University offers</a><a href="#deadlines">Deadlines</a><a href="#scholarships">Scholarships</a><a href="#cities">Cities</a><a href="#services">Services</a><a href="#documents">Documents</a><a href="#faq">FAQ</a><button class="menu-action js-track-open" type="button">Track application</button>
+        <a href="#majors">Majors</a><a href="#offers">Offers &amp; Costs</a><a href="#deadlines">Deadlines</a><a href="#scholarships">Scholarships</a><a href="#documents">Documents</a><a href="#guide">Payments &amp; Visa</a><a href="#faq">FAQ</a><button class="menu-action js-track-open" type="button">Track application</button>
         <button class="nav-cta js-apply-open" type="button">Apply Now <span aria-hidden="true">↗</span></button>
       </div>
     </nav>
@@ -464,7 +504,7 @@
         <div>
           <div class="eyebrow">Your guide to higher education in China</div>
           <h1>Study in China with <em>Chimwemwe Connect.</em></h1>
-          <p class="hero-copy">Compare universities and scholarships, plan your budget, and get help preparing your application to study in China.</p>
+          <p class="hero-copy">Admissions guidance for students and families in Zambia, Malawi, and beyond. Compare 9 featured Chinese universities, estimate costs in RMB, USD, ZMW or MWK, and track your application in one place.</p>
           <div class="hero-actions"><button class="button js-apply-open" type="button">Apply Now <span aria-hidden="true">&nbsp;↗</span></button><a class="button secondary" href="#majors">Explore bachelor's majors</a></div>
           <p class="hero-note">Start early. Some programs and supervisors may stop reviewing applications once places are filled.</p>
         </div>
@@ -485,15 +525,15 @@
     </div></section>
     <div class="stats"><div class="wrap stats-grid">
       <div class="stat"><strong>3 study levels</strong><span>Undergraduate, master's and PhD</span></div>
-      <div class="stat"><strong>3 scholarship paths</strong><span>Chinese Government, Beijing and Tsinghua</span></div>
-      <div class="stat"><strong>One clear plan</strong><span>Dates, steps and documents in one place</span></div>
+      <div class="stat"><strong>9 featured universities</strong><span>7 in Hangzhou (Zhejiang) · 2 in Nanjing (Jiangsu)</span></div>
+      <div class="stat"><strong>3 funding paths</strong><span>CSC National, Zhejiang Provincial &amp; University awards</span></div>
     </div></div>
     <section class="majors-section" id="majors">
       <div class="wrap">
         <div class="section-head"><div><div class="eyebrow">Bachelor's programs</div><h2>Find a major that fits your next step.</h2></div><p>Program lists are for international applicants. Teaching language is shown for each university; confirm availability and entry requirements in the latest official admissions notice.</p></div>
-        <div class="majors-controls">
+        <search class="majors-controls">
           <label class="visually-hidden" for="major-search">Search bachelor's majors</label>
-          <input id="major-search" type="search" placeholder="Search majors (e.g. Computer Science, Medicine, Law)" autocomplete="off">
+          <input id="major-search" type="search" placeholder="Search majors (e.g. CS, Medicine, Law)" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false">
           <label class="visually-hidden" for="major-lang-filter">Filter by teaching language</label>
           <select id="major-lang-filter">
             <option value="all">All teaching languages</option>
@@ -501,7 +541,7 @@
             <option value="chinese">Chinese-taught only</option>
           </select>
           <span class="majors-count" id="major-match-count" aria-live="polite">3 universities</span>
-        </div>
+        </search>
         <div class="university-list" id="university-list">
           <article class="university-card"><details>
             <summary><div><h3>Hohai University</h3><p>2027 international undergraduate majors · Chinese-taught</p></div></summary>
@@ -579,7 +619,7 @@
       <div class="wrap">
         <div class="section-head"><div><div class="eyebrow">Bachelor's offers · 2026 estimates</div><h2>Compare university scholarships and costs.</h2></div><p>Seven featured undergraduate scholarship offers for 2026. Estimated totals combine tuition after the listed scholarship with university accommodation; other compulsory charges may apply.</p></div>
         <div class="matcher-card" id="matcher">
-          <div class="matcher-head"><div><div class="eyebrow">Quick eligibility matcher</div><h3>Find your best-fit universities in seconds.</h3></div><p>Choose your field, yearly budget and scholarship goal to highlight matching offers below.</p></div>
+          <div class="matcher-head"><div><div class="eyebrow">Quick eligibility &amp; scholarship matcher</div><h3>Find your best-fit universities in seconds.</h3></div><p>Enter your field, academic level (ECZ / MSCE / GPA), yearly budget and scholarship goal for tailored matches.</p></div>
           <div class="matcher-controls">
             <label class="matcher-field">Preferred field
               <select id="match-field">
@@ -589,6 +629,14 @@
                 <option value="agri">Agriculture &amp; Environment</option>
                 <option value="media">Media &amp; Creative Arts</option>
                 <option value="education">Education</option>
+              </select>
+            </label>
+            <label class="matcher-field">Academic grade band
+              <select id="match-grade">
+                <option value="strong">Strong (GPA 85%+ · ECZ 6–12 · MSCE 6–14)</option>
+                <option value="good" selected>Good (GPA 75–84% · ECZ 13–18 · MSCE 15–22)</option>
+                <option value="standard">Standard (GPA 65–74% · ECZ 19–24 · MSCE 23–30)</option>
+                <option value="foundation">Improving / Foundation pathway</option>
               </select>
             </label>
             <label class="matcher-field">Yearly budget (tuition + dorm)
@@ -611,10 +659,10 @@
           <div class="matcher-results" id="matcher-results" aria-live="polite"></div>
         </div>
         <div class="university-card">
-          <div class="offer-controls"><label class="visually-hidden" for="offer-search">Search universities or majors</label><input class="offer-search" id="offer-search" type="search" placeholder="Search university or major" autocomplete="off">
+          <search class="offer-controls"><label class="visually-hidden" for="offer-search">Search universities or majors</label><input class="offer-search" id="offer-search" type="search" placeholder="Search university or major" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false">
             <label class="visually-hidden" for="offer-scholarship-filter">Filter scholarship type</label><select id="offer-scholarship-filter"><option value="all">All scholarship types</option><option value="full">Full tuition waiver</option><option value="partial">Partial tuition reduction</option><option value="government">Government scholarship</option><option value="university">University award</option></select>
             <label class="visually-hidden" for="offer-sort">Sort universities</label><select id="offer-sort"><option value="cost">Sort: lowest estimated cost</option><option value="name">Sort: university name</option><option value="award">Sort: scholarship coverage</option></select>
-            <label class="visually-hidden" for="offer-currency">Display currency</label><select id="offer-currency"><option value="RMB">Currency: ¥ RMB</option><option value="USD">Currency: ~$ USD</option><option value="ZMW">Currency: ~K ZMW</option></select><span class="offer-selected" id="offer-selected-count" aria-live="polite">0 universities selected</span></div>
+            <label class="visually-hidden" for="offer-currency">Display currency</label><select id="offer-currency"><option value="RMB">Currency: ¥ RMB</option><option value="USD">Currency: ~$ USD</option><option value="ZMW">Currency: ~K ZMW</option><option value="MWK">Currency: ~MK MWK</option></select><span class="offer-selected" id="offer-selected-count" aria-live="polite">0 universities selected</span></search>
           <div class="offer-table-shell"><table class="offer-table"><thead><tr><th scope="col">Shortlist</th><th scope="col">University</th><th scope="col">Scholarship example</th><th scope="col">Estimated yearly cost</th><th scope="col">Details</th></tr></thead><tbody id="offer-table-body">
             <tr data-offer-row data-id="hdu" data-fields="tech business" data-name="Hangzhou Dianzi University" data-search="hangzhou dianzi hdu technology computer science engineering economics business" data-scholarship="full university" data-min="0" data-max="5400" data-award="4" data-award-text="First Class SONIS for outstanding new international students; Second Class award also listed." data-cost-text="¥0–5,400/year" data-fees-text="Confirm any additional compulsory charges with HDU."><td><input class="compare-check" type="checkbox" aria-label="Add Hangzhou Dianzi University to shortlist"></td><td><span class="offer-university">Hangzhou Dianzi University</span><span class="offer-sub">Technology · computing · engineering</span></td><td><span class="award-tag">SONIS · up to 100% tuition</span></td><td><span class="offer-price">¥0–5,400</span><span class="offer-sub">tuition + dorm estimate</span></td><td><a class="offer-link" href="#offer-hdu" data-offer-link="hdu">View offer →</a></td></tr>
             <tr data-offer-row data-id="hzcu" data-fields="tech business education media" data-name="Hangzhou City University" data-search="hangzhou city hzcu undergraduate" data-scholarship="full partial university" data-min="3200" data-max="8600" data-award="3" data-award-text="First Prize: 100% tuition waiver. Second Prize: 70% tuition waiver." data-cost-text="¥3,200–8,600/year" data-fees-text="Insurance from ¥800/year is separate; other compulsory fees may apply."><td><input class="compare-check" type="checkbox" aria-label="Add Hangzhou City University to shortlist"></td><td><span class="offer-university">Hangzhou City University</span><span class="offer-sub">Undergraduate programs</span></td><td><span class="award-tag">100% or 70% tuition</span></td><td><span class="offer-price">¥3,200–8,600</span><span class="offer-sub">tuition + dorm estimate</span></td><td><a class="offer-link" href="#offer-hzcu" data-offer-link="hzcu">View offer →</a></td></tr>
@@ -628,7 +676,7 @@
         </div>
         <div class="offer-shortlist"><div><h3>Your shortlist</h3><p>Select up to three universities to compare scholarship and cost details side by side.</p></div><button class="button" id="compare-offers" type="button" disabled>Compare selected</button></div>
         <div class="calc-card" id="calculator">
-          <div class="matcher-head"><div><div class="eyebrow">Year-1 budget estimator</div><h3>Estimate your full first-year cost.</h3></div><p>Combine tuition after scholarship, dorm, compulsory fees and monthly living expenses in RMB, USD or ZMW.</p></div>
+          <div class="matcher-head"><div><div class="eyebrow">Budget estimator</div><h3>Estimate your Year-1 or full 4-year cost.</h3></div><p>Combine tuition after scholarship, dorm, compulsory fees and monthly living expenses in RMB, USD, ZMW or MWK.</p></div>
           <div class="calc-grid">
             <div class="calc-inputs">
               <label class="matcher-field">University
@@ -644,7 +692,7 @@
                   <option value="2800">Comfortable (¥2,800/mo)</option>
                 </select>
               </label>
-              <label class="matcher-field">Months in China (Year 1)
+              <label class="matcher-field">Months in China per year
                 <select id="calc-months">
                   <option value="10" selected>10 months (academic year)</option>
                   <option value="12">12 months (full year)</option>
@@ -652,6 +700,19 @@
               </label>
             </div>
             <div class="calc-summary" aria-live="polite">
+              <div class="calc-summary-top">
+                <div class="calc-period-toggle" role="group" aria-label="Budget timeframe">
+                  <button class="calc-period-btn" type="button" data-calc-years="1" aria-pressed="true">Year 1</button>
+                  <button class="calc-period-btn" type="button" data-calc-years="4" aria-pressed="false">Years 1–4</button>
+                </div>
+                <label class="visually-hidden" for="calc-currency-inline">Budget display currency</label>
+                <select class="calc-currency-inline" id="calc-currency-inline">
+                  <option value="RMB">¥ RMB</option>
+                  <option value="USD">~$ USD</option>
+                  <option value="ZMW">~K ZMW</option>
+                  <option value="MWK">~MK MWK</option>
+                </select>
+              </div>
               <small id="calc-summary-label">Estimated Year-1 total</small>
               <div class="calc-total" id="calc-total">¥0</div>
               <dl class="calc-breakdown">
@@ -661,7 +722,7 @@
                 <div><dt>Living expenses</dt><dd id="calc-living-total">¥0</dd></div>
               </dl>
               <div class="calc-actions">
-                <button class="button secondary" style="color:white!important;border-color:#ffffff4d" type="button" id="print-plan-calc">Print / Save PDF Plan</button>
+                <button class="button secondary" type="button" id="print-plan-calc">Print / Save PDF Plan</button>
               </div>
             </div>
           </div>
@@ -714,15 +775,16 @@
         <p class="fineprint"><strong>Southeast University · 2027 published guide:</strong> Chinese taught undergraduate tuition is RMB 16,000–20,000/year and English taught tuition is RMB 30,000–50,000/year. The guide lists RMB 9,000/year for a shared room, RMB 800 application and RMB 800/year insurance. Application batches run November–February, March–May and June. Confirm the exact program and dates in the brochure.</p>
       </div>
     </section>
-    <dialog class="offer-compare-dialog" id="offer-compare-dialog" aria-labelledby="offer-compare-title"><div class="offer-compare-shell"><div class="offer-compare-top"><div><h2 id="offer-compare-title">Your university comparison</h2><p>Compare selected awards, yearly cost estimates and separately listed fees.</p></div><button class="offer-compare-close" type="button" aria-label="Close comparison">×</button></div><div class="offer-compare-grid" id="offer-compare-results"></div><p class="offer-compare-note">These are 2026 estimates, not guarantees. Awards depend on eligibility and selection. Costs may exclude compulsory charges; confirm current figures with each university.</p></div></dialog>
+    <dialog class="offer-compare-dialog" id="offer-compare-dialog" closedby="any" aria-labelledby="offer-compare-title"><div class="offer-compare-shell"><div class="offer-compare-top"><div><h2 id="offer-compare-title">Your university comparison</h2><p>Compare selected awards, yearly cost estimates and separately listed fees.</p></div><button class="offer-compare-close" type="button" aria-label="Close comparison">×</button></div><div class="offer-compare-grid" id="offer-compare-results"></div><p class="offer-compare-note">These are 2026 estimates, not guarantees. Awards depend on eligibility and selection. Costs may exclude compulsory charges; confirm current figures with each university.</p></div></dialog>
     <section class="deadline-section" id="deadlines">
       <div class="wrap">
-        <div class="section-head"><div><div class="eyebrow">Plan ahead</div><h2>Two rounds. One good reason to start early.</h2></div><p>Deadlines can vary by university and program. Check the current requirements for your target institution before submitting.</p></div>
+        <div class="section-head"><div><div class="eyebrow">Plan ahead · 2026–2027 intake</div><h2>Key dates &amp; application windows.</h2></div><p>Deadlines vary by university and scholarship track. Start early—some programs and supervisors close once seats fill.</p></div>
         <div class="deadline-grid">
           <article class="deadline-main"><div><div class="eyebrow" id="deadline-main-eyebrow">Recommended</div><h3 id="deadline-main-title">Apply in the first round if you can.</h3><p id="deadline-main-copy">Applying in the first round gives you the best chance for priority review and scholarship consideration. Some supervisors stop reviewing applications once places fill.</p></div><div class="date-stamp" id="deadline-main-stamp">ROUND 1 &nbsp; · &nbsp; DEC 15, 2026</div></article>
           <div class="deadline-side">
-            <article class="date-card"><span>Round 1</span><strong>December 15, 2026</strong><p id="round-one-note">Check the first round status above.</p></article>
-            <article class="date-card"><span>Round 2</span><strong>Mid-January 2027</strong><p>A second application window may be available, depending on the program.</p></article>
+            <article class="date-card"><span>Round 1 · Priority</span><strong>December 15, 2026</strong><p id="round-one-note">Check the first round status above.</p></article>
+            <article class="date-card"><span>Round 2 · Main Window</span><strong>Mid-January – May 2027</strong><p>Second and rolling university windows open depending on program availability.</p></article>
+            <article class="date-card"><span>Results &amp; Visa</span><strong>March – August 2027</strong><p>Admission notices, JW201/JW202 forms, X1 visa processing and September arrival.</p></article>
           </div>
         </div>
       </div>
@@ -731,9 +793,9 @@
       <div class="wrap">
         <div class="section-head"><div><div class="eyebrow">Funding options</div><h2>Find the scholarship path that fits.</h2></div><p>Coverage depends on the university and award. Confirm the latest benefits and eligibility with the institution before applying.</p></div>
         <div class="scholarship-grid">
-          <article class="scholarship"><span class="number">01 / NATIONAL</span><h3>Chinese Government Scholarship</h3><ul><li>Full tuition coverage</li><li>Accommodation provided</li><li>Monthly stipend set by CSC</li></ul></article>
-          <article class="scholarship"><span class="number">02 / BEIJING</span><h3>Beijing Municipal Scholarship</h3><ul><li>Full tuition coverage</li><li>Accommodation provided</li><li>Guide lists stipend of RMB 1,500–3,000</li></ul></article>
-          <article class="scholarship"><span class="number">03 / UNIVERSITY</span><h3>Tsinghua University Scholarship</h3><ul><li>Full or partial tuition waiver</li><li>Monthly stipend for full awards</li><li>Medical insurance provided</li></ul></article>
+          <article class="scholarship"><span class="number">01 / NATIONAL</span><h3>Chinese Government Scholarship (CSC)</h3><ul><li>Full tuition, dorm &amp; medical insurance</li><li>Monthly stipend (¥2,500–3,500 by degree)</li><li>Apply via Embassy (Type A) or University (Type B)</li></ul></article>
+          <article class="scholarship"><span class="number">02 / PROVINCIAL</span><h3>Zhejiang Provincial Government Scholarship</h3><ul><li>Up to ¥20,000/year for undergraduates</li><li>Available at Hangzhou featured universities</li><li>Awarded on academic merit &amp; quota</li></ul></article>
+          <article class="scholarship"><span class="number">03 / UNIVERSITY</span><h3>University Freshman &amp; Merit Awards</h3><ul><li>100%, 70%, 50% or 40% tuition waivers</li><li>Includes HDU SONIS &amp; HZCU/ZJSU/ZSTU tiers</li><li>Reviewed annually on GPA &amp; attendance</li></ul></article>
         </div>
         <p class="fineprint">Scholarship terms vary by award and year. Verify the latest benefits and eligibility directly with each university before applying.</p>
       </div>
@@ -786,18 +848,6 @@ Kind regards,
         </div>
       </div>
     </section>
-    <section class="application-section" id="steps">
-      <div class="wrap">
-        <div class="section-head"><div><div class="eyebrow">The application journey</div><h2>Five steps from shortlist to departure.</h2></div><p>For master's and PhD applications, contact a potential supervisor in advance and request an acceptance letter where required.</p></div>
-        <div class="steps">
-          <article class="step"><div class="step-num">01</div><h3>Choose</h3><p>Select your target university and program.</p></article>
-          <article class="step"><div class="step-num">02</div><h3>Prepare</h3><p>Gather and check the required documents.</p></article>
-          <article class="step"><div class="step-num">03</div><h3>Submit</h3><p>Complete the online application before the deadline.</p></article>
-          <article class="step"><div class="step-num">04</div><h3>Follow up</h3><p>Wait for document review, interview and result.</p></article>
-          <article class="step"><div class="step-num">05</div><h3>Get ready</h3><p>Apply for an X1/X2 student visa and prepare for departure.</p></article>
-        </div>
-      </div>
-    </section>
     <section id="documents">
       <div class="wrap docs-grid">
         <div class="docs-intro"><div class="eyebrow">Get organized</div><h2>Your application checklist.</h2><p>Use this checklist to prepare your application. Your progress is saved automatically in this browser; confirm the final requirements with your target program.</p><div class="progress-wrap"><div class="progress-label"><span>Checklist progress</span><span class="progress-actions"><span id="progress-text">0 of 10 ready</span><button class="reset-checklist" id="reset-checklist" type="button" hidden>Reset</button></span></div><div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div><div class="docs-cta-row"><button class="button js-upload-open" type="button">Upload Documents (PDF) <span aria-hidden="true">&nbsp;↑</span></button><button class="button secondary" type="button" id="print-plan-docs">Print / Save PDF Checklist</button></div></div></div>
@@ -813,18 +863,6 @@ Kind regards,
           <div class="check"><input id="doc-drug" type="checkbox"><div class="check-copy"><label for="doc-drug"><strong>9. Drug Commitment Form</strong></label><small>Sign the declaration required by many Chinese universities.</small></div><a class="download-link" href="assets/forms/Chimwemwe-Connect-Drug-Commitment-Form.pdf" download><span aria-hidden="true">↓</span> Download Commitment Form</a></div>
           <div class="check"><input id="doc-video" type="checkbox"><div class="check-copy"><label for="doc-video"><strong>10. Self-Introductory Video</strong></label><small>Share a 1–2 minute video link introducing yourself (YouTube, Drive or WeTransfer).</small></div></div>
         </div>
-      </div>
-    </section>
-    <section class="timeline">
-      <div class="wrap">
-        <div class="section-head"><div><div class="eyebrow">2026–27 intake</div><h2>Key dates at a glance.</h2></div><p>Use this general timeline to plan your 2026–27 intake. Individual university schedules may differ.</p></div>
-        <div class="timeline-grid">
-          <article class="time-item"><span>Mid-September 2026</span><h3>Applications open</h3><p>Begin preparing your university application.</p></article>
-          <article class="time-item"><span>Oct 2026 – Feb 2027</span><h3>Document review</h3><p>Interviews may take place during this period.</p></article>
-          <article class="time-item"><span>From March 2027</span><h3>Admission results</h3><p>Check your result through the application channel.</p></article>
-          <article class="time-item"><span>After acceptance</span><h3>Visa preparation</h3><p>Prepare your student visa and travel documents.</p></article>
-        </div>
-        <p class="fineprint" style="color:#b9ccca;margin-top:22px">Graduate programs typically carry an application fee (often around RMB 800). Check the exact fee and payment instructions with your university.</p>
       </div>
     </section>
     <section class="cities-section" id="cities">
@@ -912,6 +950,54 @@ Kind regards,
         </div>
       </div>
     </section>
+    <section class="guide-section" id="guide">
+      <div class="wrap">
+        <div class="section-head"><div><div class="eyebrow">For students &amp; families</div><h2>Safe payments, student visas &amp; parent clarity.</h2></div><p>Clear, honest answers for families in Zambia, Malawi, and beyond before you pay fees or book flights.</p></div>
+        <div class="guide-grid">
+          <article class="guide-card">
+            <div>
+              <span class="city-tag">Safe Payments · Zambia &amp; Malawi</span>
+              <h3>How tuition &amp; fees are paid safely</h3>
+              <p>Never send tuition money without an official written university notice.</p>
+              <ul>
+                <li><strong>Application fees (¥300–800):</strong> Paid when submitting your university application—always request an official receipt.</li>
+                <li><strong>Tuition &amp; dorm deposits:</strong> Only requested <em>after</em> you receive an official Pre-Admission or Admission Notice directly from the university.</li>
+                <li><strong>Paying from Zambia &amp; Malawi:</strong> Families typically pay via international SWIFT/TT bank transfer in USD or RMB directly to the university's published bank account, or on campus during registration.</li>
+                <li><strong>Refunds:</strong> Application fees are non-refundable; confirm the university's written tuition deposit refund policy before wiring funds.</li>
+              </ul>
+            </div>
+            <div><a class="source-link" href="#calculator">Estimate costs in ZMW / MWK / USD →</a></div>
+          </article>
+          <article class="guide-card">
+            <div>
+              <span class="city-tag">Student Visa · X1 &amp; X2 Roadmap</span>
+              <h3>Step-by-step from offer to arrival</h3>
+              <p>Degree students (over 180 days) apply for an <strong>X1 student visa</strong> before travelling.</p>
+              <ol>
+                <li>Receive your official <strong>Admission Notice</strong> and electronic <strong>JW201 / JW202</strong> visa form.</li>
+                <li>Complete your <strong>Foreigner Physical Examination</strong> at a licensed hospital (valid 6 months) and police clearance.</li>
+                <li>Submit your passport, Admission Notice, JW form and visa application at the Chinese Embassy / Visa Center.</li>
+                <li>Fly to China—within <strong>30 days of arrival</strong>, your university helps convert your X1 visa into a Student Residence Permit.</li>
+              </ol>
+            </div>
+            <div><a class="source-link" href="#documents">Download Medical &amp; Commitment forms →</a></div>
+          </article>
+          <article class="guide-card">
+            <div>
+              <span class="city-tag">For Parents &amp; Guardians</span>
+              <h3>Transparency &amp; in-country arrival care</h3>
+              <p>We verify every figure against official university admissions pages and never promise unverified scholarships.</p>
+              <ul>
+                <li><strong>Official verification:</strong> Every university in our directory links directly to its official international admissions portal.</li>
+                <li><strong>Application tracking:</strong> Follow your child's progress anytime using their private 20-character reference ID.</li>
+                <li><strong>Landing support:</strong> Airport pickup in Hangzhou or Nanjing, temporary hotel/dorm check-in, SIM card and campus registration guidance.</li>
+              </ul>
+            </div>
+            <div><button class="button secondary js-track-open" type="button">Track an application</button></div>
+          </article>
+        </div>
+      </div>
+    </section>
     <section class="faq-section" id="faq">
       <div class="wrap">
         <div class="section-head"><div><div class="eyebrow">Common questions</div><h2>Answers before you apply.</h2></div><p>Quick clarity on English-taught programs, scholarship renewals, visas and living in China.</p></div>
@@ -927,7 +1013,7 @@ Kind regards,
     </section>
     <section class="cta"><div class="wrap"><div class="eyebrow">Take your next step</div><h2>Start with your shortlist and your documents.</h2><p>Choose a program, check its requirements, and work through the checklist before the application window closes.</p><button class="button js-apply-open" type="button">Apply Now <span aria-hidden="true">&nbsp;↗</span></button></div></section>
   </main>
-  <dialog class="apply-dialog" id="apply-dialog" aria-labelledby="apply-title">
+  <dialog class="apply-dialog" id="apply-dialog" closedby="any" aria-labelledby="apply-title">
     <div class="apply-shell">
       <div class="apply-top"><div><h2 id="apply-title">Start your application</h2><p>Tell us a little about your plans and prepare an enquiry summary.</p></div><button class="dialog-close" type="button" aria-label="Close application form">×</button></div>
       <div class="apply-tabs" role="group" aria-label="Application type"><button type="button" data-apply-type="student" aria-pressed="true">♧ &nbsp; Apply as a Student</button><button type="button" data-apply-type="partner" aria-pressed="false">↔ &nbsp; Apply as a Partner</button></div>
@@ -938,16 +1024,16 @@ Kind regards,
         <div id="student-fields">
           <div class="apply-fields" data-application-step="0">
           <label class="apply-field">Full Name<input name="fullName" autocomplete="name" placeholder="Chimwemwe Mtonga" required></label>
-          <label class="apply-field">Email Address<input name="email" type="email" autocomplete="email" placeholder="you@email.com" required></label>
-          <label class="apply-field wide">WhatsApp / Phone Number<span class="phone-row"><select name="phoneCode" aria-label="Phone country code"><option value="+86" selected>+86</option><option value="+260">+260</option><option value="+1">+1</option><option value="+44">+44</option><option value="+91">+91</option><option value="+27">+27</option></select><input name="phone" type="tel" autocomplete="tel-national" placeholder="977 000 000"></span></label>
-          <label class="apply-field">Country of Origin<input name="country" autocomplete="country-name" placeholder="Zambia" required></label>
+          <label class="apply-field">Email Address<input name="email" type="email" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="you@email.com" required></label>
+          <label class="apply-field wide">WhatsApp / Phone Number<span class="phone-row"><select name="phoneCode" aria-label="Phone country code"><option value="+260" selected>+260 (Zambia)</option><option value="+265">+265 (Malawi)</option><option value="+263">+263 (Zimbabwe)</option><option value="+27">+27 (South Africa)</option><option value="+255">+255 (Tanzania)</option><option value="+254">+254 (Kenya)</option><option value="+86">+86 (China)</option><option value="+44">+44 (UK)</option><option value="+1">+1 (US/CA)</option><option value="+91">+91 (India)</option></select><input name="phone" type="tel" autocomplete="tel-national" inputmode="tel" placeholder="977 000 000"></span></label>
+          <label class="apply-field">Country of Origin<input name="country" autocomplete="country-name" placeholder="Zambia or Malawi" required></label>
           <label class="apply-field">Target degree level<select name="degree" required><option value="">Select degree level</option><option>Bachelor's</option><option>Master's</option><option>PhD</option><option>Language study</option></select></label>
-          <label class="apply-field">Target intake<select name="intake" required><option value="">Select intake</option><option>2027</option><option>2028</option><option>Not sure yet</option></select></label>
+          <label class="apply-field">Target intake<select name="intake" required><option value="">Select intake</option><option>2026 (Remaining windows)</option><option>2027 (Main intake)</option><option>2028</option><option>Not sure yet</option></select></label>
           <label class="apply-field wide">Preferred Field / Major<input name="major" placeholder="Artificial Intelligence"></label>
           </div>
           <div class="apply-fields" data-application-step="1" hidden>
           <div class="apply-field wide"><div class="upload-inline"><div><strong>Application documents</strong><span class="upload-paused">Document uploads are temporarily paused while secure storage is configured. You can still submit your enquiry.</span><span class="uploads-available">Upload your passport, transcripts, medical form or CV here.</span></div><button class="button secondary js-upload-open" type="button">Upload PDFs <span aria-hidden="true">&nbsp;↑</span></button></div></div>
-          <label class="apply-field wide">Or paste a Documents Folder Link (optional)<input name="documentsUrl" type="url" placeholder="https://drive.google.com/drive/folders/..." pattern="https://.*"></label>
+          <label class="apply-field wide">Or paste a Documents Folder Link (optional)<input name="documentsUrl" type="url" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="https://drive.google.com/drive/folders/..." pattern="https://.*"></label>
           <label class="apply-field wide">Detailed Reason for Reaching Out<textarea name="goals" placeholder="Tell us about your goals, background and any questions you have."></textarea></label>
           </div>
         </div>
@@ -978,7 +1064,7 @@ Kind regards,
       <div class="apply-result" id="apply-result" role="status" aria-live="polite"><h3 id="apply-result-title">Application submitted</h3><p id="apply-result-copy">Your enquiry has been received by Chimwemwe Connect.</p><pre id="apply-summary"></pre><div class="apply-result-actions"><a class="result-btn wa-btn" id="wa-send-summary" href="https://wa.me/8613123905978" target="_blank" rel="noopener">Send on WhatsApp ↗</a><button class="js-upload-open" type="button">Upload Documents ↑</button><button class="js-track-open" id="result-track" type="button" hidden>Track application</button><button type="button" id="copy-summary">Copy summary</button></div></div>
     </div>
   </dialog>
-  <dialog class="apply-dialog" id="upload-dialog" aria-labelledby="upload-title">
+  <dialog class="apply-dialog" id="upload-dialog" closedby="any" aria-labelledby="upload-title">
     <div class="apply-shell">
       <div class="apply-top"><div><h2 id="upload-title">Upload your documents</h2><p class="upload-paused">You can select files now. Sending is paused while secure storage is configured.</p><p class="uploads-available">Attach your PDFs, Word files or photos directly on Chimwemwe Connect.</p></div><button class="dialog-close" id="upload-close" type="button" aria-label="Close document upload">×</button></div>
       <form id="upload-form">
@@ -1018,14 +1104,14 @@ Kind regards,
     </div>
   </dialog>
 
-  <dialog class="apply-dialog" id="tracking-dialog" aria-labelledby="tracking-title">
+  <dialog class="apply-dialog" id="tracking-dialog" closedby="any" aria-labelledby="tracking-title">
     <div class="apply-shell">
-      <div class="apply-top"><div><h2 id="tracking-title">Track your application</h2><p>Enter the reference shown after submitting your application.</p></div><button class="dialog-close" type="button" data-close-dialog="tracking-dialog" aria-label="Close tracking">×</button></div>
-      <form id="tracking-form"><label class="apply-field">Application reference<input id="tracking-reference" required maxlength="20" autocomplete="off"></label><button class="button" type="submit">Check status</button></form>
+      <div class="apply-top"><div><h2 id="tracking-title">Track your application</h2><p>Enter the 20-character reference shown after submitting your application.</p></div><button class="dialog-close" type="button" data-close-dialog="tracking-dialog" aria-label="Close tracking">×</button></div>
+      <form id="tracking-form" class="tracking-form"><label class="apply-field">Application reference<input id="tracking-reference" required maxlength="20" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="20-character reference ID"></label><button class="button" type="submit">Check status</button></form>
       <div id="tracking-result" role="status" aria-live="polite"></div>
     </div>
   </dialog>
-  <dialog class="apply-dialog" id="privacy-dialog" aria-labelledby="privacy-title">
+  <dialog class="apply-dialog" id="privacy-dialog" closedby="any" aria-labelledby="privacy-title">
     <div class="apply-shell">
       <div class="apply-top"><h2 id="privacy-title">Privacy notice</h2><button class="dialog-close" type="button" data-close-dialog="privacy-dialog" aria-label="Close privacy notice">×</button></div>
       <p>Chimwemwe Connect collects the contact details, application information and documents you choose to submit for admissions support. Documents may include identity and medical information.</p>
@@ -1033,7 +1119,7 @@ Kind regards,
       <p>We should keep documents only as long as needed for admissions support and applicable retention obligations. To ask about your information or request its deletion, contact us on <a href="https://wa.me/8613123905978" target="_blank" rel="noopener">WhatsApp</a>.</p>
     </div>
   </dialog>
-  <dialog class="apply-dialog" id="admin-dialog" aria-labelledby="admin-title">
+  <dialog class="apply-dialog" id="admin-dialog" closedby="any" aria-labelledby="admin-title">
     <div class="apply-shell">
       <div class="apply-top"><div><h2 id="admin-title">Admissions dashboard</h2><p>For authorized Chimwemwe Connect administrators.</p></div><button class="dialog-close" type="button" data-close-dialog="admin-dialog" aria-label="Close dashboard">×</button></div>
       <form id="admin-login"><div class="apply-fields">
@@ -1065,8 +1151,8 @@ Kind regards,
       </div>
     </div>
   </dialog>
-  <a class="wa-float" href="https://wa.me/8613123905978?text=Hello%20Chimwemwe%20Connect%2C%20I%20would%20like%20guidance%20on%20applying%20to%20a%20university%20in%20China." target="_blank" rel="noopener" aria-label="Chat with Chimwemwe Connect on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.94 9.94 0 0 0-8.6 14.92L2 22l5.22-1.37A9.94 9.94 0 1 0 12.04 2Zm5.8 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.14-.96-.32-1.65-.62-2.9-1.25-4.79-4.18-4.94-4.38-.14-.2-1.18-1.57-1.18-2.99 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .9 2.15.07.14.12.31.02.5-.1.2-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.2.72-.84.91-1.13.2-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.38Z"/></svg><span>WhatsApp</span></a>
-  <footer><div class="wrap"><span>CHIMWEMWE CONNECT · UNIVERSITY ADMISSIONS</span><div class="footer-links"><button class="menu-action js-track-open" type="button">Track application</button><button class="menu-action js-admin-open" type="button">Admin sign in</button><a href="https://wa.me/8613123905978" target="_blank" rel="noopener">WhatsApp: +86 131 2390 5978</a><button type="button" class="js-upload-open" style="padding:0;border:0;background:transparent;color:#c7dece;font:inherit;cursor:pointer">Upload Documents ↑</button><a href="#home">Back to top ↑</a></div><span>Study in China · Admissions &amp; Scholarship Guidance</span></div></footer>
+  <a class="wa-float" id="wa-float-link" href="https://wa.me/8613123905978?text=Hello%20Chimwemwe%20Connect%2C%20I%20would%20like%20guidance%20on%20applying%20to%20a%20university%20in%20China." target="_blank" rel="noopener" aria-label="Chat with Chimwemwe Connect on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.94 9.94 0 0 0-8.6 14.92L2 22l5.22-1.37A9.94 9.94 0 1 0 12.04 2Zm5.8 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.14-.96-.32-1.65-.62-2.9-1.25-4.79-4.18-4.94-4.38-.14-.2-1.18-1.57-1.18-2.99 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .9 2.15.07.14.12.31.02.5-.1.2-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.2.72-.84.91-1.13.2-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.38Z"/></svg><span>WhatsApp</span></a>
+  <footer><div class="wrap"><span>CHIMWEMWE CONNECT · UNIVERSITY ADMISSIONS</span><div class="footer-links"><a href="#guide">Payments &amp; Visa</a><button class="menu-action js-track-open" type="button">Track application</button><button class="menu-action js-admin-open" type="button">Admin sign in</button><a href="https://wa.me/8613123905978" target="_blank" rel="noopener">WhatsApp: +86 131 2390 5978</a><button type="button" class="menu-action js-upload-open">Upload Documents ↑</button><a href="#home">Back to top ↑</a></div><span>Study in China · Admissions &amp; Scholarship Guidance</span></div></footer>
   <script>
     const STORAGE_KEYS = { checklist: 'chimwemwe_checklist_v1', shortlist: 'chimwemwe_shortlist_v1' };
     function readStorage(key) { try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch { return []; } }
@@ -1124,8 +1210,19 @@ Kind regards,
     const CURRENCIES = {
       RMB: { symbol: '¥', rate: 1, note: 'Estimates include tuition after the listed award and accommodation where available. Application fees, insurance and other compulsory charges may be extra. Awards are conditional.' },
       USD: { symbol: '~$', rate: 1 / 7.2, note: 'Approximate USD conversion (1 USD ≈ ¥7.2) for planning only. Tuition and dorm fees are billed in RMB; application fees, insurance and other compulsory charges may be extra.' },
-      ZMW: { symbol: '~K', rate: 3.8, note: 'Approximate ZMW conversion (¥1 ≈ K3.8) for planning only. Tuition and dorm fees are billed in RMB; application fees, insurance and other compulsory charges may be extra.' }
+      ZMW: { symbol: '~K', rate: 3.8, note: 'Approximate ZMW conversion (¥1 ≈ K3.8) for planning only. Tuition and dorm fees are billed in RMB; application fees, insurance and other compulsory charges may be extra.' },
+      MWK: { symbol: '~MK', rate: 240, note: 'Approximate MWK conversion (¥1 ≈ MK 240) for planning only. Tuition and dorm fees are billed in RMB; application fees, insurance and other compulsory charges may be extra.' }
     };
+    const calcCurrencyInline = document.getElementById('calc-currency-inline');
+    const waFloatLink = document.getElementById('wa-float-link');
+    function syncWaFloatLink() {
+      if (!waFloatLink) return;
+      const names = getShortlistedRows().map(row => row.dataset.name);
+      const msg = names.length
+        ? `Hello Chimwemwe Connect, I am interested in applying to ${names.join(', ')} in China and would like admissions guidance.`
+        : 'Hello Chimwemwe Connect, I would like guidance on applying to a university in China.';
+      waFloatLink.href = `https://wa.me/8613123905978?text=${encodeURIComponent(msg)}`;
+    }
     function formatRange(minRmb, maxRmb, code) {
       const cfg = CURRENCIES[code] || CURRENCIES.RMB;
       const fmt = n => Math.round(n * cfg.rate).toLocaleString('en-US');
@@ -1133,6 +1230,7 @@ Kind regards,
     }
     function updateOfferCurrency() {
       const code = offerCurrency.value;
+      if (calcCurrencyInline && calcCurrencyInline.value !== code) calcCurrencyInline.value = code;
       offerRows.forEach(row => {
         const priceEl = row.querySelector('.offer-price');
         if (priceEl) priceEl.textContent = formatRange(Number(row.dataset.min), Number(row.dataset.max), code);
@@ -1158,6 +1256,7 @@ Kind regards,
       compareButton.disabled = count < 2;
       offerChecks.forEach(input => { input.disabled = count >= 3 && !input.checked; });
       if (persist) writeStorage(STORAGE_KEYS.shortlist, chosen.map(row => row.dataset.id));
+      syncWaFloatLink();
     }
     const savedShortlist = new Set(readStorage(STORAGE_KEYS.shortlist));
     offerChecks.forEach(input => {
@@ -1183,16 +1282,24 @@ Kind regards,
       comparisonDialog.showModal();
     });
     document.querySelector('.offer-compare-close').addEventListener('click', () => comparisonDialog.close());
-    comparisonDialog.addEventListener('click', event => { if (event.target === comparisonDialog) comparisonDialog.close(); });
     document.querySelectorAll('[data-offer-link]').forEach(link => link.addEventListener('click', event => { event.preventDefault(); const details = document.querySelector(`#offer-${link.dataset.offerLink} details`); if (details) { details.open = true; details.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }));
     updateOfferRows(); updateOfferCurrency(); updateShortlist(false);
 
     const matchField = document.getElementById('match-field');
+    const matchGrade = document.getElementById('match-grade');
     const matchBudget = document.getElementById('match-budget');
     const matchScholarship = document.getElementById('match-scholarship');
     const matcherResults = document.getElementById('matcher-results');
+    function getMatchTier(row, grade) {
+      const awardScore = Number(row.dataset.award || 2);
+      if (grade === 'strong') return { cls: 'strong', label: 'Strong match · Top award chance' };
+      if (grade === 'good') return awardScore >= 4 ? { cls: 'strong', label: 'Strong match · Competitive award' } : { cls: 'good', label: 'Good match · Eligible to apply' };
+      if (grade === 'standard') return awardScore >= 4 ? { cls: 'good', label: 'Good match · Partial / standard' } : { cls: 'good', label: 'Good match · Confirm award tier' };
+      return { cls: 'confirm', label: 'Confirm · Foundation / language path' };
+    }
     function updateMatcher() {
       const field = matchField.value;
+      const grade = matchGrade.value;
       const budget = matchBudget.value === 'any' ? Infinity : Number(matchBudget.value);
       const scholarship = matchScholarship.value;
       const matches = offerRows.filter(row => {
@@ -1211,10 +1318,12 @@ Kind regards,
       matches.forEach(row => {
         const card = document.createElement('div'); card.className = 'matcher-hit';
         const info = document.createElement('div');
+        const tier = getMatchTier(row, grade);
+        const badge = document.createElement('span'); badge.className = `match-badge ${tier.cls}`; badge.textContent = tier.label;
         const title = document.createElement('strong'); title.textContent = row.dataset.name;
-        const price = document.createElement('span'); price.textContent = `${formatRange(Number(row.dataset.min), Number(row.dataset.max), offerCurrency.value)}/year`;
+        const price = document.createElement('span'); price.className = 'matcher-price'; price.textContent = `${formatRange(Number(row.dataset.min), Number(row.dataset.max), offerCurrency.value)}/year`;
         const note = document.createElement('small'); note.textContent = row.querySelector('.award-tag')?.textContent || '';
-        info.append(title, price, note);
+        info.append(badge, title, price, note);
         const actions = document.createElement('div'); actions.className = 'matcher-hit-actions';
         const checkbox = row.querySelector('.compare-check');
         const btn = document.createElement('button'); btn.type = 'button';
@@ -1232,23 +1341,27 @@ Kind regards,
         matcherResults.append(card);
       });
     }
-    [matchField, matchBudget, matchScholarship, offerCurrency].forEach(el => el.addEventListener('change', updateMatcher));
+    [matchField, matchGrade, matchBudget, matchScholarship, offerCurrency].forEach(el => el.addEventListener('change', updateMatcher));
     offerChecks.forEach(input => input.addEventListener('change', updateMatcher));
     updateMatcher();
 
     const CALC_DATA = {
-      hdu: { name: 'Hangzhou Dianzi University', dorm: 5400, fees: 1900, tiers: [{ label: 'First Class SONIS (100% tuition + dorm)', tuition: 0, dorm: 0 }, { label: 'Second Class (100% tuition)', tuition: 0, dorm: 5400 }, { label: 'Self-funded estimate', tuition: 20000, dorm: 5400 }] },
-      hzcu: { name: 'Hangzhou City University', dorm: 3200, fees: 1900, tiers: [{ label: 'First Prize (100% tuition waiver)', tuition: 0, dorm: 3200 }, { label: 'Second Prize (70% tuition waiver)', tuition: 5400, dorm: 3200 }, { label: 'Self-funded estimate', tuition: 18000, dorm: 3200 }] },
-      zjsu: { name: 'Zhejiang Gongshang University', dorm: 3600, fees: 2300, tiers: [{ label: 'First Class (100% tuition waiver)', tuition: 0, dorm: 3600 }, { label: 'Second Class (70% tuition waiver)', tuition: 6000, dorm: 3600 }, { label: 'Third Class (40% tuition waiver)', tuition: 12000, dorm: 3600 }] },
-      zstu: { name: 'Zhejiang Sci-Tech University', dorm: 5400, fees: 2200, tiers: [{ label: '100% tuition waiver', tuition: 0, dorm: 5400 }, { label: '50% tuition reduction', tuition: 9000, dorm: 5400 }, { label: '20% tuition reduction', tuition: 14400, dorm: 5400 }] },
-      hznu: { name: 'Hangzhou Normal University', dorm: 7000, fees: 2300, tiers: [{ label: 'Zhejiang Gov Scholarship (¥20,000)', tuition: 2000, dorm: 7000 }, { label: 'Self-funded estimate', tuition: 20000, dorm: 7000 }] },
-      zafu: { name: 'Zhejiang A&F University', dorm: 8400, fees: 2714, tiers: [{ label: 'Conditional 50% tuition reduction', tuition: 10000, dorm: 8400 }, { label: 'Self-funded estimate', tuition: 20000, dorm: 8400 }] },
-      cuz: { name: 'Communication University of Zhejiang', dorm: 5400, fees: 2400, tiers: [{ label: 'English-taught (before scholarship)', tuition: 18000, dorm: 9000 }, { label: 'Chinese-taught (before scholarship)', tuition: 15000, dorm: 5400 }] }
+      hdu: { name: 'Hangzhou Dianzi University', dorm: 5400, fees: 1900, annualFees: 1200, tiers: [{ label: 'First Class SONIS (100% tuition + dorm)', tuition: 0, dorm: 0 }, { label: 'Second Class (100% tuition)', tuition: 0, dorm: 5400 }, { label: 'Self-funded estimate', tuition: 20000, dorm: 5400 }] },
+      hzcu: { name: 'Hangzhou City University', dorm: 3200, fees: 1900, annualFees: 1200, tiers: [{ label: 'First Prize (100% tuition waiver)', tuition: 0, dorm: 3200 }, { label: 'Second Prize (70% tuition waiver)', tuition: 5400, dorm: 3200 }, { label: 'Self-funded estimate', tuition: 18000, dorm: 3200 }] },
+      zjsu: { name: 'Zhejiang Gongshang University', dorm: 3600, fees: 2300, annualFees: 1200, tiers: [{ label: 'First Class (100% tuition waiver)', tuition: 0, dorm: 3600 }, { label: 'Second Class (70% tuition waiver)', tuition: 6000, dorm: 3600 }, { label: 'Third Class (40% tuition waiver)', tuition: 12000, dorm: 3600 }] },
+      zstu: { name: 'Zhejiang Sci-Tech University', dorm: 5400, fees: 2200, annualFees: 1200, tiers: [{ label: '100% tuition waiver', tuition: 0, dorm: 5400 }, { label: '50% tuition reduction', tuition: 9000, dorm: 5400 }, { label: '20% tuition reduction', tuition: 14400, dorm: 5400 }] },
+      hznu: { name: 'Hangzhou Normal University', dorm: 7000, fees: 2300, annualFees: 1200, tiers: [{ label: 'Zhejiang Gov Scholarship (¥20,000)', tuition: 2000, dorm: 7000 }, { label: 'Self-funded estimate', tuition: 20000, dorm: 7000 }] },
+      zafu: { name: 'Zhejiang A&F University', dorm: 8400, fees: 2714, annualFees: 1400, tiers: [{ label: 'Conditional 50% tuition reduction', tuition: 10000, dorm: 8400 }, { label: 'Self-funded estimate', tuition: 20000, dorm: 8400 }] },
+      cuz: { name: 'Communication University of Zhejiang', dorm: 5400, fees: 2400, annualFees: 1200, tiers: [{ label: 'English-taught (before scholarship)', tuition: 18000, dorm: 9000 }, { label: 'Chinese-taught (before scholarship)', tuition: 15000, dorm: 5400 }] },
+      seu: { name: 'Southeast University (Nanjing · 2027 guide)', dorm: 9000, fees: 2400, annualFees: 1200, tiers: [{ label: 'Chinese-taught undergraduate (est.)', tuition: 18000, dorm: 9000 }, { label: 'English-taught undergraduate (est.)', tuition: 30000, dorm: 9000 }] },
+      hhu: { name: 'Hohai University (Nanjing · 2027 guide)', dorm: 6000, fees: 2200, annualFees: 1200, tiers: [{ label: 'Chinese-taught undergraduate (confirm fee)', tuition: 18000, dorm: 6000 }] }
     };
     const calcUni = document.getElementById('calc-university');
     const calcTier = document.getElementById('calc-tier');
     const calcLiving = document.getElementById('calc-living');
     const calcMonths = document.getElementById('calc-months');
+    const calcPeriodBtns = [...document.querySelectorAll('[data-calc-years]')];
+    let calcYears = 1;
     Object.entries(CALC_DATA).forEach(([id, info]) => {
       const opt = document.createElement('option'); opt.value = id; opt.textContent = info.name; calcUni.append(opt);
     });
@@ -1267,16 +1380,31 @@ Kind regards,
     function updateCalculator() {
       const uni = CALC_DATA[calcUni.value] || CALC_DATA.hdu;
       const tier = uni.tiers[Number(calcTier.value)] || uni.tiers[0];
-      const living = Number(calcLiving.value) * Number(calcMonths.value);
-      const total = tier.tuition + tier.dorm + uni.fees + living;
+      const tuitionTotal = tier.tuition * calcYears;
+      const dormTotal = tier.dorm * calcYears;
+      const feesTotal = uni.fees + (calcYears > 1 ? uni.annualFees * (calcYears - 1) : 0);
+      const living = Number(calcLiving.value) * Number(calcMonths.value) * calcYears;
+      const total = tuitionTotal + dormTotal + feesTotal + living;
       const code = offerCurrency.value;
-      document.getElementById('calc-summary-label').textContent = `Estimated Year-1 total (${code})`;
+      const periodText = calcYears === 1 ? 'Year-1' : 'Years 1–4';
+      document.getElementById('calc-summary-label').textContent = `Estimated ${periodText} total (${code})`;
       document.getElementById('calc-total').textContent = formatSingle(total, code);
-      document.getElementById('calc-tuition').textContent = formatSingle(tier.tuition, code);
-      document.getElementById('calc-dorm').textContent = formatSingle(tier.dorm, code);
-      document.getElementById('calc-fees').textContent = formatSingle(uni.fees, code);
+      document.getElementById('calc-tuition').textContent = formatSingle(tuitionTotal, code);
+      document.getElementById('calc-dorm').textContent = formatSingle(dormTotal, code);
+      document.getElementById('calc-fees').textContent = formatSingle(feesTotal, code);
       document.getElementById('calc-living-total').textContent = formatSingle(living, code);
     }
+    calcPeriodBtns.forEach(btn => btn.addEventListener('click', () => {
+      calcYears = Number(btn.dataset.calcYears) || 1;
+      calcPeriodBtns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+      updateCalculator();
+    }));
+    calcCurrencyInline?.addEventListener('change', () => {
+      offerCurrency.value = calcCurrencyInline.value;
+      updateOfferCurrency();
+      updateMatcher();
+      updateCalculator();
+    });
     calcUni.addEventListener('change', syncCalcTiers);
     [calcTier, calcLiving, calcMonths, offerCurrency].forEach(el => el.addEventListener('change', updateCalculator));
     syncCalcTiers();
@@ -1343,15 +1471,25 @@ Kind regards,
 
     const menu = document.querySelector('.menu-button');
     const navlinks = document.getElementById('navlinks');
-    menu.addEventListener('click', () => {
-      const open = menu.getAttribute('aria-expanded') === 'true';
-      menu.setAttribute('aria-expanded', String(!open));
-      navlinks.classList.toggle('open', !open);
-    });
-    navlinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-      menu.setAttribute('aria-expanded', 'false');
-      navlinks.classList.remove('open');
-    }));
+    function setMenuOpen(open) {
+      menu.setAttribute('aria-expanded', String(open));
+      menu.textContent = open ? 'Close ×' : 'Menu';
+      navlinks.classList.toggle('open', open);
+    }
+    menu.addEventListener('click', () => setMenuOpen(menu.getAttribute('aria-expanded') !== 'true'));
+    navlinks.querySelectorAll('a, .menu-action').forEach(link => link.addEventListener('click', () => setMenuOpen(false)));
+
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      const outsideDialog = (e, dialog) => {
+        const r = dialog.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      for (const dialog of document.querySelectorAll('dialog[closedby="any"]')) {
+        let pressedOutside = false;
+        dialog.addEventListener('pointerdown', e => { pressedOutside = outsideDialog(e, dialog); });
+        dialog.addEventListener('pointerup', e => { if (pressedOutside && outsideDialog(e, dialog)) dialog.close(); });
+      }
+    }
 
     const applyDialog = document.getElementById('apply-dialog');
     const applyForm = document.getElementById('apply-form');
@@ -1457,14 +1595,18 @@ Kind regards,
       shortlistNames.textContent = names.join(' · ');
     }
     document.querySelectorAll('.js-apply-open').forEach(button => button.addEventListener('click', () => {
-      menu.setAttribute('aria-expanded', 'false');
-      navlinks.classList.remove('open');
+      setMenuOpen(false);
       syncApplyShortlistBanner();
       applyDialog.showModal();
     }));
     document.querySelector('.dialog-close').addEventListener('click', () => applyDialog.close());
-    applyDialog.addEventListener('click', event => { if (event.target === applyDialog) applyDialog.close(); });
-    document.addEventListener('keydown', event => { if (event.key === 'Escape' && applyDialog.open) applyDialog.close(); });
+    const countryInput = studentFields.querySelector('[name="country"]');
+    const phoneCodeSelect = studentFields.querySelector('[name="phoneCode"]');
+    const COUNTRY_CODES = { zambia: '+260', malawi: '+265', zimbabwe: '+263', 'south africa': '+27', tanzania: '+255', kenya: '+254', china: '+86', uk: '+44', 'united kingdom': '+44', usa: '+1', 'united states': '+1', canada: '+1', india: '+91' };
+    countryInput?.addEventListener('blur', () => {
+      const code = COUNTRY_CODES[countryInput.value.trim().toLowerCase()];
+      if (code && phoneCodeSelect) phoneCodeSelect.value = code;
+    });
     document.querySelectorAll('[data-apply-type]').forEach(button => button.addEventListener('click', () => {
       const studentMode = button.dataset.applyType === 'student';
       applicationType = studentMode ? 'student' : 'partner';
@@ -1635,7 +1777,6 @@ Kind regards,
       uploadDialog.showModal();
     }));
     document.getElementById('upload-close').addEventListener('click', () => uploadDialog.close());
-    uploadDialog.addEventListener('click', event => { if (event.target === uploadDialog) uploadDialog.close(); });
     document.getElementById('upload-more-btn').addEventListener('click', () => {
       fileInputs.forEach(cfg => { cfg.selected = []; document.getElementById(cfg.id).value = ''; renderFileSelection(cfg); });
       uploadResult.classList.remove('visible');
