@@ -22,6 +22,7 @@ function renderIndex() {
     const u = universities.find(x => x.key === key);
     if (!u || !templates[key]?.[kind]) throw Error('Missing university template ' + key);
     let result = render(templates[key][kind], u);
+    if (kind === 'major') result = result.replace('</details>', '<p><a href="/universities/' + u.id + '">University details →</a></p></details>');
     if (kind === 'panel') {
       const stamp = '<p class="fineprint">Verified ' + escapeHtml(u.verifiedOn) + ' · <a href="' + escapeHtml(u.sourceUrl) + '" target="_blank" rel="noopener noreferrer">Official notice ↗</a></p>';
       result = result.replace('</details></article>', stamp + '</details></article>');
@@ -41,7 +42,7 @@ function renderIndex() {
 function build() {
   fs.rmSync(out, {recursive:true, force:true});
   fs.mkdirSync(out, {recursive:true});
-  fs.writeFileSync(path.join(out, 'index.html'), renderIndex());
+  require('./routes.cjs').writeRoutes(out,renderIndex());
   for (const file of ['auth-action.html','connect.js','assets','src/data','src/ui']) {
     fs.mkdirSync(path.dirname(path.join(out,file)), {recursive:true});
     fs.cpSync(path.join(root,file), path.join(out,file), {recursive:true, filter: src => !src.endsWith('google-form-header.jpg')});

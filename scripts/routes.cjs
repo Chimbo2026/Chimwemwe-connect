@@ -1,0 +1,70 @@
+const fs=require('node:fs'), path=require('node:path');
+const {universities,siteFacts}=require('../src/data/universities.js');
+const company=require('../src/data/company.js');
+const origin='https://chimwemwe-connect-e9ac7.web.app';
+const sections={majors:'majors',offers:'offers',deadlines:'deadlines',checklist:'documents','living-costs':'cities',faq:'faq',
+  scholarships:'scholarships',graduate:'graduate',services:'services',steps:'steps'};
+const legacy={home:'/',...Object.fromEntries(Object.entries(sections).map(([route,id])=>[id,'/'+route])),checklist:'/checklist',cities:'/living-costs',documents:'/checklist',calculator:'/offers',visa:'/visa',payments:'/payments'};
+for(const u of universities) legacy['offer-'+u.key]='/universities/'+u.id;
+const escape=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>n==null?'Not published':'¥'+Math.round(n).toLocaleString('en-US');
+const range=r=>!r?'Not published':r.min===r.max?money(r.min):money(r.min)+'–'+money(r.max);
+const titles={majors:'Bachelor’s majors',offers:'University offers and costs',deadlines:'Application deadlines',checklist:'Application checklist','living-costs':'Living costs',visa:'Student visas',payments:'Tuition payments',faq:'Frequently asked questions',scholarships:'Scholarships',graduate:'Graduate study',services:'Admissions services',steps:'Application steps'};
+function metadata(html,route,title,description){
+  const url=origin+route;
+  const tags='<title>'+escape(title)+' | Chimwemwe Connect</title>\n<meta name="description" content="'+escape(description)+'">\n<link rel="canonical" href="'+url+'">\n<meta property="og:type" content="website">\n<meta property="og:title" content="'+escape(title+' | Chimwemwe Connect')+'">\n<meta property="og:description" content="'+escape(description)+'">\n<meta property="og:url" content="'+url+'">\n<meta property="og:image" content="'+origin+'/assets/og-share.jpg">\n<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="'+escape(title+' | Chimwemwe Connect')+'">\n<meta name="twitter:description" content="'+escape(description)+'">\n<meta name="twitter:image" content="'+origin+'/assets/og-share.jpg">';
+  html=html.replace(/<title>[\s\S]*?<\/title>/gi,'').replace(/<meta\s+(?:name="(?:description|twitter:[^"]+)"|property="og:[^"]+")[^>]*>/gi,'').replace(/<link\s+rel="canonical"[^>]*>/gi,'');
+  return html.replace('</head>',tags+'\n</head>');
+}
+function base(html){return html.replace('<head>','<head>\n<base href="/">');}
+function rewriteLinks(html){
+  for(const [id,url] of Object.entries(legacy)) html=html.split('href="#'+id+'"').join('href="'+url+'"');
+  for(const u of universities) html=html.replace('href="/universities/'+u.id+'" data-offer-link="'+u.key+'"','href="/universities/'+u.id+'"');
+  return html;
+}
+function redirectScript(){
+  return '<script>if(location.pathname==="/"||location.pathname==="/index.html"){const routes='+JSON.stringify(legacy)+';const path=routes[location.hash.slice(1)];if(path){location.replace(path+location.search);}}</script>';
+}
+function sectionPage(home,route,id){
+  // Keep the shared application dialogs and controls available to the existing handlers.
+  const keep=route==='deadlines'?'#deadlines,.timeline':'#'+id;
+  const css='<style>main > section:not('+keep+') { display:none!important; }</style>';
+  return metadata(home.replace('</head>',css+'</head>'),'/'+route,titles[route],titles[route]+' for studying in China with Chimwemwe Connect.');
+}
+const pageStyle='<style>*{box-sizing:border-box}body{margin:0;background:#f5f4ee;color:#102c36;font:18px/1.55 system-ui,sans-serif}main,nav{max-width:820px;margin:auto;padding:20px}h1,h2{font-family:Georgia,serif;line-height:1.15}h1{font-size:clamp(32px,7vw,48px)}section,table{background:#fffefa;border:1px solid #cbd9d2;border-radius:16px;margin:18px 0;padding:18px}a{color:#176458}table{width:100%;border-collapse:separate;border-spacing:0}td,th{text-align:left;padding:8px;overflow-wrap:anywhere}button,.handoff{background:#1e695b;color:white;border:0;border-radius:24px;padding:12px 20px;font:inherit}small{overflow-wrap:anywhere}[hidden]{display:none!important}</style>';
+function shell(body,head=''){
+  return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'+pageStyle+head+'</head><body><nav><a href="/">Chimwemwe Connect</a> · <a href="/offers">University offers</a></nav><main>'+body+'</main></body></html>';
+}
+function universityPage(u){
+  const lang={en:'English',zh:'Chinese',both:'English and Chinese',unknown:'Confirm with university'}[u.teachingLanguage];
+  const phone=/^\d{8,15}$/.test(company.whatsapp)?company.whatsapp:'';
+  const awards=u.awards.length?'<ul>'+u.awards.map((a,i)=>'<li><strong>'+escape(a.name)+'</strong> · '+escape(a.coveragePct!=null?a.coveragePct+'% tuition':a.amountCny!=null?money(a.amountCny):'Value not published')+(a.coversDorm?' · dorm covered':'')+'<br>'+escape(a.conditions)+' · '+escape(range(u.tierCosts[i]))+'</li>').join('')+'</ul>':'<p>No award values published.</p>';
+  const extras=[['applicationFee','Application'],['insurance','Insurance'],['residencePermit','Residence permit'],['medicalCheck','Medical check']].map(([k,l])=>'<tr><th>'+l+'</th><td>'+money(u.extras[k])+'</td></tr>').join('');
+  const body='<h1>'+escape(u.name)+'</h1><p>'+escape(u.city)+', '+escape(u.province)+' · '+escape(u.field)+'</p>'+
+    '<section><h2>Programs</h2><p>Teaching language · '+escape(lang)+'</p><ul>'+u.programs.map(p=>'<li>'+escape(p.name)+' · '+escape(p.language)+'</li>').join('')+'</ul></section>'+
+    '<section><h2>Tuition and accommodation</h2><table><tbody><tr><th>Tuition / year</th><td>'+escape(range(u.tuition))+'</td></tr><tr><th>Room / year</th><td>'+escape(range({min:u.dorm.minAnnual,max:u.dorm.maxAnnual}))+'</td></tr><tr><th>Year 1 before awards</th><td>'+escape(range(u.year1.before))+'</td></tr><tr><th>Year 1 after awards</th><td>'+escape(range(u.year1.after))+'</td></tr></tbody></table></section>'+
+    '<section><h2>Awards and conditions</h2>'+awards+u.conditions.map(c=>'<p>'+escape(c)+'</p>').join('')+'<p>'+escape(u.notes)+'</p></section>'+
+    '<section><h2>Separately listed fees</h2><table><tbody>'+extras+'</tbody></table></section>'+
+    '<p><small>Verified '+escape(u.verifiedOn)+' · <a href="'+escape(u.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Official notice</a></small></p>'+
+    (phone?'<p><a class="handoff" href="https://wa.me/'+phone+'?text='+encodeURIComponent('Hi Chimwemwe Connect, I would like guidance on '+u.name+'.')+'" data-university-handoff="'+escape(u.id)+'" target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a></p>':'')+
+    '<p><a href="/offers">Compare university offers</a></p>';
+  return metadata(shell(body),'/universities/'+u.id,u.name+' international tuition and scholarships '+siteFacts.intake,
+    u.name+' in '+u.city+': tuition, accommodation, listed awards and application costs.');
+}
+function writeRoutes(out,rendered){
+  function write(route,html){const dir=path.join(out,route);fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,'index.html'),html);}
+  const home=base(rewriteLinks(rendered)).replace('<div class="faq-list">','<p><a href="/visa">Student visa guide →</a></p><div class="faq-list">').replace('</head>',redirectScript()+'</head>');
+  fs.writeFileSync(path.join(out,'index.html'),metadata(home,'/','University admissions in China','Explore university programs, scholarships and application planning in China.'));
+  for(const [route,id] of Object.entries(sections)) write(route,sectionPage(home,route,id));
+  for(const u of universities) write('universities/'+u.id,universityPage(u));
+  const faq=rendered.match(/<article class="faq-item"><details><summary>What is the difference between an X1 and X2 student visa\?<\/summary>[\s\S]*?<\/article>/)?.[0]||'';
+  write('visa',metadata(shell('<h1>Student visas</h1>'+faq.replace('<details>','<details open>')+'<p><a href="/faq">More questions</a></p>'),'/visa',titles.visa,'Read the site’s guidance on X1 and X2 student visas.'));
+  const payments=base(fs.readFileSync(path.join(__dirname,'../src/payments.html'),'utf8')).replace(/<p class="owner" data-payment="(\w+)"><\/p>/g,(_,key)=>'<p class="owner" data-payment="'+key+'">'+escape(company.payments[key])+'</p>');
+  write('payments',metadata(payments,'/payments',titles.payments,'Tuition payment information for Zambia and Malawi.'));
+  const share=base(fs.readFileSync(path.join(__dirname,'../src/share.html'),'utf8'));
+  write('share',metadata(share,'/share','Parent summary','A printable university shortlist summary.'));
+  const routes=['/',...Object.keys(titles).map(r=>'/'+r),...universities.map(u=>'/universities/'+u.id)];
+  fs.writeFileSync(path.join(out,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+routes.map(r=>'<url><loc>'+origin+r+'</loc></url>').join('')+'</urlset>\n');
+  fs.writeFileSync(path.join(out,'robots.txt'),'User-agent: *\nAllow: /\nSitemap: '+origin+'/sitemap.xml\n');
+}
+module.exports={writeRoutes,metadata,universityPage,legacy};

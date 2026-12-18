@@ -23,7 +23,8 @@
     card.append(list);summary.append(card);
   }
   const dates=selected.flatMap(u=>(u.batches||[]).map(d=>u.shortName+': '+d));
-  for(const text of [dates.length?'Check application windows · '+dates.join('; '):'Confirm the application window with each university.','Prepare documents for the confirmed window.','Review costs and award conditions before applying.']) {
+  const timeline=ChimwemweData.siteFacts.timeline;
+  for(const text of [timeline[0]+' · Begin preparing your application.',timeline[1]+' · Review documents and confirmed university windows.',timeline[2]+' · Check admission results.']) {
     const li=document.createElement('li');li.textContent=text;$('steps').append(li);
   }
   const phone=ChimwemweCompany.whatsapp;

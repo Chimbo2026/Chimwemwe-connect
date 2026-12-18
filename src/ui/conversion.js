@@ -16,7 +16,7 @@
     const bytes = new TextEncoder().encode(JSON.stringify(value));
     return btoa(Array.from(bytes,b=>String.fromCharCode(b)).join('')).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
   };
-  const shareUrl = state => new URL('share.html?state=' + encode(state), location.href).href;
+  const shareUrl = state => new URL('/share?state=' + encode(state), location.href).href;
   function whatsapp(state) {
     const unis = state.ids.map(id => data.find(u=>u.id===id)).filter(Boolean);
     const best = unis.map(u=>u.year1.after).filter(Boolean).sort((a,b)=>a.min-b.min)[0];
@@ -34,7 +34,7 @@
   function actions(host, allowShare) {
     const group=document.createElement('div');group.className='docs-cta-row';
     if(phone) group.append(button('Send my shortlist to a counsellor',()=>whatsapp(handoffState())));
-    if(allowShare) group.append(button('Share with my parents',()=>{track('share_parent_opened',{});location.href=shareUrl(handoffState())}));
+    if(allowShare) group.append(button('Share with my parents',()=>{location.href=shareUrl(handoffState())}));
     host.append(group);
   }
   const shortlistHost = document.querySelector('.offer-shortlist');

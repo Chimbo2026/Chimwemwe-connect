@@ -5,7 +5,7 @@ const http=require('node:http'), path=require('node:path'), assert=require('node
 const root=path.resolve(__dirname,'../dist');
 const server=http.createServer((req,res)=>{
   let file=path.join(root,decodeURIComponent(new URL(req.url,'http://localhost').pathname));
-  if (file===root || file.endsWith('/')) file=path.join(file,'index.html');
+  if (file===root || file.endsWith('/') || (existsSync(file) && require('node:fs').statSync(file).isDirectory())) file=path.join(file,'index.html');
   if (!file.startsWith(root+'/') || !existsSync(file)) {res.writeHead(404).end();return}
   res.setHeader('Content-Type',({'.html':'text/html','.js':'text/javascript','.css':'text/css'})[path.extname(file)]||'application/octet-stream');
   res.end(readFileSync(file));
@@ -37,6 +37,16 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
       assert.equal(result.rows,8);assert.ok(result.tiers>0);assert.equal(result.cards,9);
       const features=await ev(`(()=>{document.querySelector('.calc-actions button:nth-child(2)').click();document.querySelector('#eligibility-form').requestSubmit();return {four:!document.querySelector('.four-year-view').hidden,scenarios:document.querySelectorAll('.four-year-grid > div').length,review:document.querySelector('#eligibility-results').textContent.includes('needs review'),share:!!document.querySelector('#shortlist-handoff button')}})()`);
       assert.deepEqual(features,{four:true,scenarios:2,review:true,share:true});
+    }
+    for(const width of [360,414]) {
+      await send('Emulation.setDeviceMetricsOverride',{width,height:850,deviceScaleFactor:1,mobile:true});
+      for(const route of ['/majors','/offers','/universities/hangzhou-dianzi','/payments','/share','/visa']) {
+        await send('Page.navigate',{url:'http://127.0.0.1:'+server.address().port+route});
+        for(let i=0;i<120;i++){await sleep(250);if(await ev("document.readyState==='complete' && location.pathname==="+JSON.stringify(route)))break;}
+        const result=await ev("({width:innerWidth,scroll:document.documentElement.scrollWidth,title:document.title,canonical:!!document.querySelector('link[rel=canonical]')})");
+        assert.equal(result.width,width);assert.ok(result.scroll<=width+1,route+' overflows at '+width);assert.ok(result.canonical,route+' canonical');
+      }
+      console.log('Route layouts passed at '+width);
     }
     assert.deepEqual(errors,[],'Browser console errors');
   } finally {ws?.close();chrome.kill();server.close()}
