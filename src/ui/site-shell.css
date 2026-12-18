@@ -45,3 +45,7 @@ body[data-shell-page=auth] > main { margin:32px auto; }
   .shell-top > div > .shell-announcement { display:inline-flex; flex:1 1 100%; }
   .shell-top > div > span:last-child { margin-left:0; }
 }
+.testimonials { display:grid; grid-auto-columns:minmax(250px,1fr); grid-auto-flow:column; gap:16px; overflow-x:auto; padding:16px; max-width:1400px; margin:auto; }
+.testimonials figure { margin:0; padding:18px; border:1px solid #cbd9d2; border-radius:16px; background:#fffefa; }
+.testimonials img { max-width:80px; height:auto; border-radius:8px; }
+.testimonials figcaption { font-size:14px; color:#52676a; }

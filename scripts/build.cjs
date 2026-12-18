@@ -38,6 +38,7 @@ function renderIndex() {
   });
   html = html.replace('<div data-pricing></div>', '<p><a href="/pricing.html">View pricing and payment information →</a></p>');
   html = html.replace('Applicants sit the CSCA test before applying.', 'Applicants sit the <a href="/csca.html">CSCA test</a> before applying.');
+  html = html.replace('<section class="majors-section" id="offers">', '<section class="majors-section" id="offers">' + require('./testimonials.cjs').renderTestimonials());
   if (html.includes('<!-- university:')) throw Error('Unrendered university slot');
   return html;
 }
