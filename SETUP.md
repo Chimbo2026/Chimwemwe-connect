@@ -52,6 +52,14 @@ are screened before download. Other formats remain in private quarantine.
 Files larger than 100 MB need separate handling. Legacy folders are labeled
 with their original folder names until an administrator verifies the student.
 
+To make a one-time private copy of passed Firebase uploads in Supabase, run
+`node admin-tools/mirror-firebase-to-supabase.cjs` from the repository root.
+Enter the Supabase secret key at the hidden prompt. The tool verifies the
+bucket is private, copies to `firebase-mirror/`, verifies file bytes and
+preserves both originals. Previously imported Supabase files are skipped.
+Quarantined and unscreened files are excluded. New uploads require another
+run. This tool uses the local authenticated Firebase CLI installation.
+
 Before accepting real documents, configure retention and deletion procedures,
 review applicable privacy requirements, and consider App Check in addition to
 the server-side rate limits. Anonymous uploads can incur storage costs.
