@@ -12,10 +12,11 @@ const nav = [
 ];
 function navigation(path, dialogs) {
   const links=nav.map(([label,href])=>'<a href="'+href+'"'+(path===href||path===href.replace(/\.html$/,'')?' aria-current="page"':'')+'>'+label+'</a>').join('');
+  const back=['/','/index.html'].includes(path)?'':'<a class="shell-back" href="/" data-shell-back>← Back</a>';
   const apply=dialogs?'<button type="button" class="shell-apply js-apply-open">Apply</button>':'<a class="shell-apply" href="/?apply=1">Apply</a>';
   return '<header class="site-shell-header" id="site-top"><div class="shell-top"><div>'+announcementMarkup()+'<span>'+[dashboard(),parents(),'<label class="shell-currency" hidden>Currency <select id="site-currency"><option value="RMB">RMB</option><option value="USD">USD</option><option value="ZMW">ZMW</option></select></label>'].filter(Boolean).join(' · ')+'</span></div></div>'+
     '<nav class="shell-nav" aria-label="Main navigation"><a class="shell-brand" href="/"><span class="shell-mark" aria-hidden="true">中</span><span>CHIMWEMWE CONNECT<small>UNIVERSITY ADMISSIONS</small></span></a>'+
-    '<a class="shell-back" href="/" data-shell-back>← Back</a><button type="button" class="menu-button" aria-expanded="false" aria-controls="navlinks">Menu</button><div id="navlinks" class="shell-nav-links">'+links+apply+'</div></nav></header>';
+    back+'<button type="button" class="menu-button" aria-expanded="false" aria-controls="navlinks">Menu</button><div id="navlinks" class="shell-nav-links">'+links+apply+'</div></nav></header>';
 }
 function footer(dialogs) {
   const admin=dialogs?'<button type="button" class="js-admin-open">Admin sign in</button>':'<a href="/?admin=1">Admin sign in</a>';
