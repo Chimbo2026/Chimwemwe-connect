@@ -87,3 +87,26 @@ body[data-shell-page=auth] > main { margin:32px auto; }
   .site-shell-header .shell-nav{min-height:54px;padding-block:5px}
   .site-shell-header .shell-back{min-height:36px}
 }
+
+/* Match the Back and Menu controls in the shared navigation. */
+.site-shell-header .shell-nav .shell-back{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;
+  min-height:44px;padding:9px 17px;border:1.5px solid #94afa5;border-radius:999px;
+  background:#fffefa;color:#175c4f;font:700 16px/1.2 system-ui,sans-serif;
+  text-decoration:none;white-space:nowrap
+}
+.site-shell-header .shell-nav .shell-back svg{display:block;flex:none}
+.site-shell-header .shell-nav .shell-back:hover{background:#e3eee7;text-decoration:none}
+@media(max-width:1150px){
+  .shell-js .site-shell-header .shell-nav .menu-button{
+    min-height:44px;padding:9px 17px;border:1.5px solid #b0c5ba;border-radius:999px;
+    background:#fffefa;color:#102c36;font:700 16px/1.2 system-ui,sans-serif
+  }
+  .site-shell-header .shell-nav .shell-back{margin-left:auto}
+  .shell-js .site-shell-header .shell-nav .menu-button{margin-left:0}
+}
+@media(max-width:480px){
+  .site-shell-header .shell-nav .shell-back,.shell-js .site-shell-header .shell-nav .menu-button{padding:8px 11px;font-size:14px}
+  .site-shell-header .shell-nav .shell-back svg{width:16px;height:16px}
+}
+@media(max-width:360px){.site-shell-header .shell-nav .shell-mark{display:none}}

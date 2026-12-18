@@ -12,7 +12,7 @@ const nav = [
 ];
 function navigation(path, dialogs) {
   const links=nav.map(([label,href])=>'<a href="'+href+'"'+(path===href||path===href.replace(/\.html$/,'')?' aria-current="page"':'')+'>'+label+'</a>').join('');
-  const back=['/','/index.html'].includes(path)?'':'<a class="shell-back" href="/" data-shell-back>← Back</a>';
+  const back=['/','/index.html'].includes(path)?'':'<a class="shell-back" href="/" data-shell-back><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m7 7-7-7 7-7"/></svg><span>Back</span></a>';
   const apply=dialogs?'<button type="button" class="shell-apply js-apply-open">Apply</button>':'<a class="shell-apply" href="/?apply=1">Apply</a>';
   return '<header class="site-shell-header" id="site-top"><div class="shell-top"><div>'+announcementMarkup()+'<span>'+[dashboard(),parents(),'<label class="shell-currency" hidden>Currency <select id="site-currency"><option value="RMB">RMB</option><option value="USD">USD</option><option value="ZMW">ZMW</option></select></label>'].filter(Boolean).join(' · ')+'</span></div></div>'+
     '<nav class="shell-nav" aria-label="Main navigation"><a class="shell-brand" href="/"><span class="shell-mark" aria-hidden="true">中</span><span>CHIMWEMWE CONNECT<small>UNIVERSITY ADMISSIONS</small></span></a>'+
