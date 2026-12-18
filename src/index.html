@@ -1109,8 +1109,8 @@ Kind regards,
     const comparisonResults = document.getElementById('offer-compare-results');
     const CURRENCIES = {
       RMB: { symbol: '¥', rate: 1, note: 'Estimates include tuition after the listed award and accommodation where available. Application fees, insurance and other compulsory charges may be extra. Awards are conditional.' },
-      USD: { symbol: '~$', rate: ChimwemweCurrency.factors.USD, note: 'Tuition and rooms are billed in RMB. USD amounts are approximate.' },
-      ZMW: { symbol: '~K', rate: ChimwemweCurrency.factors.ZMW, note: 'ZMW amounts are estimates for planning only. Tuition and dorm fees are billed in RMB; application fees, insurance and other compulsory charges may be extra.' }
+      USD: { symbol: 'US$', rate: ChimwemweCurrency.factors.USD, note: 'Tuition and rooms are billed in RMB. USD amounts are approximate.' },
+      ZMW: { symbol: 'K', rate: ChimwemweCurrency.factors.ZMW, note: 'ZMW amounts are estimates for planning only. Tuition and dorm fees are billed in RMB; application fees, insurance and other compulsory charges may be extra.' }
     };
     function formatRange(minRmb, maxRmb, code) {
       const cfg = CURRENCIES[code] || CURRENCIES.RMB;

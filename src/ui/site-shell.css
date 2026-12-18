@@ -59,3 +59,4 @@ body[data-shell-page=auth] > main { margin:32px auto; }
 .shell-currency { display:inline-flex; align-items:center; gap:5px; }
 .shell-currency[hidden] { display:none; }
 .shell-currency select { color:#102c36; background:#fffefa; border:1px solid #b6c8bd; border-radius:6px; padding:5px; font:inherit; min-height:32px; }
+.city-pending { padding:10px 14px; border:1px dashed #9bb2a9; border-radius:10px; color:#52676a; }

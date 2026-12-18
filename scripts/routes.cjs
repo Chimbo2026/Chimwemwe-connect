@@ -9,6 +9,7 @@ const csca=require('../src/data/csca.json');
 const {renderCsca}=require('./csca.cjs');
 const {renderPrograms}=require('./programs.cjs');
 const {renderTrack}=require('./track-page.cjs');
+const {renderCity}=require('./cities.cjs');
 const origin='https://chimwemwe-connect-e9ac7.web.app';
 const sections={majors:'majors',offers:'offers',deadlines:'deadlines',checklist:'documents','living-costs':'cities',faq:'faq',
   scholarships:'scholarships',graduate:'graduate',services:'services',steps:'steps'};
@@ -70,7 +71,7 @@ function writeRoutes(out,rendered){
     const file=path.join(out,page.file);
     fs.mkdirSync(path.dirname(file),{recursive:true});
     const isPricing=page.file==='pricing.html', isCsca=page.file==='csca.html';
-    const body=page.file==='track.html'?renderTrack():isPricing?renderPricing(pricing,company):isCsca?renderCsca(csca):page.body;
+    const body=page.file.startsWith('cities/')?renderCity(path.basename(page.file,'.html')):page.file==='track.html'?renderTrack():isPricing?renderPricing(pricing,company):isCsca?renderCsca(csca):page.body;
     const head=isPricing?'<link rel="stylesheet" href="/src/ui/pricing.css">':isCsca?'<link rel="stylesheet" href="/src/ui/csca.css">':'';
     fs.writeFileSync(file,applyShell(metadata(shell('<h1>'+escape(page.title)+'</h1>'+body,head),route,page.title,page.description),route));
   }
