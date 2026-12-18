@@ -37,6 +37,10 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
       assert.equal(result.rows,8);assert.ok(result.tiers>0);assert.equal(result.cards,9);
       const features=await ev(`(()=>{document.querySelector('.calc-actions button:nth-child(2)').click();document.querySelector('#eligibility-form').requestSubmit();return {four:!document.querySelector('.four-year-view').hidden,scenarios:document.querySelectorAll('.four-year-grid > div').length,review:document.querySelector('#eligibility-results').textContent.includes('needs review'),share:!!document.querySelector('#shortlist-handoff button')}})()`);
       assert.deepEqual(features,{four:true,scenarios:2,review:true,share:true});
+      const tracking=await ev(`(()=>{const log=[];window.ChimwemweAnalyticsAdapter=(event,props)=>log.push([event,props]);window.ChimwemweTrack('shortlist_added',{universityId:'hangzhou-dianzi',email:'private@example.com'});window.ChimwemweTrack('unknown',{name:'private'});const box=document.querySelector('.compare-check');box.checked=true;box.dispatchEvent(new Event('change',{bubbles:true}));document.querySelector('#eligibility-form').requestSubmit();return log})()`);
+      assert.ok(tracking.some(([event])=>event==='eligibility_submitted'));
+      assert.ok(tracking.some(([event])=>event==='shortlist_added'));
+      assert.ok(!JSON.stringify(tracking).includes('private') && !JSON.stringify(tracking).includes('unknown'));
     }
     for(const width of [360,414]) {
       await send('Emulation.setDeviceMetricsOverride',{width,height:850,deviceScaleFactor:1,mobile:true});
