@@ -39,6 +39,19 @@ their original bucket and must be reviewed there. Verify that bucket's access
 policies separately. Review existing Firebase rules and back up records before
 deploying changes to a production project.
 
+## Migrating the old Supabase bucket
+
+From the repository root, run `node admin-tools/migrate-supabase.cjs` for an
+inventory, then `node admin-tools/migrate-supabase.cjs --execute` to copy.
+Enter the Supabase service-role or secret key at the hidden terminal prompt.
+Keep this privileged key out of chat, source control and shell history.
+The tool also requires the existing authenticated Firebase CLI installation.
+It leaves Supabase originals untouched, verifies copied bytes and skips
+duplicates on reruns. Supported files appear in the admissions dashboard and
+are screened before download. Other formats remain in private quarantine.
+Files larger than 100 MB need separate handling. Legacy folders are labeled
+with their original folder names until an administrator verifies the student.
+
 Before accepting real documents, configure retention and deletion procedures,
 review applicable privacy requirements, and consider App Check in addition to
 the server-side rate limits. Anonymous uploads can incur storage costs.

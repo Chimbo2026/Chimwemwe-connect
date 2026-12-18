@@ -25,8 +25,11 @@ async function recordNotice(event, kind, reference) {
 }
 exports.applicationNotice = onDocumentCreated('applications/{id}', event =>
   recordNotice(event, 'Application received', event.params.id));
-exports.uploadNotice = onDocumentCreated('uploads/{id}', event =>
-  recordNotice(event, 'Documents received', event.data.data().applicationRef || event.params.id));
+exports.uploadNotice = onDocumentCreated('uploads/{id}', event => {
+  const upload = event.data.data();
+  if (upload.legacyImport === true) return;
+  return recordNotice(event, 'Documents received', upload.applicationRef || event.params.id);
+});
 
 exports.statusNotice = onDocumentUpdated('tracking/{id}', async event => {
   const before = event.data.before.data(), after = event.data.after.data();
