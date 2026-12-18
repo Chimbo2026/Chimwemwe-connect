@@ -544,6 +544,7 @@
       .calc-card { padding:18px; }
     }
     @media(max-width:650px) { .price-part small { display:block; } }
+   .compare-lowest{background:#e3eee7;color:#175c4f;border-radius:8px;padding:8px;font-size:.75rem;font-weight:700}.offer-compare-card>a{display:inline-block;margin-top:12px;color:#176458}
   </style>
 </head>
 <body>
@@ -1287,13 +1288,26 @@ Kind regards,
     compareButton.addEventListener('click', () => {
       const chosen = getShortlistedRows();
       comparisonResults.replaceChildren();
-      chosen.forEach(row => {
+      const selected = chosen.map(row => ({row, university:ChimwemweData.universities.find(u=>u.key===row.dataset.id)}));
+      const minimum = u => u?.tuition?.min!=null && u?.dorm?.minAnnual!=null ? u.tuition.min+u.dorm.minAnnual : Infinity;
+      const lowest = Math.min(...selected.map(x=>minimum(x.university)));
+      const amount = n => n==null?'Not published':formatSingle(n,'RMB');
+      const costRange = (a,b) => a==null||b==null?'Not published':a===b?amount(a):amount(a)+'–'+amount(b);
+      selected.forEach(({row,university:u}) => {
         const card = document.createElement('article'); card.className = 'offer-compare-card';
         const title = document.createElement('h3'); title.textContent = row.dataset.name; card.append(title);
+        if(Number.isFinite(lowest)&&minimum(u)===lowest){
+          const badge=document.createElement('p');badge.className='compare-lowest';badge.textContent='Lowest starting tuition + room';card.append(badge);
+        }
         const list = document.createElement('dl');
-        const costDisplay = row.dataset.costText;
-        [['Scholarship', row.dataset.awardText], ['Estimated yearly total', costDisplay], ['Other fees / notes', row.dataset.feesText]].forEach(([label, value]) => { const term = document.createElement('dt'); term.textContent = label; const detail = document.createElement('dd'); detail.textContent = value; list.append(term, detail); });
-        card.append(list); comparisonResults.append(card);
+        const values=[['Tuition / year',costRange(u?.tuition?.min,u?.tuition?.max)],
+          ['Room / year',costRange(u?.dorm?.minAnnual,u?.dorm?.maxAnnual)],
+          ['Scholarship',row.dataset.awardText],['Year 1 with listed award',row.dataset.costText],
+          ['Other fees / notes',row.dataset.feesText]];
+        values.forEach(([label,value]) => { const term = document.createElement('dt'); term.textContent = label; const detail = document.createElement('dd'); detail.textContent = value; list.append(term, detail); });
+        card.append(list);
+        if(u){const a=document.createElement('a');a.href='/universities/'+u.id;a.textContent='Official sources and details →';card.append(a)}
+        comparisonResults.append(card);
       });
       comparisonDialog.showModal();
     });

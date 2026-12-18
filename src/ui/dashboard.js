@@ -35,6 +35,12 @@
     const c = context();
     const ids = [...data.suggested(degree.value, language.value), ...c.optional.filter(id => data.optional.includes(id))];
     const result = data.progress(ids, c.checked);
+    const next=ids.find(id=>!c.checked.includes(id));
+    $('dash-next-action').textContent=next?'Prepare '+data.items[next][0]+'. '+data.items[next][1]:
+      $('dash-draft-status').textContent.includes('Saved application draft')?'Resume your saved application draft.':
+      'Your selected documents are ready. Review the university requirements before applying.';
+    $('dash-next-link').href=next?'#dash-checklist':'/steps';
+    $('dash-next-link').textContent=next?'Review checklist →':'Review application steps →';
     $('dash-progress').value = result.percent;
     $('dash-progress-label').textContent = result.percent + '% ready · ' + result.count + ' of ' + result.total + ' selected items';
   }

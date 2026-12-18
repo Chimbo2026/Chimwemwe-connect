@@ -29,7 +29,7 @@ function renderHomeOverview(home) {
   const marker='<section class="journey" aria-label="Student application steps">';
   if(!home.includes(marker)) throw Error('Home overview insertion point missing');
   return home.replace(marker,overview()+marker)
-    .replace('href="/offers">Find my university','href="#university-recommendations">Find my university')
+    .replace('href="/offers">Find my university','href="/find-university">Find my university')
     .replace('</head>','<link rel="stylesheet" href="/src/ui/home-overview.css"><style>main > section:not(.hero):not(.home-overview), main > .stats {display:none!important}</style></head>');
 }
 module.exports={renderHomeOverview};

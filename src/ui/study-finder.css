@@ -1,0 +1,21 @@
+.sf-page,.sf-panel{color:#102c36}
+.sf-page{max-width:1000px;margin:auto;padding:clamp(16px,4vw,32px)}
+.sf-kicker{font:750 12px/1.4 system-ui;letter-spacing:.14em;text-transform:uppercase;color:#1e695b}
+.sf-panel,.sf-card{background:#fffefa;border:1px solid #cbd9d2;border-radius:16px;padding:18px}
+.sf-panel{margin:18px 0}
+.sf-fields,.sf-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:14px}
+.sf-fields label{display:grid;gap:6px;font:650 14px/1.4 system-ui}
+.sf-fields input,.sf-fields select{width:100%;min-width:0;padding:11px;border:1px solid #a6bcb2;border-radius:9px;background:white;color:#102c36;font:16px system-ui}
+.sf-note,.sf-card p{font:14px/1.5 system-ui;color:#52676a}
+.sf-button{display:inline-block;align-self:end;background:#1e695b;color:white;border:0;border-radius:24px;padding:11px 18px;font:650 15px system-ui;cursor:pointer}
+.sf-secondary{background:#e3eee7;color:#174b40}
+.sf-card h3{font:500 22px/1.2 Georgia,serif;margin:0 0 8px}
+.sf-card strong{display:block;margin:8px 0;color:#176458}
+.sf-link{color:#176458;font-weight:650}
+.sf-deadline h3{font-family:Georgia,serif}
+#dash-recommendations .sf-results{margin:14px 0}
+#deadline-result,#study-finder-status{font-weight:650}
+@media(max-width:600px){.sf-panel,.sf-card{padding:14px}.sf-fields .sf-button{width:100%}}
+.sf-source{background:#e3eee7;border:1px solid #cbd9d2;border-radius:14px;padding:16px;margin:20px 0;color:#102c36}
+.sf-source p{margin:5px 0;font:14px/1.5 system-ui}
+.sf-source a{color:#176458;font-weight:650}

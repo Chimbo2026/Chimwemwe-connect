@@ -78,3 +78,12 @@ body[data-shell-page=auth] > main { margin:32px auto; }
   .site-shell-header .shell-mark{width:28px;height:28px;font-size:16px}
   .site-shell-header .shell-back,.shell-js .site-shell-header .menu-button{padding-inline:9px;font-size:12px}
 }
+.shell-mobile-shortcuts{display:none}
+@media(max-width:700px){
+  .shell-mobile-shortcuts{display:flex;gap:5px;justify-content:space-around;padding:3px 8px 7px;border-top:1px solid #cbd9d2}
+  .shell-mobile-shortcuts a{display:flex;align-items:center;justify-content:center;min-height:40px;padding:4px 7px;border-radius:20px;color:#175c4f;font:650 12px/1.2 system-ui;text-decoration:none;text-align:center}
+  .shell-mobile-shortcuts a[aria-current=page],.shell-mobile-shortcuts a:hover{background:#e3eee7}
+  .shell-nav-links.open{max-height:48vh;overflow:auto;overscroll-behavior:contain}
+  .site-shell-header .shell-nav{min-height:54px;padding-block:5px}
+  .site-shell-header .shell-back{min-height:36px}
+}
