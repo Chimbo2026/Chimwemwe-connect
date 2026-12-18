@@ -43,11 +43,17 @@ function build() {
   fs.rmSync(out, {recursive:true, force:true});
   fs.mkdirSync(out, {recursive:true});
   require('./routes.cjs').writeRoutes(out,renderIndex());
-  for (const file of ['auth-action.html','connect.js','assets','src/data','src/ui']) {
+  for (const file of ['connect.js','assets','src/data','src/ui']) {
     fs.mkdirSync(path.dirname(path.join(out,file)), {recursive:true});
     fs.cpSync(path.join(root,file), path.join(out,file), {recursive:true, filter: src => !src.endsWith('google-form-header.jpg')});
   }
-  for (const page of ['share','payments']) fs.copyFileSync(path.join(root,'src',page+'.html'),path.join(out,page+'.html'));
+  const {applyShell}=require('./site-shell.cjs');
+  const auth=fs.readFileSync(path.join(root,'auth-action.html'),'utf8');
+  fs.writeFileSync(path.join(out,'auth-action.html'),applyShell(auth,'/auth-action'));
+  for (const page of ['share','payments']) {
+    const html=fs.readFileSync(path.join(root,'src',page+'.html'),'utf8');
+    fs.writeFileSync(path.join(out,page+'.html'),applyShell(html,'/'+page));
+  }
   console.log('Built dist/index.html');
 }
 if (require.main === module) build();

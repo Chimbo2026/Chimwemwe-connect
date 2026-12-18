@@ -1,6 +1,8 @@
 const fs=require('node:fs'), path=require('node:path');
 const {universities,siteFacts}=require('../src/data/universities.js');
 const company=require('../src/data/company.js');
+const {applyShell}=require('./site-shell.cjs');
+const {pages}=require('./page-paths.cjs');
 const origin='https://chimwemwe-connect-e9ac7.web.app';
 const sections={majors:'majors',offers:'offers',deadlines:'deadlines',checklist:'documents','living-costs':'cities',faq:'faq',
   scholarships:'scholarships',graduate:'graduate',services:'services',steps:'steps'};
@@ -52,18 +54,32 @@ function universityPage(u){
     u.name+' in '+u.city+': tuition, accommodation, listed awards and application costs.');
 }
 function writeRoutes(out,rendered){
-  function write(route,html){const dir=path.join(out,route);fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,'index.html'),html);}
+  function write(route,html){const dir=path.join(out,route);fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,'index.html'),applyShell(html,'/'+route));}
+  rendered=rendered.replace('<div class="city-grid">','<p><a href="/cities/hangzhou.html">Hangzhou</a> · <a href="/cities/nanjing.html">Nanjing</a></p><div class="city-grid">');
   const home=base(rewriteLinks(rendered)).replace('<div class="faq-list">','<p><a href="/visa">Student visa guide →</a></p><div class="faq-list">').replace('</head>',redirectScript()+'</head>');
-  fs.writeFileSync(path.join(out,'index.html'),metadata(home,'/','University admissions in China','Explore university programs, scholarships and application planning in China.'));
+  fs.writeFileSync(path.join(out,'index.html'),applyShell(metadata(home,'/','University admissions in China','Explore university programs, scholarships and application planning in China.'),'/'));
+  for(const page of pages) {
+    const route='/'+page.file.replace(/\.html$/,'');
+    const file=path.join(out,page.file);
+    fs.mkdirSync(path.dirname(file),{recursive:true});
+    fs.writeFileSync(file,applyShell(metadata(shell('<h1>'+escape(page.title)+'</h1>'+page.body),route,page.title,page.description),route));
+  }
   for(const [route,id] of Object.entries(sections)) write(route,sectionPage(home,route,id));
   for(const u of universities) write('universities/'+u.id,universityPage(u));
   const faq=rendered.match(/<article class="faq-item"><details><summary>What is the difference between an X1 and X2 student visa\?<\/summary>[\s\S]*?<\/article>/)?.[0]||'';
   write('visa',metadata(shell('<h1>Student visas</h1>'+faq.replace('<details>','<details open>')+'<p><a href="/faq">More questions</a></p>'),'/visa',titles.visa,'Read the site’s guidance on X1 and X2 student visas.'));
+  for(const [route,title,description] of [
+    ['student-dashboard','Student dashboard','Plan your shortlist, document preparation and application progress.'],
+    ['parents','Guide for parents','Costs, scholarships and safe payment questions for families planning study in China.']
+  ]) {
+    const file=path.join(__dirname,'../src',route+'.html');
+    if(fs.existsSync(file)) write(route,metadata(base(fs.readFileSync(file,'utf8')),'/'+route,title,description));
+  }
   const payments=base(fs.readFileSync(path.join(__dirname,'../src/payments.html'),'utf8')).replace(/<p class="owner" data-payment="(\w+)"><\/p>/g,(_,key)=>'<p class="owner" data-payment="'+key+'">'+escape(company.payments[key])+'</p>');
   write('payments',metadata(payments,'/payments',titles.payments,'Tuition payment information for Zambia and Malawi.'));
   const share=base(fs.readFileSync(path.join(__dirname,'../src/share.html'),'utf8'));
   write('share',metadata(share,'/share','Parent summary','A printable university shortlist summary.'));
-  const routes=['/',...Object.keys(titles).map(r=>'/'+r),...universities.map(u=>'/universities/'+u.id)];
+  const routes=['/',...pages.map(p=>'/'+p.file.replace(/\.html$/,'')),...Object.keys(titles).map(r=>'/'+r),...universities.map(u=>'/universities/'+u.id)];
   fs.writeFileSync(path.join(out,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+routes.map(r=>'<url><loc>'+origin+r+'</loc></url>').join('')+'</urlset>\n');
   fs.writeFileSync(path.join(out,'robots.txt'),'User-agent: *\nAllow: /\nSitemap: '+origin+'/sitemap.xml\n');
 }
