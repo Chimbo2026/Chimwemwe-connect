@@ -38,14 +38,15 @@ exports.statusNotice = onDocumentUpdated('tracking/{id}', async event => {
   const application = (await db.doc('applications/' + event.params.id).get()).data();
   await db.runTransaction(async tx => {
     const history = (await tx.get(ref)).data()?.events || [];
+    const preference = (await tx.get(db.doc('studentNotificationPreferences/' + event.params.id))).data();
     if (history.some(item => item.id === id)) return;
     const events = [...history.filter(item => item.id !== id), {
       id, status: after.status, at: after.updatedAt || Timestamp.now()
     }].sort((a, b) => a.at.toMillis() - b.at.toMillis()).slice(-30);
     tx.set(ref, { events });
-    if (emailValid(application?.email)) {
+    if (application?.type === 'student' && preference?.enabled === true && emailValid(application.email)) {
       tx.set(db.doc('notificationOutbox/' + id), {
-        to: application.email, subject: 'Chimwemwe Connect application status updated',
+        to: application.email, studentReference: event.params.id, subject: 'Chimwemwe Connect application status updated',
         text: 'Your application ' + event.params.id + ' status is now ' + after.status + '. Check your reference on Chimwemwe Connect for details.',
         state: 'queued', attempts: 0, createdAt: stamp()
       });
@@ -78,6 +79,14 @@ exports.deliverNotifications = onSchedule({ schedule: 'every 5 minutes', maxInst
       return data;
     });
     if (!claimed) continue;
+    if (claimed.studentReference || claimed.subject === 'Chimwemwe Connect application status updated') {
+      const preference = claimed.studentReference
+        ? (await db.doc('studentNotificationPreferences/' + claimed.studentReference).get()).data() : null;
+      if (preference?.enabled !== true) {
+        await entry.ref.update({ state: 'skipped' });
+        continue;
+      }
+    }
     try {
       const response = await fetch('https://api.resend.com/emails', { method: 'POST',
         headers: { Authorization: 'Bearer ' + apiKey, 'Content-Type': 'application/json', 'Idempotency-Key': entry.id },

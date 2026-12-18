@@ -21,7 +21,7 @@ for(const u of universities) legacy['offer-'+u.key]='/universities/'+u.id;
 const escape=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>n==null?'Not published':'¥'+Math.round(n).toLocaleString('en-US');
 const range=r=>!r?'Not published':r.min===r.max?money(r.min):money(r.min)+'–'+money(r.max);
-const titles={'campus-life':'Explore campus life',majors:'Bachelor’s majors',offers:'University offers and costs',deadlines:'Application deadlines',checklist:'Application checklist','living-costs':'Living costs',visa:'Student visas',payments:'Tuition payments',faq:'Frequently asked questions',scholarships:'Scholarships',graduate:'Graduate study',services:'Admissions services',steps:'Application steps',parents:'Guide for parents','student-dashboard':'Student dashboard'};
+const titles={'campus-life':'Explore campus life',majors:'Bachelor’s majors',offers:'University offers and costs',deadlines:'Application deadlines',checklist:'Application checklist','living-costs':'Living costs',visa:'Student visas',payments:'Tuition payments',faq:'Frequently asked questions',scholarships:'Scholarships',graduate:'Graduate study',services:'Admissions services',steps:'Application steps',parents:'Guide for parents','student-dashboard':'Student dashboard','student-stories':'Student stories'};
 function metadata(html,route,title,description){
   const url=origin+route;
   const tags='<title>'+escape(title)+' | Chimwemwe Connect</title>\n<meta name="description" content="'+escape(description)+'">\n<link rel="canonical" href="'+url+'">\n<meta property="og:type" content="website">\n<meta property="og:title" content="'+escape(title+' | Chimwemwe Connect')+'">\n<meta property="og:description" content="'+escape(description)+'">\n<meta property="og:url" content="'+url+'">\n<meta property="og:image" content="'+origin+'/assets/og-share.jpg">\n<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="'+escape(title+' | Chimwemwe Connect')+'">\n<meta name="twitter:description" content="'+escape(description)+'">\n<meta name="twitter:image" content="'+origin+'/assets/og-share.jpg">';
@@ -91,10 +91,16 @@ function writeRoutes(out,rendered){
   write('visa',metadata(shell('<h1>Student visas</h1>'+faq.replace('<details>','<details open>')+'<p><a href="/faq">More questions</a></p>'),'/visa',titles.visa,'Read the site’s guidance on X1 and X2 student visas.'));
   for(const [route,title,description] of [
     ['student-dashboard','Student dashboard','Plan your shortlist, document preparation and application progress.'],
+    ['student-stories','Student stories','Explore approved student experiences of studying in China.'],
     ['parents','Guide for parents','Costs, scholarships and safe payment questions for families planning study in China.']
   ]) {
     const file=path.join(__dirname,'../src',route+'.html');
-    if(fs.existsSync(file)) write(route,metadata(base(fs.readFileSync(file,'utf8')),'/'+route,title,description));
+    if(fs.existsSync(file)) {
+      let html=fs.readFileSync(file,'utf8');
+      if(route==='student-stories') html=html.replace('<!-- approved-stories -->',require('./testimonials.cjs').renderTestimonials() ||
+        '<section class="empty"><h2>Stories coming soon</h2><p>Student stories will appear here when students have given permission to publish them.</p><p>In the meantime, explore university profiles and application guidance.</p><a href="/steps">Read application steps →</a></section>');
+      write(route,metadata(base(html),'/'+route,title,description));
+    }
   }
   const payments=base(fs.readFileSync(path.join(__dirname,'../src/payments.html'),'utf8')).replace(/<p class="owner" data-payment="(\w+)"><\/p>/g,(_,key)=>'<p class="owner" data-payment="'+key+'">'+escape(company.payments[key]?.startsWith('TODO_OWNER_') ? 'Details are being confirmed. Request written instructions from the university before sending money.' : company.payments[key])+'</p>');
   write('payments',metadata(payments,'/payments',titles.payments,'Tuition payment information for Zambia and Malawi.'));

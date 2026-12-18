@@ -13,7 +13,7 @@ function exists(url) {
 function files(dir) {
   return fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?files(path.join(dir,e.name)):[path.join(dir,e.name)]).filter(f=>f.endsWith('.html'));
 }
-assert.deepEqual(nav.map(x=>x[0]),['Find university','Bachelor majors','University offers','Deadlines','Scholarships','Campus life','Cities','Services','Documents','FAQ','Pricing']);
+assert.deepEqual(nav.map(x=>x[0]),['Find university','Bachelor majors','University offers','Deadlines','Scholarships','Campus life','Cities','Services','Documents','FAQ','Pricing','Student stories']);
 for(const [,href] of nav) assert.ok(exists(href),'Missing navigation path '+href);
 for(const [hash,href] of Object.entries(legacy)) assert.ok(exists(href),'Missing legacy target '+hash+' '+href);
 for(const file of files(root)) {

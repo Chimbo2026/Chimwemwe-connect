@@ -8,7 +8,7 @@ const { GoogleAuth } = require('google-auth-library');
 
 initializeApp();
 const db = getFirestore();
-Object.assign(exports, require('./admissions'));
+Object.assign(exports, require('./admissions'), require('./student-preferences'));
 const rateKey = defineSecret('UPLOAD_RATE_KEY');
 const bucketName = 'chimwemwe-connect-e9ac7.firebasestorage.app';
 const maxBytes = 15 * 1024 * 1024;

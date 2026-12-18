@@ -129,3 +129,20 @@ Register a domain you control, add it under Firebase Hosting custom domains,
 and follow the DNS verification and routing records shown by Firebase.
 Wait for the managed TLS certificate before sharing the new address.
 Configure a verified sending domain with Resend separately for email.
+
+### Student email updates, timelines and stories
+
+Students can enable or stop status emails from the student dashboard using their
+application reference and submitted email. Only future changes are emailed.
+The existing Resend sender and Secret Manager configuration described above
+must be working for delivery. The callable also uses the existing
+`UPLOAD_RATE_KEY` secret. No email is sent during deployment.
+
+The dashboard timeline displays recorded status changes and the current status.
+Earlier changes made before history was recorded may be unavailable.
+
+To publish a student story, obtain written permission for the exact quote and
+any photo first. Add an entry to `src/data/testimonials.json` with name, country,
+university, program, intake, quote and consentOn (YYYY-MM-DD). An optional photo
+must be a local /assets/ path with permission for publication. Rebuild and deploy
+Hosting. The stories page shows a coming-soon message until approved entries exist.

@@ -10,7 +10,7 @@ const parents=()=>hasPage('parents')?'<a href="/parents">For parents</a>':'';
 const nav = [
   ['Find university','/find-university'], ['Bachelor majors','/majors'], ['University offers','/offers'], ['Deadlines','/deadlines'],
   ['Scholarships','/scholarships'], ['Campus life','/campus-life'], ['Cities','/living-costs'], ['Services','/services'],
-  ['Documents','/checklist'], ['FAQ','/faq'], ['Pricing','/pricing.html']
+  ['Documents','/checklist'], ['FAQ','/faq'], ['Pricing','/pricing.html'], ['Student stories','/student-stories']
 ];
 function navigation(path, dialogs) {
   const links=nav.map(([label,href])=>'<a href="'+href+'"'+(path===href||path===href.replace(/\.html$/,'')?' aria-current="page"':'')+'>'+label+'</a>').join('');
