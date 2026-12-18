@@ -41,7 +41,8 @@ if(announcement && announcementData){
 }
 
 // Remember the page a visitor left, including its section and scroll position.
-const pageKey = url => url.origin + url.pathname.replace(/\/$/, '') + url.search;
+// Hosting may redirect /page.html to /page and /index.html to /.
+const pageKey = url => url.origin + url.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '').replace(/\/$/, '') + url.search;
 const storageKey = 'chim-navigation-return';
 function readReturn() {
   try { return JSON.parse(sessionStorage.getItem(storageKey) || 'null'); } catch { return null; }
