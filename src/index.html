@@ -468,6 +468,30 @@
       .navlinks.open { display:flex; }
       .navlinks a, .navlinks .menu-action { padding:10px 2px; text-align:left; }
     }
+    .calc-summary .calc-actions .button { color:white!important; border-color:#ffffff80; }
+    .calc-summary .calc-actions .button[aria-pressed="true"] { background:#1e695b; }
+    .calc-mobile-total { display:none; }
+    .price-part small { display:none; }
+
+    @media(max-width:650px) {
+      .offer-price { display:inline-flex; align-items:flex-end; gap:6px; font-size:clamp(14px,3.7vw,16px); }
+      .price-part { display:grid; gap:2px; }
+      .price-part small { font:600 14px/1.2 var(--sans); color:var(--muted); }
+      .price-arrow { line-height:1.2; }
+      #offers :is(button, select, input), .menu-button { min-height:44px; }
+      button, select, input:not([type=checkbox]), textarea { min-height:44px; }
+      #offers input[type=checkbox] { appearance:none; display:grid; place-items:center; width:44px; height:44px; margin:0; flex:none; cursor:pointer; }
+      #offers input[type=checkbox]::before { content:""; display:grid; place-items:center; width:20px; height:20px; border:2px solid var(--green); border-radius:4px; background:var(--white); box-sizing:border-box; }
+      #offers input[type=checkbox]:checked::before { content:"✓"; background:var(--green); color:white; font:700 14px/1 var(--sans); }
+      #offers .offer-row-actions a, #offers .matcher-hit-actions a { display:inline-flex; align-items:center; min-height:44px; }
+      #offers .matcher-hit button { padding:8px 14px; }
+      #offers .calc-grid { gap:12px; }
+      .calc-mobile-total { display:flex; position:sticky; top:108px; z-index:3; align-items:center; justify-content:space-between; gap:8px; padding:10px 12px; border-radius:12px; background:var(--ink); color:white; box-shadow:0 2px 8px #102c3633; }
+      .calc-mobile-total span { font:650 14px/1.25 var(--sans); }
+      .calc-mobile-total strong { color:#f0b77c; font:500 20px/1.2 var(--serif); white-space:nowrap; }
+      .calc-card { padding:18px; }
+    }
+    @media(max-width:650px) { .price-part small { display:block; } }
   </style>
 </head>
 <body>
@@ -599,6 +623,7 @@
         <div class="calc-card" id="calculator">
           <div class="matcher-head"><div><div class="eyebrow">Year-1 budget estimator</div><h3>Estimate your full first-year cost.</h3></div><p>Combine tuition, dorm, estimated fees and monthly living expenses in RMB, USD or ZMW. The fee estimate includes listed charges where available. Additional charges may apply. Award tiers require confirmation.</p></div>
           <div class="calc-grid">
+            <div class="calc-mobile-total" aria-hidden="true"><span>Estimated Year-1 total</span><strong id="calc-mobile-total"></strong></div>
             <div class="calc-inputs">
               <label class="matcher-field">University
                 <select id="calc-university"></select>
@@ -1097,8 +1122,12 @@ Kind regards,
       const formatTextRange = text => text.split('–').map(n => formatSingle(Number(n.replaceAll(',', '')), code)).join('–');
       offerRows.forEach(row => {
         const price = row.querySelector('.offer-price');
-        if (code === 'RMB') price.textContent = '¥' + price.dataset.beforeText + ' → ' + (/^\d/.test(price.dataset.afterText) ? '¥' : '') + price.dataset.afterText;
-        else price.textContent = formatTextRange(price.dataset.beforeText) + ' → ' + (/^\d/.test(price.dataset.afterText) ? formatTextRange(price.dataset.afterText) : price.dataset.afterText);
+        const before = code === 'RMB' ? '¥' + price.dataset.beforeText : formatTextRange(price.dataset.beforeText);
+        const after = /^\d/.test(price.dataset.afterText)
+          ? (code === 'RMB' ? '¥' + price.dataset.afterText : formatTextRange(price.dataset.afterText))
+          : price.dataset.afterText;
+        price.querySelector('.price-before').textContent = before;
+        price.querySelector('.price-after').textContent = after;
       });
       offerCurrencyNote.textContent = (CURRENCIES[code] || CURRENCIES.RMB).note;
     }
@@ -1249,6 +1278,7 @@ Kind regards,
       const code = offerCurrency.value;
       document.getElementById('calc-summary-label').textContent = `Estimated Year-1 total (${code})`;
       document.getElementById('calc-total').textContent = formatSingle(total, code);
+      document.getElementById('calc-mobile-total').textContent = formatSingle(total, code);
       document.getElementById('calc-tuition').textContent = formatSingle(tier.tuition, code);
       document.getElementById('calc-dorm').textContent = formatSingle(tier.dorm, code);
       document.getElementById('calc-fees').textContent = formatSingle(uni.fees, code);
