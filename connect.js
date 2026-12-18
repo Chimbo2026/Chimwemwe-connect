@@ -70,12 +70,13 @@ window.__recordChimwemweUpload = async (uploadId, details, paths) => {
 
 const $ = id => document.getElementById(id);
 const statuses = ['Received', 'In review', 'Documents needed', 'Submitted to university', 'Decision received', 'Closed'];
+const MILESTONES = ['Received', 'In review', 'Documents needed', 'Submitted to university', 'Decision received'];
 const trackingDialog = $('tracking-dialog');
 const adminDialog = $('admin-dialog');
 document.querySelectorAll('.js-track-open').forEach(button => button.addEventListener('click', () => {
   if (button.dataset.reference) {
     $('tracking-reference').value = button.dataset.reference;
-    $('tracking-result').textContent = '';
+    $('tracking-result').replaceChildren();
   }
   trackingDialog.showModal();
 }));
@@ -87,23 +88,44 @@ $('tracking-form').addEventListener('submit', async event => {
   event.preventDefault();
   const output = $('tracking-result');
   const id = $('tracking-reference').value.trim();
-  output.textContent = 'Looking up your application…';
-  if (!/^[A-Za-z0-9]{20}$/.test(id)) { output.textContent = 'Enter the 20 character reference from your submission.'; return; }
+  output.replaceChildren(element('p', 'Looking up your application…'));
+  if (!/^[A-Za-z0-9]{20}$/.test(id)) {
+    output.replaceChildren(element('p', 'Enter the 20-character reference from your submission.'));
+    return;
+  }
   try {
     const result = await getDoc(doc(db, 'tracking', id));
-    output.textContent = result.exists() ? `Application status: ${result.data().status}` : 'Reference not found. Check your reference and try again.';
-    if (result.exists()) {
-      try {
-        const history = await getDoc(doc(db, 'statusHistory', id));
-        const events = history.data()?.events || [];
-        if (events.length) {
-          const list = element('ul');
-          for (const event of events) list.append(element('li', event.status + ' · ' + event.at.toDate().toLocaleString()));
-          output.append(element('p', 'Status history'), list);
-        }
-      } catch { /* Current status remains available if history cannot load. */ }
+    if (!result.exists()) {
+      output.replaceChildren(element('p', 'Reference not found. Check your 20-character reference and try again.'));
+      return;
     }
-  } catch { output.textContent = 'Tracking is unavailable. Please try again later.'; }
+    const currentStatus = result.data().status || 'Received';
+    const card = element('div', '', 'track-card');
+    card.append(element('p', `Current status: ${currentStatus}`, 'track-status-head'));
+    const stepsList = element('ol', '', 'track-milestones');
+    stepsList.setAttribute('aria-label', 'Application milestones');
+    const activeIndex = currentStatus === 'Closed' ? MILESTONES.length : MILESTONES.indexOf(currentStatus);
+    MILESTONES.forEach((step, idx) => {
+      const li = element('li', step, 'track-step');
+      if (activeIndex >= 0 && idx < activeIndex) li.classList.add('done');
+      else if (idx === activeIndex) {
+        li.classList.add('current');
+        li.setAttribute('aria-current', 'step');
+      }
+      stepsList.append(li);
+    });
+    card.append(stepsList);
+    output.replaceChildren(card);
+    try {
+      const history = await getDoc(doc(db, 'statusHistory', id));
+      const events = history.data()?.events || [];
+      if (events.length) {
+        const list = element('ul', '', 'track-history-list');
+        for (const item of events) list.append(element('li', item.status + ' · ' + item.at.toDate().toLocaleString()));
+        card.append(element('p', 'Status history', 'track-history-title'), list);
+      }
+    } catch { /* Current status remains available if history cannot load. */ }
+  } catch { output.replaceChildren(element('p', 'Tracking is unavailable. Please try again later.')); }
 });
 
 function clearAdmin() {

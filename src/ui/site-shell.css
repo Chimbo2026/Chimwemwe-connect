@@ -60,3 +60,7 @@ body[data-shell-page=auth] > main { margin:32px auto; }
 .shell-currency[hidden] { display:none; }
 .shell-currency select { color:#102c36; background:#fffefa; border:1px solid #b6c8bd; border-radius:6px; padding:5px; font:inherit; min-height:32px; }
 .city-pending { padding:10px 14px; border:1px dashed #9bb2a9; border-radius:10px; color:#52676a; }
+
+.guide-section { background:#f1f6f1; border-block:1px solid #cbd9d2; padding:24px 0; }
+.guide-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr)); gap:16px; }
+.guide-card { background:#fffefa; border:1px solid #cbd9d2; border-radius:16px; padding:18px; }

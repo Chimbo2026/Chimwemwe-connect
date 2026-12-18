@@ -50,6 +50,7 @@ function build() {
     fs.mkdirSync(path.dirname(path.join(out,file)), {recursive:true});
     fs.cpSync(path.join(root,file), path.join(out,file), {recursive:true, filter: src => !src.endsWith('google-form-header.jpg')});
   }
+  if(fs.existsSync(path.join(root,'404.html'))) fs.writeFileSync(path.join(out,'404.html'),require('./site-shell.cjs').applyShell(fs.readFileSync(path.join(root,'404.html'),'utf8'),'/404'));
   const {applyShell}=require('./site-shell.cjs');
   const auth=fs.readFileSync(path.join(root,'auth-action.html'),'utf8');
   fs.writeFileSync(path.join(out,'auth-action.html'),applyShell(auth,'/auth-action'));
