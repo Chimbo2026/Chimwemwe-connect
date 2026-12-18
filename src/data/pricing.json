@@ -1,0 +1,78 @@
+{
+  "model": "TODO_OWNER_PRICING_MODEL",
+  "modelSource": {
+    "sourceUrl": "TODO_OWNER_PRICING_MODEL_SOURCE_URL",
+    "verifiedOn": "TODO_OWNER_PRICING_MODEL_VERIFIED_ON"
+  },
+  "flat": {
+    "amountCny": {
+      "value": "TODO_OWNER_PRICING_FLAT_AMOUNT_CNY",
+      "sourceUrl": "TODO_OWNER_PRICING_FLAT_AMOUNT_CNY_SOURCE_URL",
+      "verifiedOn": "TODO_OWNER_PRICING_FLAT_AMOUNT_CNY_VERIFIED_ON"
+    },
+    "includes": {
+      "value": "TODO_OWNER_PRICING_FLAT_INCLUDES",
+      "sourceUrl": "TODO_OWNER_PRICING_FLAT_INCLUDES_SOURCE_URL",
+      "verifiedOn": "TODO_OWNER_PRICING_FLAT_INCLUDES_VERIFIED_ON"
+    }
+  },
+  "tiered": {
+    "tiers": {
+      "value": "TODO_OWNER_PRICING_TIERS",
+      "sourceUrl": "TODO_OWNER_PRICING_TIERS_SOURCE_URL",
+      "verifiedOn": "TODO_OWNER_PRICING_TIERS_VERIFIED_ON"
+    }
+  },
+  "onAdmission": {
+    "freeUntil": {
+      "value": "TODO_OWNER_PRICING_FREE_UNTIL",
+      "sourceUrl": "TODO_OWNER_PRICING_FREE_UNTIL_SOURCE_URL",
+      "verifiedOn": "TODO_OWNER_PRICING_FREE_UNTIL_VERIFIED_ON"
+    },
+    "feeCny": {
+      "value": "TODO_OWNER_PRICING_ADMISSION_FEE_CNY",
+      "sourceUrl": "TODO_OWNER_PRICING_ADMISSION_FEE_CNY_SOURCE_URL",
+      "verifiedOn": "TODO_OWNER_PRICING_ADMISSION_FEE_CNY_VERIFIED_ON"
+    },
+    "refundPolicy": {
+      "value": "TODO_OWNER_PRICING_ADMISSION_REFUND_POLICY",
+      "sourceUrl": "TODO_OWNER_PRICING_ADMISSION_REFUND_POLICY_SOURCE_URL",
+      "verifiedOn": "TODO_OWNER_PRICING_ADMISSION_REFUND_POLICY_VERIFIED_ON"
+    },
+    "includes": {
+      "value": "TODO_OWNER_PRICING_ADMISSION_INCLUDES",
+      "sourceUrl": "TODO_OWNER_PRICING_ADMISSION_INCLUDES_SOURCE_URL",
+      "verifiedOn": "TODO_OWNER_PRICING_ADMISSION_INCLUDES_VERIFIED_ON"
+    }
+  },
+  "serviceScope": {
+    "value": "TODO_OWNER_PRICING_SERVICE_SCOPE",
+    "sourceUrl": "TODO_OWNER_PRICING_SERVICE_SCOPE_SOURCE_URL",
+    "verifiedOn": "TODO_OWNER_PRICING_SERVICE_SCOPE_VERIFIED_ON"
+  },
+  "paymentTiming": {
+    "value": "TODO_OWNER_PRICING_PAYMENT_TIMING",
+    "sourceUrl": "TODO_OWNER_PRICING_PAYMENT_TIMING_SOURCE_URL",
+    "verifiedOn": "TODO_OWNER_PRICING_PAYMENT_TIMING_VERIFIED_ON"
+  },
+  "excluded": {
+    "value": "TODO_OWNER_PRICING_EXCLUDED",
+    "sourceUrl": "TODO_OWNER_PRICING_EXCLUDED_SOURCE_URL",
+    "verifiedOn": "TODO_OWNER_PRICING_EXCLUDED_VERIFIED_ON"
+  },
+  "refundPolicy": {
+    "value": "TODO_OWNER_PRICING_REFUND_POLICY",
+    "sourceUrl": "TODO_OWNER_PRICING_REFUND_POLICY_SOURCE_URL",
+    "verifiedOn": "TODO_OWNER_PRICING_REFUND_POLICY_VERIFIED_ON"
+  },
+  "paymentZambia": {
+    "value": "TODO_OWNER_PRICING_PAYMENT_ZAMBIA",
+    "sourceUrl": "TODO_OWNER_PRICING_PAYMENT_ZAMBIA_SOURCE_URL",
+    "verifiedOn": "TODO_OWNER_PRICING_PAYMENT_ZAMBIA_VERIFIED_ON"
+  },
+  "paymentMalawi": {
+    "value": "TODO_OWNER_PRICING_PAYMENT_MALAWI",
+    "sourceUrl": "TODO_OWNER_PRICING_PAYMENT_MALAWI_SOURCE_URL",
+    "verifiedOn": "TODO_OWNER_PRICING_PAYMENT_MALAWI_VERIFIED_ON"
+  }
+}

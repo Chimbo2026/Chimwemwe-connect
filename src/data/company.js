@@ -9,9 +9,7 @@ const CHIMWEMWE_COMPANY = {
   whatsapp: 'TODO_OWNER_WHATSAPP_NUMBER',
   email: 'TODO_OWNER_EMAIL',
   whoWeAre: 'TODO_OWNER_WHO_WE_ARE',
-  // type: 'flat' with amount, 'tiered' with bands [{label, amount}],
-  // or 'on-admission'. Leave unconfigured until the owner confirms terms.
-  pricing: { type: 'TODO_OWNER_PRICING_TYPE', amount: 'TODO_OWNER_PRICING_AMOUNT', bands: 'TODO_OWNER_PRICING_BANDS' },
+  // Pricing is maintained in src/data/pricing.json.
   payments: {
     zambia: 'TODO_OWNER_PAYMENTS_ZAMBIA',
     malawi: 'TODO_OWNER_PAYMENTS_MALAWI',

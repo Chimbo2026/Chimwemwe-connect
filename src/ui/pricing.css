@@ -1,0 +1,14 @@
+/* Pricing details remain readable in print and without JavaScript. */
+.pricing-page { display:grid; gap:16px; margin:20px 0 32px; }
+.pricing-page section { margin:0; padding:20px; }
+.pricing-page h2 { margin:0 0 10px; font-size:clamp(24px,5vw,32px); }
+.pricing-page h3 { margin:16px 0 4px; }
+.pricing-page p { margin:8px 0; }
+.pricing-page li { margin:5px 0; }
+.pricing-pending { color:#52676a; }
+.pricing-request { padding:16px; border:1px solid #b6c8bd; border-radius:12px; background:#e6efe7; }
+.pricing-contact { display:inline-flex; align-items:center; justify-content:center; min-height:44px; margin-top:10px; padding:8px 16px; border-radius:24px; background:#1e695b; color:white!important; text-decoration:none; font-weight:650; }
+.pricing-fee { font:600 28px/1.2 Georgia,serif; }
+.pricing-source { display:block; color:#52676a; font-size:14px; }
+.pricing-tiers { padding-left:20px; }
+@media(max-width:650px) { .pricing-page section { padding:16px; } }

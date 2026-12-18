@@ -3,6 +3,8 @@ const {universities,siteFacts}=require('../src/data/universities.js');
 const company=require('../src/data/company.js');
 const {applyShell}=require('./site-shell.cjs');
 const {pages}=require('./page-paths.cjs');
+const pricing=require('../src/data/pricing.json');
+const {renderPricing}=require('./pricing.cjs');
 const origin='https://chimwemwe-connect-e9ac7.web.app';
 const sections={majors:'majors',offers:'offers',deadlines:'deadlines',checklist:'documents','living-costs':'cities',faq:'faq',
   scholarships:'scholarships',graduate:'graduate',services:'services',steps:'steps'};
@@ -62,7 +64,10 @@ function writeRoutes(out,rendered){
     const route='/'+page.file.replace(/\.html$/,'');
     const file=path.join(out,page.file);
     fs.mkdirSync(path.dirname(file),{recursive:true});
-    fs.writeFileSync(file,applyShell(metadata(shell('<h1>'+escape(page.title)+'</h1>'+page.body),route,page.title,page.description),route));
+    const isPricing=page.file==='pricing.html';
+    const body=isPricing?renderPricing(pricing,company):page.body;
+    const head=isPricing?'<link rel="stylesheet" href="/src/ui/pricing.css">':'';
+    fs.writeFileSync(file,applyShell(metadata(shell('<h1>'+escape(page.title)+'</h1>'+body,head),route,page.title,page.description),route));
   }
   for(const [route,id] of Object.entries(sections)) write(route,sectionPage(home,route,id));
   for(const u of universities) write('universities/'+u.id,universityPage(u));

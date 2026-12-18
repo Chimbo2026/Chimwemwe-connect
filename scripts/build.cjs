@@ -36,6 +36,7 @@ function renderIndex() {
     if (value == null) throw Error('Missing site value ' + key);
     return escapeHtml(fmt ? Number(value).toLocaleString('en-US') : value);
   });
+  html = html.replace('<div data-pricing></div>', '<p><a href="/pricing.html">View pricing and payment information →</a></p>');
   if (html.includes('<!-- university:')) throw Error('Unrendered university slot');
   return html;
 }
