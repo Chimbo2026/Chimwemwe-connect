@@ -49,3 +49,7 @@ body[data-shell-page=auth] > main { margin:32px auto; }
 .testimonials figure { margin:0; padding:18px; border:1px solid #cbd9d2; border-radius:16px; background:#fffefa; }
 .testimonials img { max-width:80px; height:auto; border-radius:8px; }
 .testimonials figcaption { font-size:14px; color:#52676a; }
+.program-list { padding:0; list-style:none; display:grid; gap:12px; }
+.program-list li { padding:12px; border:1px solid #cbd9d2; border-radius:12px; scroll-margin-top:120px; }
+.program-list li p { margin:6px 0; }
+.program-selected,.program-list li:target { outline:3px solid #1e695b; background:#e4f1e9; }

@@ -20,6 +20,14 @@
     for(const [key,label] of [['applicationFee','Application'],['insurance','Insurance'],['residencePermit','Residence permit'],['medicalCheck','Medical check']]) {
       const li=document.createElement('li');li.textContent=label+': '+money(u.extras[key]);list.append(li);
     }
+    if(typeof state.program==='string'){
+      const normalize=s=>s.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+      const program=u.programs.find(p=>{
+        const duplicate=u.programs.filter(x=>normalize(x.name)===normalize(p.name)).length>1;
+        return normalize(p.name+(duplicate?'-'+p.language:''))===state.program;
+      });
+      if(program){const p=document.createElement('p');p.textContent='Program · '+program.name;card.append(p);}
+    }
     card.append(list);summary.append(card);
   }
   const dates=selected.flatMap(u=>(u.batches||[]).map(d=>u.shortName+': '+d));

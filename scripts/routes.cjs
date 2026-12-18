@@ -7,6 +7,7 @@ const pricing=require('../src/data/pricing.json');
 const {renderPricing}=require('./pricing.cjs');
 const csca=require('../src/data/csca.json');
 const {renderCsca}=require('./csca.cjs');
+const {renderPrograms}=require('./programs.cjs');
 const origin='https://chimwemwe-connect-e9ac7.web.app';
 const sections={majors:'majors',offers:'offers',deadlines:'deadlines',checklist:'documents','living-costs':'cities',faq:'faq',
   scholarships:'scholarships',graduate:'graduate',services:'services',steps:'steps'};
@@ -47,14 +48,14 @@ function universityPage(u){
   const awards=u.awards.length?'<ul>'+u.awards.map((a,i)=>'<li><strong>'+escape(a.name)+'</strong> · '+escape(a.coveragePct!=null?a.coveragePct+'% tuition':a.amountCny!=null?money(a.amountCny):'Value not published')+(a.coversDorm?' · dorm covered':'')+'<br>'+escape(a.conditions)+' · '+escape(range(u.tierCosts[i]))+'</li>').join('')+'</ul>':'<p>No award values published.</p>';
   const extras=[['applicationFee','Application'],['insurance','Insurance'],['residencePermit','Residence permit'],['medicalCheck','Medical check']].map(([k,l])=>'<tr><th>'+l+'</th><td>'+money(u.extras[k])+'</td></tr>').join('');
   const body='<div data-university-page="'+escape(u.id)+'"><h1>'+escape(u.name)+'</h1><p>'+escape(u.city)+', '+escape(u.province)+' · '+escape(u.field)+'</p>'+
-    '<section><h2>Programs</h2><p>Teaching language · '+escape(lang)+'</p><ul>'+u.programs.map(p=>'<li>'+escape(p.name)+' · '+escape(p.language)+'</li>').join('')+'</ul></section>'+
+    '<section><h2>Programs</h2><p>Teaching language · '+escape(lang)+'</p>'+renderPrograms(u)+'</section>' +
     '<section><h2>Tuition and accommodation</h2><table><tbody><tr><th>Tuition / year</th><td>'+escape(range(u.tuition))+'</td></tr><tr><th>Room / year</th><td>'+escape(range({min:u.dorm.minAnnual,max:u.dorm.maxAnnual}))+'</td></tr><tr><th>Year 1 before awards</th><td>'+escape(range(u.year1.before))+'</td></tr><tr><th>Year 1 after awards</th><td>'+escape(range(u.year1.after))+'</td></tr></tbody></table></section>'+
     '<section><h2>Awards and conditions</h2>'+awards+u.conditions.map(c=>'<p>'+escape(c)+'</p>').join('')+'<p>'+escape(u.notes)+'</p></section>'+
     '<section><h2>Separately listed fees</h2><table><tbody>'+extras+'</tbody></table></section>'+
     '<p><small>Verified '+escape(u.verifiedOn)+' · <a href="'+escape(u.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Official notice</a></small></p>'+
     (phone?'<p><a class="handoff" href="https://wa.me/'+phone+'?text='+encodeURIComponent('Hi Chimwemwe Connect, I would like guidance on '+u.name+'.')+'" data-university-handoff="'+escape(u.id)+'" target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a></p>':'')+
     (u.key==='seu'?'<p><a href="/csca.html">CSCA guidance</a></p>':'')+
-    '<p><a href="/offers">Compare university offers</a></p></div><script src="/src/data/universities.js"></script><script src="/src/ui/track.js"></script>';
+    '<p><a href="/offers">Compare university offers</a></p></div><script src="/src/ui/programs.js"></script><script src="/src/data/universities.js"></script><script src="/src/ui/track.js"></script>';
   return metadata(shell(body),'/universities/'+u.id,u.name+' international tuition and scholarships '+siteFacts.intake,
     u.name+' in '+u.city+': tuition, accommodation, listed awards and application costs.');
 }
