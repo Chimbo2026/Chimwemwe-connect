@@ -14,6 +14,10 @@ for (const u of universities) {
     assert.ok(photo.creator && photo.license && photo.licenseUrl.startsWith('https://'));
   }
   const html = renderGallery(u);
+  assert.equal((html.match(/id="gallery-title"/g) || []).length, 1);
+  assert.ok(html.indexOf('gallery-heading') < html.indexOf('gallery-grid'));
+  assert.ok(html.indexOf('gallery-grid') < html.indexOf('gallery-lower'));
+  assert.ok(html.includes('gallery-cta') && !html.includes('gallery-cta-card'));
   assert.ok(html.includes('Photo credits and licenses') && html.includes('Campus photo viewer'));
   assert.equal((html.match(/data-gallery-thumb=/g) || []).length, photos.length);
   const builtPath = path.join(__dirname, '..', 'dist', 'universities', u.id, 'index.html');

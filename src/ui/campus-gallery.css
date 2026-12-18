@@ -4,7 +4,7 @@ main:has([data-university-page]){max-width:1120px}
 .university-crumb a{text-decoration:none;font-weight:600}
 .university-crumb a:hover{text-decoration:underline}
 .university-sub{margin:0 0 20px;color:#52676a;font-size:1.05rem}
-.campus-gallery{position:relative;padding:0!important;margin:0 0 28px!important;background:transparent!important;border:0!important;border-radius:0!important}
+.campus-gallery{position:relative;margin:0 0 28px!important}
 .gallery-grid{position:relative;display:grid;grid-template-columns:1.65fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:12px;height:440px}
 .gallery-preview{display:block;min-height:0;overflow:hidden;border-radius:16px;background:#e3eee7}
 .gallery-main{grid-row:span 2}
@@ -27,8 +27,6 @@ main:has([data-university-page]){max-width:1120px}
 .gallery-credits{font-size:.8rem;color:#52676a;margin-top:6px}
 .gallery-credits summary{cursor:pointer}
 .gallery-credits li{margin:5px 0;overflow-wrap:anywhere}
-.gallery-cta-card{padding:22px 24px;border:1px solid #d5dfd9;border-radius:18px;background:#fffefa;box-shadow:0 8px 24px rgba(16,44,54,.05)}
-.gallery-cta-card h3{margin:0 0 16px;font:600 1.45rem/1.18 Georgia,serif;color:#102c36}
 .gallery-cta-stack{display:grid;gap:10px}
 .gallery-cta-outline,.gallery-cta-solid{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:46px;padding:11px 18px;border-radius:12px;font:650 15px/1.2 system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:background .15s,border-color .15s}
 .gallery-cta-outline{border:1.5px solid #9ab4aa;background:#fffefa;color:#102c36}
@@ -53,4 +51,14 @@ main:has([data-university-page]){max-width:1120px}
   .gallery-lower{grid-template-columns:1fr}
   .gallery-thumb{flex-basis:100px}
   .gallery-thumb img{height:64px}
+}
+/* The photo grid, thumbnails and actions share one card. */
+.campus-gallery{padding:clamp(14px,2.2vw,24px)!important;background:#fffefa!important;border:1px solid #cbd9d2!important;border-radius:22px!important;box-shadow:0 8px 26px rgba(16,44,54,.05)}
+.campus-gallery>.gallery-heading{margin:0 0 16px}
+.gallery-lower{margin-top:16px;padding-top:14px;border-top:1px solid #dce5df;align-items:center}
+.gallery-cta{min-width:0;border-left:1px solid #dce5df;padding:4px 0 4px 24px}
+.gallery-cta h3{margin:0 0 12px;font:600 1.3rem/1.18 Georgia,serif;color:#102c36}
+@media(max-width:860px){
+  .gallery-cta{border-left:0;border-top:1px solid #dce5df;padding:14px 0 0}
+  .gallery-lower{gap:10px}
 }
