@@ -178,6 +178,30 @@
     .matcher-hit button:hover { background:#eff7f2; border-color:var(--green); }
     .matcher-empty { grid-column:1/-1; padding:16px; border:1px dashed #b6c8bd; border-radius:12px; text-align:center; color:var(--muted); font-size:.82rem; }
     .cities-section { background:var(--paper); }
+    .campus-section { background:#fbfaf6; border-top:1px solid var(--line); }
+    .campus-controls { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:22px; padding:14px 16px; border:1px solid var(--line); border-radius:16px; background:var(--white); }
+    .campus-tabs { display:flex; flex-wrap:wrap; gap:8px; }
+    .campus-tab { min-height:40px; padding:8px 15px; border:1px solid #c6dbcd; border-radius:999px; background:white; color:var(--ink); font:700 .78rem var(--sans); cursor:pointer; transition:background .15s, color .15s, border-color .15s; }
+    .campus-tab:hover { background:#eff7f2; border-color:var(--green); }
+    .campus-tab[aria-pressed="true"] { background:var(--green); border-color:var(--green); color:white; }
+    .campus-filter-right { display:flex; flex-wrap:wrap; align-items:center; gap:12px; }
+    .campus-filter-right select { min-height:40px; padding:8px 12px; border:1px solid var(--line); border-radius:10px; background:white; color:var(--ink); font:500 .8rem var(--sans); }
+    .campus-count { color:var(--green); font-size:.76rem; font-weight:750; white-space:nowrap; }
+    .campus-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+    .campus-card { margin:0; border:1px solid var(--line); border-radius:18px; background:var(--white); overflow:hidden; display:flex; flex-direction:column; transition:transform .18s, box-shadow .18s; }
+    .campus-card:hover { transform:translateY(-2px); box-shadow:0 12px 30px #102c3614; }
+    .campus-photo-btn { display:block; width:100%; padding:0; border:0; background:#e7eee7; cursor:pointer; aspect-ratio:4/3; overflow:hidden; }
+    .campus-photo-btn img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .3s; }
+    .campus-card:hover .campus-photo-btn img { transform:scale(1.03); }
+    .campus-meta { padding:14px 16px 15px; display:flex; flex-direction:column; gap:4px; flex:1; }
+    .campus-badge { width:fit-content; padding:3px 9px; border-radius:999px; background:#e6f2ec; color:var(--green); font-size:.65rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; }
+    .campus-meta strong { font:500 1.05rem/1.22 var(--serif); color:var(--ink); margin-top:4px; }
+    .campus-meta span { color:var(--muted); font-size:.8rem; }
+    .campus-credit { margin-top:auto; padding-top:8px; font-size:.69rem; color:#6b7d82; }
+    .campus-credit a { color:#4a6b65; text-underline-offset:2px; }
+    .lightbox-img { width:100%; max-height:68dvh; object-fit:contain; border-radius:14px; background:#0e232b; display:block; }
+    .lightbox-caption { margin:14px 0 0; font-size:.86rem; color:var(--muted); }
+    .lightbox-caption strong { color:var(--ink); }
     .city-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
     .city-card { padding:28px; border:1px solid var(--line); border-radius:20px; background:var(--white); }
     .city-tag { display:inline-block; padding:5px 11px; border-radius:999px; background:#e6f2ec; color:var(--green); font-size:.68rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
@@ -376,7 +400,7 @@
     footer a:hover { text-decoration:underline; }
     .footer-links { display:flex; flex-wrap:wrap; gap:16px; }
     @media(max-width:900px) {
-      .service-grid, .matcher-results { grid-template-columns:1fr 1fr; }
+      .service-grid, .matcher-results, .campus-grid { grid-template-columns:1fr 1fr; }
     }
     @media(max-width:850px) {
       .navlinks { gap:14px; }
@@ -419,7 +443,7 @@
       .section-head p { margin-top:15px; }
       .deadline-main { min-height:255px; padding:25px; }
       .deadline-main h3 { font-size:2.2rem; }
-      .scholarship-grid,.offer-grid,.offer-compare-grid,.city-grid,.packages-grid,.matcher-controls,.matcher-results,.calc-grid,.calc-inputs,.grad-grid { grid-template-columns:1fr; }
+      .scholarship-grid,.offer-grid,.offer-compare-grid,.city-grid,.packages-grid,.matcher-controls,.matcher-results,.calc-grid,.calc-inputs,.grad-grid,.campus-grid { grid-template-columns:1fr; }
       .matcher-head { display:block; }
       .matcher-head p { margin-top:8px; }
       .city-costs { grid-template-columns:1fr; }
@@ -839,6 +863,47 @@ Kind regards,
         <p class="fineprint" style="color:#b9ccca;margin-top:22px">Graduate programs typically carry an application fee (often around RMB {{site.typicalApplicationFee}}). Check the exact fee and payment instructions with your university.</p>
       </div>
     </section>
+    <section class="campus-section" id="campuses">
+      <div class="wrap">
+        <div class="section-head"><div><div class="eyebrow">Campus gallery</div><h2>See the campuses, dorms &amp; sports grounds.</h2></div><p>Real photos across all 9 featured universities in Hangzhou and Nanjing—explore libraries, student dormitories, stadiums and campus grounds. Tap any photo to enlarge.</p></div>
+        <div class="campus-controls">
+          <div class="campus-tabs" role="group" aria-label="Filter campus photos by area">
+            <button class="campus-tab" type="button" data-campus-cat="all" aria-pressed="true">All photos</button>
+            <button class="campus-tab" type="button" data-campus-cat="campus" aria-pressed="false">Campus &amp; Libraries</button>
+            <button class="campus-tab" type="button" data-campus-cat="dorms" aria-pressed="false">Student Dorms</button>
+            <button class="campus-tab" type="button" data-campus-cat="sports" aria-pressed="false">Sports Grounds</button>
+          </div>
+          <div class="campus-filter-right">
+            <label class="visually-hidden" for="campus-uni-filter">Filter photos by university</label>
+            <select id="campus-uni-filter">
+              <option value="all">All 9 universities</option>
+              <option value="hdu">Hangzhou Dianzi University</option>
+              <option value="hzcu">Hangzhou City University</option>
+              <option value="zjsu">Zhejiang Gongshang University</option>
+              <option value="zstu">Zhejiang Sci-Tech University</option>
+              <option value="hznu">Hangzhou Normal University</option>
+              <option value="zafu">Zhejiang A&amp;F University</option>
+              <option value="cuz">Communication University of Zhejiang</option>
+              <option value="seu">Southeast University</option>
+              <option value="hhu">Hohai University</option>
+            </select>
+            <span class="campus-count" id="campus-count" aria-live="polite">17 photos</span>
+          </div>
+        </div>
+        <div class="campus-grid" id="campus-grid"></div>
+        <p class="fineprint">All campus photos are sourced from Wikimedia Commons under Creative Commons / CC0 licenses. Photographer credits and license links appear on each photo.</p>
+      </div>
+    </section>
+    <dialog class="offer-compare-dialog" id="lightbox-dialog" closedby="any" aria-labelledby="lightbox-title">
+      <div class="offer-compare-shell">
+        <div class="offer-compare-top">
+          <div><h2 id="lightbox-title">Campus photo</h2><p id="lightbox-sub"></p></div>
+          <button class="offer-compare-close" type="button" data-close-dialog="lightbox-dialog" aria-label="Close photo preview">×</button>
+        </div>
+        <img class="lightbox-img" id="lightbox-img" src="" alt="">
+        <p class="lightbox-caption" id="lightbox-credit"></p>
+      </div>
+    </dialog>
     <section class="cities-section" id="cities">
       <div class="wrap">
         <div class="section-head"><div><div class="eyebrow">Student life &amp; budget</div><h2>What it costs to live in our featured cities.</h2></div><p>Plan beyond tuition and dorm fees. Campus canteens, student metro passes and shared dorms keep day-to-day costs very manageable.</p></div>
@@ -1325,6 +1390,109 @@ Kind regards,
     calcUni.addEventListener('change', syncCalcTiers);
     [calcTier, calcLiving, calcMonths, offerCurrency].forEach(el => el.addEventListener('change', updateCalculator));
     syncCalcTiers();
+
+    const CAMPUS_PHOTOS = [
+      { uni: 'hdu', uniName: 'Hangzhou Dianzi University', label: 'Library & Xiasha Campus', category: 'campus', file: '/assets/campuses/hdu-library.jpg', artist: '古子中人', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0', page: 'https://commons.wikimedia.org/wiki/File:%E6%9D%AD%E7%94%B5%E4%B8%8B%E6%B2%99%E5%9B%BE%E4%B9%A6%E9%A6%86.jpg' },
+      { uni: 'hdu', uniName: 'Hangzhou Dianzi University', label: 'Sports Gymnasium', category: 'sports', file: '/assets/campuses/hdu-gym.jpg', artist: 'Yumeto', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0', page: 'https://commons.wikimedia.org/wiki/File:20261129_Hangzhou_Dianzi_Keji_Daxue_Tiyuguan.jpg' },
+      { uni: 'hzcu', uniName: 'Hangzhou City University', label: 'Campus Library', category: 'campus', file: '/assets/campuses/hzcu-library.jpg', artist: 'Simon Wade', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0', page: 'https://commons.wikimedia.org/wiki/File:ZUCCLibrary.jpg' },
+      { uni: 'hzcu', uniName: 'Hangzhou City University', label: 'Student Dormitories', category: 'dorms', file: '/assets/campuses/hzcu-dorms.jpg', artist: '江上清风1961', license: 'CC BY 3.0', licenseUrl: 'https://creativecommons.org/licenses/by/3.0', page: 'https://commons.wikimedia.org/wiki/File:%E6%B5%99%E6%B1%9F%E5%A4%A7%E5%AD%A6%E5%9F%8E%E5%B8%82%E5%AD%A6%E9%99%A2%E5%AD%A6%E7%94%9F%E5%AE%BF%E8%88%8D_-_panoramio.jpg' },
+      { uni: 'zjsu', uniName: 'Zhejiang Gongshang University', label: 'Jiaogong Campus', category: 'campus', file: '/assets/campuses/zjsu-campus.jpg', artist: 'Nishino Asuka', license: 'CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0', page: 'https://commons.wikimedia.org/wiki/File:Zhejiang_Gongshang_University_Jiaogong_Campus.jpg' },
+      { uni: 'zstu', uniName: 'Zhejiang Sci-Tech University', label: 'Main Campus Gate', category: 'campus', file: '/assets/campuses/zstu-gate.jpg', artist: 'MNXANL', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0', page: 'https://commons.wikimedia.org/wiki/File:202001_Gate_of_Zhejiang_Sci-Tech_University.jpg' },
+      { uni: 'zstu', uniName: 'Zhejiang Sci-Tech University', label: 'University Library', category: 'campus', file: '/assets/campuses/zstu-library.jpg', artist: 'ChocolatierHershey', license: 'CC0', licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/deed.en', page: 'https://commons.wikimedia.org/wiki/File:ZSTU_Library_2.jpg' },
+      { uni: 'hznu', uniName: 'Hangzhou Normal University', label: 'Main Campus', category: 'campus', file: '/assets/campuses/hznu-campus.jpg', artist: 'Hello1276', license: 'CC0', licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/deed.en', page: 'https://commons.wikimedia.org/wiki/File:Hangzhou_Normal_University.jpg' },
+      { uni: 'hznu', uniName: 'Hangzhou Normal University', label: 'Sports Stadium & Track', category: 'sports', file: '/assets/campuses/hznu-stadium.jpg', artist: 'Simon Wade', license: 'CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0', page: 'https://commons.wikimedia.org/wiki/File:Hangzhou_Normal_University_Stadium.jpg' },
+      { uni: 'zafu', uniName: 'Zhejiang A&F University', label: 'East Lake Campus', category: 'campus', file: '/assets/campuses/zafu-lake.jpg', artist: '沈燕', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0', page: 'https://commons.wikimedia.org/wiki/File:Zhejiang_Agriculture_and_Forestry_University_East_Lake_Dusk.jpg' },
+      { uni: 'zafu', uniName: 'Zhejiang A&F University', label: 'University Library', category: 'campus', file: '/assets/campuses/zafu-library.jpg', artist: '沈燕', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0', page: 'https://commons.wikimedia.org/wiki/File:Zhejiang_Agriculture_and_Forestry_University_Library_perspective_Photograph.jpg' },
+      { uni: 'cuz', uniName: 'Communication University of Zhejiang', label: 'Xiasha Campus', category: 'campus', file: '/assets/campuses/cuz-campus.jpg', artist: 'Hdwhatley', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0', page: 'https://commons.wikimedia.org/wiki/File:ZUMC_Xiasha_campus.jpg' },
+      { uni: 'seu', uniName: 'Southeast University', label: 'Jiulonghu Campus Library', category: 'campus', file: '/assets/campuses/seu-library.jpg', artist: '来斤小仓鼠吧', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0', page: 'https://commons.wikimedia.org/wiki/File:Mochtar_riady_library_in_southeast_university_jiulonghu_campus.jpg' },
+      { uni: 'seu', uniName: 'Southeast University', label: 'Jiulonghu Sports Stadium', category: 'sports', file: '/assets/campuses/seu-stadium.jpg', artist: '来斤小仓鼠吧', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0', page: 'https://commons.wikimedia.org/wiki/File:Aerial_view_of_the_Stadium_of_Southeast_University_Jiulonghu_Campus.jpg' },
+      { uni: 'seu', uniName: 'Southeast University', label: 'Jiulonghu Student Dormitories', category: 'dorms', file: '/assets/campuses/seu-dorms.jpg', artist: '来斤小仓鼠吧', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0', page: 'https://commons.wikimedia.org/wiki/File:Dormitories_of_peach_yard_in_southeast_university_jiulonghu_campus.jpg' },
+      { uni: 'hhu', uniName: 'Hohai University', label: 'Jiangning Campus', category: 'campus', file: '/assets/campuses/hhu-campus.jpg', artist: '1969社论', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0', page: 'https://commons.wikimedia.org/wiki/File:Hohai_University_Jiangning_Campus_20240406.jpg' },
+      { uni: 'hhu', uniName: 'Hohai University', label: 'Jiangning Student Dormitories', category: 'dorms', file: '/assets/campuses/hhu-dorms.jpg', artist: '东京村子', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0', page: 'https://commons.wikimedia.org/wiki/File:%E5%8D%97%E4%BA%AC%E6%B2%B3%E6%B5%B7%E5%A4%A7%E5%AD%A6%E6%B1%9F%E5%AE%81%E6%A0%A1%E5%8C%BA%E5%AD%A6%E7%94%9F%E5%AE%BF%E8%88%8D_-_panoramio.jpg' }
+    ];
+    const CATEGORY_LABELS = { campus: 'Campus & Library', dorms: 'Student Dorms', sports: 'Sports Ground' };
+    const campusGrid = document.getElementById('campus-grid');
+    const campusCount = document.getElementById('campus-count');
+    const campusUniFilter = document.getElementById('campus-uni-filter');
+    const campusTabBtns = [...document.querySelectorAll('[data-campus-cat]')];
+    const lightboxDialog = document.getElementById('lightbox-dialog');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxTitle = document.getElementById('lightbox-title');
+    const lightboxSub = document.getElementById('lightbox-sub');
+    const lightboxCredit = document.getElementById('lightbox-credit');
+    let activeCampusCat = 'all';
+
+    function buildCreditFragment(photo) {
+      const frag = document.createDocumentFragment();
+      frag.append(document.createTextNode('Photo: ' + photo.artist + ' · '));
+      const lic = document.createElement('a');
+      lic.href = photo.licenseUrl; lic.target = '_blank'; lic.rel = 'noopener noreferrer'; lic.textContent = photo.license;
+      frag.append(lic, document.createTextNode(' · '));
+      const src = document.createElement('a');
+      src.href = photo.page; src.target = '_blank'; src.rel = 'noopener noreferrer'; src.textContent = 'Wikimedia Commons';
+      frag.append(src);
+      return frag;
+    }
+    function openLightbox(photo) {
+      lightboxTitle.textContent = photo.uniName;
+      lightboxSub.textContent = `${photo.label} · ${CATEGORY_LABELS[photo.category] || 'Campus'}`;
+      lightboxImg.src = photo.file;
+      lightboxImg.alt = `${photo.uniName} — ${photo.label}`;
+      lightboxCredit.replaceChildren(buildCreditFragment(photo));
+      lightboxDialog.showModal();
+    }
+    function renderCampusGallery() {
+      if (!campusGrid) return;
+      const uni = campusUniFilter.value;
+      const filtered = CAMPUS_PHOTOS.filter(p => (activeCampusCat === 'all' || p.category === activeCampusCat) && (uni === 'all' || p.uni === uni));
+      campusGrid.replaceChildren();
+      campusCount.textContent = `${filtered.length} ${filtered.length === 1 ? 'photo' : 'photos'}`;
+      if (!filtered.length) {
+        const empty = document.createElement('div');
+        empty.className = 'matcher-empty';
+        empty.textContent = 'No photos in this category for the selected university—try switching to "All photos".';
+        campusGrid.append(empty);
+        return;
+      }
+      filtered.forEach(photo => {
+        const card = document.createElement('figure');
+        card.className = 'campus-card';
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'campus-photo-btn';
+        btn.setAttribute('aria-label', `Enlarge photo: ${photo.uniName} — ${photo.label}`);
+        btn.addEventListener('click', () => openLightbox(photo));
+        const img = document.createElement('img');
+        img.src = photo.file;
+        img.alt = `${photo.uniName} — ${photo.label}`;
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        btn.append(img);
+        const cap = document.createElement('figcaption');
+        cap.className = 'campus-meta';
+        const badge = document.createElement('span');
+        badge.className = 'campus-badge';
+        badge.textContent = CATEGORY_LABELS[photo.category] || 'Campus';
+        const title = document.createElement('strong');
+        title.textContent = photo.uniName;
+        const sub = document.createElement('span');
+        sub.textContent = photo.label;
+        const credit = document.createElement('div');
+        credit.className = 'campus-credit';
+        credit.append(buildCreditFragment(photo));
+        cap.append(badge, title, sub, credit);
+        card.append(btn, cap);
+        campusGrid.append(card);
+      });
+    }
+    campusTabBtns.forEach(btn => btn.addEventListener('click', () => {
+      activeCampusCat = btn.dataset.campusCat;
+      campusTabBtns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+      renderCampusGallery();
+    }));
+    campusUniFilter?.addEventListener('change', renderCampusGallery);
+    lightboxDialog?.querySelector('[data-close-dialog]')?.addEventListener('click', () => lightboxDialog.close());
+    renderCampusGallery();
 
     document.getElementById('copy-supervisor-template').addEventListener('click', async event => {
       const btn = event.currentTarget;
