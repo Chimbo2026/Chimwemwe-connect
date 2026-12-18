@@ -46,7 +46,7 @@ function build() {
     fs.mkdirSync(path.dirname(path.join(out,file)), {recursive:true});
     fs.cpSync(path.join(root,file), path.join(out,file), {recursive:true, filter: src => !src.endsWith('google-form-header.jpg')});
   }
-  fs.copyFileSync(path.join(root,'src/share.html'),path.join(out,'share.html'));
+  for (const page of ['share','payments']) fs.copyFileSync(path.join(root,'src',page+'.html'),path.join(out,page+'.html'));
   console.log('Built dist/index.html');
 }
 if (require.main === module) build();

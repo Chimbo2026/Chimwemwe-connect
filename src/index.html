@@ -201,6 +201,9 @@
     .faq-body { padding:0 22px 20px; border-top:1px solid #e9ede8; }
     .faq-body p { margin:14px 0 0; color:var(--muted); font-size:.84rem; }
     [hidden] { display:none!important; }
+    .identity-block { font-size:.8rem; line-height:1.5; overflow-wrap:anywhere; }
+    .identity-block p { margin:4px 0; }
+    .pricing-state { padding:10px 14px; background:#e6efe7; border:1px solid #c6dbcd; border-radius:12px; font-weight:700; }
     .four-year-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(125px,1fr)); gap:10px; margin:12px 0; }
     .four-year-grid > div { border:1px solid #ffffff55; border-radius:12px; padding:12px; }
     .four-year-view { font-size:.85rem; }
@@ -863,7 +866,7 @@ Kind regards,
                 <li>Airport pickup, hotel/dorm setup &amp; local orientation</li>
               </ul>
             </div>
-            <div><button class="button js-apply-open" type="button">Request Guided Support <span aria-hidden="true">&nbsp;↗</span></button></div>
+            <div data-pricing></div><div data-identity></div><div><button class="button js-apply-open" type="button">Request Guided Support <span aria-hidden="true">&nbsp;↗</span></button></div>
           </article>
         </div>
       </div>
@@ -931,7 +934,7 @@ Kind regards,
         </div>
         <p class="application-draft-note" id="application-draft-note" role="status">Drafts are restored for 7 days on this device. Files and consent are not saved. Avoid saving on shared devices.</p>
       </form>
-      <div class="apply-result" id="apply-result" role="status" aria-live="polite"><h3 id="apply-result-title">Application submitted</h3><p id="apply-result-copy">Your enquiry has been received by Chimwemwe Connect.</p><pre id="apply-summary"></pre><div class="apply-result-actions"><a class="result-btn wa-btn" id="wa-send-summary" href="https://wa.me/8613123905978" target="_blank" rel="noopener">Send on WhatsApp ↗</a><button class="js-upload-open" type="button">Upload Documents ↑</button><button class="js-track-open" id="result-track" type="button" hidden>Track application</button><button type="button" id="copy-summary">Copy summary</button></div></div>
+      <div class="apply-result" id="apply-result" role="status" aria-live="polite"><h3 id="apply-result-title">Application submitted</h3><p id="apply-result-copy">Your enquiry has been received by Chimwemwe Connect.</p><pre id="apply-summary"></pre><div class="apply-result-actions"><a class="result-btn wa-btn" id="wa-send-summary" data-whatsapp hidden target="_blank" rel="noopener">Send on WhatsApp ↗</a><button class="js-upload-open" type="button">Upload Documents ↑</button><button class="js-track-open" id="result-track" type="button" hidden>Track application</button><button type="button" id="copy-summary">Copy summary</button></div></div>
     </div>
   </dialog>
   <dialog class="apply-dialog" id="upload-dialog" aria-labelledby="upload-title">
@@ -969,7 +972,7 @@ Kind regards,
         <h3>Documents uploaded ✓</h3>
         <p id="upload-result-copy">Your files have been saved privately to Chimwemwe Connect.</p>
         <pre id="upload-summary"></pre>
-        <div class="apply-result-actions"><a class="result-btn wa-btn" id="wa-confirm-upload" href="https://wa.me/8613123905978" target="_blank" rel="noopener">Confirm on WhatsApp ↗</a><button type="button" id="upload-more-btn">Upload more files</button></div>
+        <div class="apply-result-actions"><a class="result-btn wa-btn" id="wa-confirm-upload" data-whatsapp hidden target="_blank" rel="noopener">Confirm on WhatsApp ↗</a><button type="button" id="upload-more-btn">Upload more files</button></div>
       </div>
     </div>
   </dialog>
@@ -986,7 +989,7 @@ Kind regards,
       <div class="apply-top"><h2 id="privacy-title">Privacy notice</h2><button class="dialog-close" type="button" data-close-dialog="privacy-dialog" aria-label="Close privacy notice">×</button></div>
       <p>Chimwemwe Connect collects the contact details, application information and documents you choose to submit for admissions support. Documents may include identity and medical information.</p>
       <p>Firebase hosts the application records and files. Access to submitted records is restricted to authorized administrators. If you choose to contact us on WhatsApp, the information you send there is also handled by WhatsApp.</p>
-      <p>We should keep documents only as long as needed for admissions support and applicable retention obligations. To ask about your information or request its deletion, contact us on <a href="https://wa.me/8613123905978" target="_blank" rel="noopener">WhatsApp</a>.</p>
+      <p>We should keep documents only as long as needed for admissions support and applicable retention obligations. To ask about your information or request its deletion, contact us on <a data-whatsapp hidden target="_blank" rel="noopener">WhatsApp</a>.</p>
     </div>
   </dialog>
   <dialog class="apply-dialog" id="admin-dialog" aria-labelledby="admin-title">
@@ -1021,8 +1024,8 @@ Kind regards,
       </div>
     </div>
   </dialog>
-  <a class="wa-float" href="https://wa.me/8613123905978?text=Hello%20Chimwemwe%20Connect%2C%20I%20would%20like%20guidance%20on%20applying%20to%20a%20university%20in%20China." target="_blank" rel="noopener" aria-label="Chat with Chimwemwe Connect on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.94 9.94 0 0 0-8.6 14.92L2 22l5.22-1.37A9.94 9.94 0 1 0 12.04 2Zm5.8 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.14-.96-.32-1.65-.62-2.9-1.25-4.79-4.18-4.94-4.38-.14-.2-1.18-1.57-1.18-2.99 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .9 2.15.07.14.12.31.02.5-.1.2-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.2.72-.84.91-1.13.2-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.38Z"/></svg><span>WhatsApp</span></a>
-  <footer><div class="wrap"><span>CHIMWEMWE CONNECT · UNIVERSITY ADMISSIONS</span><div class="footer-links"><button class="menu-action js-track-open" type="button">Track application</button><button class="menu-action js-admin-open" type="button">Admin sign in</button><a href="https://wa.me/8613123905978" target="_blank" rel="noopener">WhatsApp: +86 131 2390 5978</a><button type="button" class="js-upload-open" style="padding:0;border:0;background:transparent;color:#c7dece;font:inherit;cursor:pointer">Upload Documents ↑</button><a href="#home">Back to top ↑</a></div><span>Study in China · Admissions &amp; Scholarship Guidance</span></div></footer>
+  <a class="wa-float" data-whatsapp hidden target="_blank" rel="noopener" aria-label="Chat with Chimwemwe Connect on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.94 9.94 0 0 0-8.6 14.92L2 22l5.22-1.37A9.94 9.94 0 1 0 12.04 2Zm5.8 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.14-.96-.32-1.65-.62-2.9-1.25-4.79-4.18-4.94-4.38-.14-.2-1.18-1.57-1.18-2.99 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .9 2.15.07.14.12.31.02.5-.1.2-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.2.72-.84.91-1.13.2-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.38Z"/></svg><span>WhatsApp</span></a>
+  <footer><div class="wrap"><span>CHIMWEMWE CONNECT · UNIVERSITY ADMISSIONS</span><div class="footer-links"><button class="menu-action js-track-open" type="button">Track application</button><button class="menu-action js-admin-open" type="button">Admin sign in</button><a data-whatsapp data-phone-label hidden target="_blank" rel="noopener">WhatsApp</a><a href="./payments.html">Payments</a><button type="button" class="js-upload-open" style="padding:0;border:0;background:transparent;color:#c7dece;font:inherit;cursor:pointer">Upload Documents ↑</button><a href="#home">Back to top ↑</a></div><div data-identity></div><span>Study in China · Admissions &amp; Scholarship Guidance</span></div></footer>
   <script src="./src/data/universities.js"></script>
   <script>
     const STORAGE_KEYS = { checklist: 'chimwemwe_checklist_v1', shortlist: 'chimwemwe_shortlist_v1' };
@@ -1481,11 +1484,11 @@ Kind regards,
       } catch (err) {
         document.getElementById('result-track').hidden = true;
         console.error('Application submission error:', err);
-        applyResultTitle.textContent = 'Ready to send on WhatsApp';
-        applyResultCopy.textContent = 'Tap "Send on WhatsApp" below to send your application directly, or copy the summary.';
+        applyResultTitle.textContent = 'Application could not be submitted';
+        applyResultCopy.textContent = 'Copy the summary and try submitting again.';
       } finally {
         document.getElementById('apply-summary').textContent = finalSummary;
-        document.getElementById('wa-send-summary').href = `https://wa.me/8613123905978?text=${encodeURIComponent(finalSummary)}`;
+        document.getElementById('wa-send-summary').href = window.chimwemweWhatsAppUrl?.(finalSummary) || "";
         applySubmitBtn.disabled = false;
         applySubmitBtn.innerHTML = 'Submit Application <span aria-hidden="true">↗</span>';
         applyResult.classList.add('visible');
@@ -1658,7 +1661,7 @@ Kind regards,
         ].filter(Boolean).join('\n');
         document.getElementById('upload-result-copy').textContent = `${uploadedNames.length} ${uploadedNames.length === 1 ? 'file' : 'files'} saved privately under folder "${folder}". Tap below to notify us on WhatsApp.`;
         document.getElementById('upload-summary').textContent = summary;
-        document.getElementById('wa-confirm-upload').href = `https://wa.me/8613123905978?text=${encodeURIComponent(summary)}`;
+        document.getElementById('wa-confirm-upload').href = window.chimwemweWhatsAppUrl?.(summary) || "";
         uploadResult.classList.add('visible');
         uploadResult.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       } catch (err) {
@@ -1681,6 +1684,7 @@ Kind regards,
   </script>
   <script src="./src/data/company.js"></script>
   <script src="./src/data/eligibility.js"></script>
+  <script src="./src/ui/trust.js"></script>
   <script src="./src/ui/conversion.js"></script>
   <script type="module" src="./connect.js?v=20261217-upload"></script>
 </body>
