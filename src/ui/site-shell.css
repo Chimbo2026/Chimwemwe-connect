@@ -66,3 +66,10 @@ body[data-shell-page=auth] > main { margin:32px auto; }
 .guide-card { background:#fffefa; border:1px solid #cbd9d2; border-radius:16px; padding:18px; }
 
 #university-cost-cards{scroll-margin-top:140px}
+
+.shell-back-wrap{max-width:1400px;margin:0 auto;padding:12px 24px 0}
+.shell-back{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 16px;border:1px solid #9ab4aa;border-radius:999px;background:#fffefa;color:#175c4f;font:650 14px/1.2 system-ui,sans-serif;text-decoration:none}
+.shell-back:hover{background:#e3eee7}
+.shell-back:focus-visible{outline:3px solid #1e695b;outline-offset:3px}
+@media(max-width:650px){.shell-back-wrap{padding-inline:16px}}
+@media print{.shell-back-wrap{display:none!important}}

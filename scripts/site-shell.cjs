@@ -30,7 +30,8 @@ function applyShell(html,path='/') {
     .replace(/<header(?:\s[^>]*)?>[\s\S]*?<\/header>/gi,'')
     .replace(/<nav(?:\s[^>]*)?>[\s\S]*?<\/nav>/gi,'')
     .replace(/<footer(?:\s[^>]*)?>[\s\S]*?<\/footer>/gi,'');
-  html=html.replace(/<body([^>]*)>/i,(_,attrs)=>'<body'+attrs+' class="site-shell-page" data-shell-page="'+(path==='/auth-action'?'auth':'public')+'">'+navigation(path,dialogs));
+  const back=path==='/'||path==='/index.html'||path==='/auth-action'?'':'<div class="shell-back-wrap"><a class="shell-back" href="/" data-shell-back>← Back</a></div>';
+  html=html.replace(/<body([^>]*)>/i,(_,attrs)=>'<body'+attrs+' class="site-shell-page" data-shell-page="'+(path==='/auth-action'?'auth':'public')+'">'+navigation(path,dialogs)+back);
   html=html.replace('</body>',footer(dialogs)+'\n</body>');
   return html.replace('</head>','<link rel="stylesheet" href="/src/ui/site-shell.css">\n<script src="/src/data/currency.js"></script><script src="/src/ui/currency.js"></script>\n<script defer src="/src/ui/site-shell.js"></script>\n</head>');
 }
