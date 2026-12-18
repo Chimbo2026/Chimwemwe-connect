@@ -18,8 +18,19 @@
   },
   "hosting": {
     "public": "dist",
-    "predeploy": ["npm run build"],
+    "predeploy": [
+      "npm run build"
+    ],
     "headers": [
+      {
+        "regex": "^/[^.]*$",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      },
       {
         "source": "/",
         "headers": [
@@ -40,6 +51,24 @@
       },
       {
         "source": "/connect.js",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      },
+      {
+        "source": "/src/ui/site-shell.css",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      },
+      {
+        "source": "/src/ui/site-shell.js",
         "headers": [
           {
             "key": "Cache-Control",
