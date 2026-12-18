@@ -20,7 +20,7 @@ function footer(dialogs) {
   const admin=dialogs?'<button type="button" class="js-admin-open">Admin sign in</button>':'<a href="/?admin=1">Admin sign in</a>';
   const upload=dialogs?'<button type="button" class="js-upload-open">Upload documents</button>':'<a href="/?upload=1">Upload documents</a>';
   return '<footer class="site-shell-footer"><div><strong>CHIMWEMWE CONNECT · UNIVERSITY ADMISSIONS</strong><nav aria-label="Footer navigation">'+
-    dashboard()+(hasPage('student-dashboard')?'<a href="/student-dashboard#dash-track-form">Track application</a>':dialogs?'<button type="button" class="js-track-open">Track application</button>':'')+parents()+'<a href="/payments">Payments</a>'+admin+upload+
+    dashboard()+'<a href="/track.html">Track application</a>'+parents()+'<a href="/payments">Payments</a>'+admin+upload+
     '<a href="#site-top">Back to top ↑</a></nav><span>Study in China · Admissions & Scholarship Guidance</span></div></footer>';
 }
 function applyShell(html,path='/') {
