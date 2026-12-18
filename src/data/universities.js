@@ -165,7 +165,7 @@ const records = [
     ],
     "verifiedOn": "2026-12-18",
     "monthsPerYear": 12,
-    "notes": "Confirm current intake terms with the university.",
+    "notes": "The 2026 international undergraduate notice lists Architecture and Convention and Exhibition Economics and Management as English-taught. Confirm availability for the next intake with the university.",
     "guideYear": 2026,
     "offers": true,
     "rowFields": "tech business education media",
@@ -201,8 +201,14 @@ const records = [
     "intakeYear": 2027,
     "programs": [
       {
-        "name": "Undergraduate programs",
-        "language": "Confirm with university"
+        "name": "Architecture",
+        "language": "English",
+        "durationYears": 5
+      },
+      {
+        "name": "Convention and Exhibition Economics and Management",
+        "language": "English",
+        "durationYears": 4
       }
     ]
   },
