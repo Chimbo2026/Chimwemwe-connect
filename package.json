@@ -5,7 +5,7 @@
     "build": "node scripts/build.cjs",
     "export:csv": "node scripts/universities-csv.cjs export",
     "import:csv": "node scripts/universities-csv.cjs import",
-    "test": "node scripts/test-data.cjs && node scripts/test-campus-gallery.cjs",
+    "test": "node scripts/test-data.cjs && node scripts/test-campus-gallery.cjs && node scripts/test-campus-discovery.cjs",
     "preview": "npm run build && node scripts/preview.cjs"
   }
 }

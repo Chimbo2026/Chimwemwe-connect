@@ -199,6 +199,10 @@
     .campus-meta span { color:var(--muted); font-size:.8rem; }
     .campus-credit { margin-top:auto; padding-top:8px; font-size:.69rem; color:#6b7d82; }
     .campus-credit a { color:#4a6b65; text-underline-offset:2px; }
+    .campus-filter-right label { font-size:.8rem; font-weight:700; color:var(--ink); }
+    .campus-view-link { display:inline-flex; align-items:center; justify-content:center; align-self:flex-start; margin-top:8px; padding:8px 12px; border:1px solid #9ab4aa; border-radius:999px; color:#175c4f; font-size:.8rem; font-weight:700; text-decoration:none; }
+    .campus-view-link:hover { background:#e3eee7; }
+    .campus-view-link:focus-visible { outline:3px solid #1e695b; outline-offset:3px; }
     .lightbox-img { width:100%; max-height:68dvh; object-fit:contain; border-radius:14px; background:#0e232b; display:block; }
     .lightbox-caption { margin:14px 0 0; font-size:.86rem; color:var(--muted); }
     .lightbox-caption strong { color:var(--ink); }
@@ -865,7 +869,7 @@ Kind regards,
     </section>
     <section class="campus-section" id="campuses">
       <div class="wrap">
-        <div class="section-head"><div><div class="eyebrow">Campus gallery</div><h2>See the campuses, dorms &amp; sports grounds.</h2></div><p>Real photos across all 9 featured universities in Hangzhou and Nanjing—explore libraries, student dormitories, stadiums and campus grounds. Tap any photo to enlarge.</p></div>
+        <div class="section-head"><div><div class="eyebrow">Campus gallery</div><h2>Explore Campus Life</h2></div><p>Discover university campuses, student accommodation and sports facilities across China. Select a university or photo type to explore.</p></div>
         <div class="campus-controls">
           <div class="campus-tabs" role="group" aria-label="Filter campus photos by area">
             <button class="campus-tab" type="button" data-campus-cat="all" aria-pressed="true">All photos</button>
@@ -874,7 +878,7 @@ Kind regards,
             <button class="campus-tab" type="button" data-campus-cat="sports" aria-pressed="false">Sports Grounds</button>
           </div>
           <div class="campus-filter-right">
-            <label class="visually-hidden" for="campus-uni-filter">Filter photos by university</label>
+            <label for="campus-uni-filter">University</label>
             <select id="campus-uni-filter">
               <option value="all">All 9 universities</option>
               <option value="hdu">Hangzhou Dianzi University</option>
@@ -901,7 +905,7 @@ Kind regards,
           <button class="offer-compare-close" type="button" data-close-dialog="lightbox-dialog" aria-label="Close photo preview">×</button>
         </div>
         <img class="lightbox-img" id="lightbox-img" src="" alt="">
-        <p class="lightbox-caption" id="lightbox-credit"></p>
+        <p class="lightbox-caption" id="lightbox-credit"></p><a class="campus-view-link" id="lightbox-university" href="/offers">View University →</a>
       </div>
     </dialog>
     <section class="cities-section" id="cities">
@@ -1433,7 +1437,12 @@ Kind regards,
       frag.append(src);
       return frag;
     }
+    function universityGalleryUrl(key) {
+      const university = ChimwemweData.universities.find(u => u.key === key);
+      return university ? '/universities/' + university.id + '#gallery-title' : '/offers#university-cost-cards';
+    }
     function openLightbox(photo) {
+      document.getElementById('lightbox-university').href = universityGalleryUrl(photo.uni);
       lightboxTitle.textContent = photo.uniName;
       lightboxSub.textContent = `${photo.label} · ${CATEGORY_LABELS[photo.category] || 'Campus'}`;
       lightboxImg.src = photo.file;
@@ -1450,7 +1459,7 @@ Kind regards,
       if (!filtered.length) {
         const empty = document.createElement('div');
         empty.className = 'matcher-empty';
-        empty.textContent = 'No photos in this category for the selected university—try switching to "All photos".';
+        empty.textContent = 'No photos are available for this selection. Try All photos or another university.';
         campusGrid.append(empty);
         return;
       }
@@ -1480,7 +1489,12 @@ Kind regards,
         const credit = document.createElement('div');
         credit.className = 'campus-credit';
         credit.append(buildCreditFragment(photo));
-        cap.append(badge, title, sub, credit);
+        const link = document.createElement('a');
+        link.className = 'campus-view-link';
+        link.href = universityGalleryUrl(photo.uni);
+        link.textContent = 'View University →';
+        link.setAttribute('aria-label', 'View ' + photo.uniName);
+        cap.append(badge, title, sub, link, credit);
         card.append(btn, cap);
         campusGrid.append(card);
       });
