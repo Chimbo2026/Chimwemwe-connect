@@ -4,6 +4,8 @@ const {programEntries}=require('./programs.cjs');
 for(const u of universities){
   const entries=programEntries(u);
   const html=fs.readFileSync('dist/universities/'+u.id+'/index.html','utf8');
-  for(const p of entries){assert.ok(html.includes('data-program="'+p.slug+'"'));assert.ok(html.includes('?program='+p.slug+'#program-')); }
+  assert.ok(html.includes('Back to universities'));
+  for(const label of ['Link to program','Parent summary','Share on WhatsApp']) assert.ok(!html.includes(label));
+  for(const p of entries){assert.ok(html.includes('data-program="'+p.slug+'"'));assert.ok(html.includes('id="program-'+p.slug+'"')); }
 }
-console.log('Program links and static destinations passed');
+console.log('Program cards and back navigation passed');

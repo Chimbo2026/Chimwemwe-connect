@@ -62,3 +62,7 @@ main:has([data-university-page]){max-width:1120px}
   .gallery-cta{border-left:0;border-top:1px solid #dce5df;padding:14px 0 0}
   .gallery-lower{gap:10px}
 }
+
+.university-back{display:inline-flex;align-items:center;padding:9px 15px;border:1px solid #9ab4aa;border-radius:999px;color:#175c4f;background:#fffefa;text-decoration:none;font-weight:650;font-size:.9rem}
+.university-back:hover{background:#e3eee7}
+.university-back:focus-visible{outline:3px solid #1e695b;outline-offset:3px}
