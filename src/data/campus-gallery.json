@@ -1,0 +1,380 @@
+{
+  "hdu": [
+    {
+      "src": "/assets/campuses/hdu/2.jpg",
+      "label": "Xiasha campus gate",
+      "creator": "User:CatOnMars",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Main(South)_Gate_of_Hangzhou_Dianzi_University_Xiasha_Campus.jpg",
+      "title": "Main(South) Gate of Hangzhou Dianzi University Xiasha Campus.jpg",
+      "modified": "Resized"
+    },
+    {
+      "src": "/assets/campuses/hdu/3.jpg",
+      "label": "Xiasha campus library",
+      "creator": "古子中人",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:%E6%9D%AD%E7%94%B5%E4%B8%8B%E6%B2%99%E5%9B%BE%E4%B9%A6%E9%A6%86.jpg",
+      "title": "杭电下沙图书馆.jpg",
+      "modified": "Resized"
+    },
+    {
+      "src": "/assets/campuses/hdu/1.jpg",
+      "label": "Xiasha campus main building",
+      "creator": "古子中人",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:%E6%9D%AD%E7%94%B5%E4%B8%8B%E6%B2%99%E4%B8%9C%E6%A0%A1%E5%8C%BA%E4%B8%BB%E6%A5%BC.jpg",
+      "title": "杭电下沙东校区主楼.jpg",
+      "modified": "Resized"
+    },
+    {
+      "src": "/assets/campuses/hdu/4.jpg",
+      "label": "Campus sports hall",
+      "creator": "Yumeto",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:20261129_Hangzhou_Dianzi_Keji_Daxue_Tiyuguan.jpg",
+      "title": "20261129 Hangzhou Dianzi Keji Daxue Tiyuguan.jpg",
+      "modified": "Resized"
+    },
+    {
+      "src": "/assets/campuses/hdu/5.jpg",
+      "label": "Xiasha east campus",
+      "creator": "古子中人",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:%E6%9D%AD%E7%94%B5%E4%B8%8B%E6%B2%99%E4%B8%9C%E6%A0%A1%E5%8C%BA.jpg",
+      "title": "杭电下沙东校区.jpg",
+      "modified": "Resized"
+    }
+  ],
+  "hzcu": [
+    {
+      "src": "/assets/campuses/hzcu/1.jpg",
+      "label": "South campus",
+      "creator": "江上清风1961",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:%E6%B5%99%E6%B1%9F%E5%A4%A7%E5%AD%A6%E5%9F%8E%E5%B8%82%E5%AD%A6%E9%99%A2%E5%8D%97%E6%A0%A1%E5%8C%BA_-_panoramio.jpg",
+      "title": "浙江大学城市学院南校区 - panoramio.jpg",
+      "modified": "Resized"
+    },
+    {
+      "src": "/assets/campuses/hzcu/2.jpg",
+      "label": "Library",
+      "creator": "Simon Wade",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:ZUCCLibrary.jpg",
+      "title": "ZUCCLibrary.jpg",
+      "modified": "Resized"
+    },
+    {
+      "src": "/assets/campuses/hzcu/3.jpg",
+      "label": "Student accommodation",
+      "creator": "江上清风1961",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:%E6%B5%99%E6%B1%9F%E5%A4%A7%E5%AD%A6%E5%9F%8E%E5%B8%82%E5%AD%A6%E9%99%A2%E5%AD%A6%E7%94%9F%E5%AE%BF%E8%88%8D_-_panoramio.jpg",
+      "title": "浙江大学城市学院学生宿舍 - panoramio.jpg",
+      "modified": "Resized"
+    },
+    {
+      "src": "/assets/campuses/hzcu/4.jpg",
+      "label": "Student dining hall",
+      "creator": "江上清风1961",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:%E6%B5%99%E6%B1%9F%E5%A4%A7%E5%AD%A6%E5%9F%8E%E5%B8%82%E5%AD%A6%E9%99%A2%E5%8D%97%E6%A0%A1%E5%8C%BA%E5%AD%A6%E7%94%9F%E9%A3%9F%E5%A0%82_-_panoramio.jpg",
+      "title": "浙江大学城市学院南校区学生食堂 - panoramio.jpg",
+      "modified": "Resized"
+    },
+    {
+      "src": "/assets/campuses/hzcu/5.jpg",
+      "label": "South campus north gate",
+      "creator": "江上清风1961",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:%E6%B5%99%E6%B1%9F%E5%A4%A7%E5%AD%A6%E5%9F%8E%E5%B8%82%E5%AD%A6%E9%99%A2%E5%8D%97%E6%A0%A1%E5%8C%BA%E5%8C%97%E9%97%A8_-_panoramio.jpg",
+      "title": "浙江大学城市学院南校区北门 - panoramio.jpg",
+      "modified": "Resized"
+    }
+  ],
+  "zjsu": [
+    {
+      "src": "/assets/campuses/zjsu/2.jpg",
+      "label": "Campus view",
+      "creator": "Emil009 at English Wikipedia",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Campus_in_Zhejiang_Gongshang_University_3.jpg",
+      "title": "Campus in Zhejiang Gongshang University 3.jpg",
+      "modified": "Resized"
+    },
+    {
+      "src": "/assets/campuses/zjsu/1.jpg",
+      "label": "Campus view",
+      "creator": "Yumeto",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:20260924_Zhejiang_Gongshang_Daxue.jpg",
+      "title": "20260924 Zhejiang Gongshang Daxue.jpg",
+      "modified": "Resized"
+    }
+  ],
+  "zstu": [
+    {
+      "src": "/assets/campuses/zstu/4.jpg",
+      "label": "Campus view",
+      "creator": "Huandy618",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Zhejiang_Sci-Tech_University_11.JPG",
+      "title": "Zhejiang Sci-Tech University 11.JPG",
+      "modified": "Resized"
+    },
+    {
+      "src": "/assets/campuses/zstu/5.jpg",
+      "label": "Campus view",
+      "creator": "Huandy618",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Zhejiang_Sci-Tech_University_12.JPG",
+      "title": "Zhejiang Sci-Tech University 12.JPG",
+      "modified": "Resized"
+    },
+    {
+      "src": "/assets/campuses/zstu/3.jpg",
+      "label": "Campus view",
+      "creator": "Huandy618",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Zhejiang_Sci-Tech_University_10.JPG",
+      "title": "Zhejiang Sci-Tech University 10.JPG",
+      "modified": "Resized"
+    },
+    {
+      "src": "/assets/campuses/zstu/2.jpg",
+      "label": "Campus view",
+      "creator": "Huandy618",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Zhejiang_Sci-Tech_University_1.JPG",
+      "title": "Zhejiang Sci-Tech University 1.JPG",
+      "modified": "Resized"
+    },
+    {
+      "src": "/assets/campuses/zstu/1.jpg",
+      "label": "University gate",
+      "creator": "MNXANL",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:202001_Gate_of_Zhejiang_Sci-Tech_University.jpg",
+      "title": "202001 Gate of Zhejiang Sci-Tech University.jpg",
+      "modified": "Resized"
+    }
+  ],
+  "hznu": [
+    {
+      "src": "/assets/campuses/hznu/1.jpg",
+      "label": "Campus view",
+      "creator": "yukiabe",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:%E6%9D%AD%E5%B7%9E%E5%B8%88%E8%8C%83%E5%A4%A7%E5%AD%A6.jpg",
+      "title": "杭州师范大学.jpg",
+      "modified": "Resized"
+    },
+    {
+      "src": "/assets/campuses/hznu/2.jpg",
+      "label": "University stadium",
+      "creator": "Simon Wade",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Hangzhou_Normal_University_Stadium.jpg",
+      "title": "Hangzhou Normal University Stadium.jpg",
+      "modified": "Resized"
+    },
+    {
+      "src": "/assets/campuses/hznu/3.jpg",
+      "label": "Historic campus view",
+      "creator": "Yang gena",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:%E6%9D%AD%E5%B7%9E%E5%B8%88%E8%8C%83%E5%AD%A6%E9%99%A2.jpg",
+      "title": "杭州师范学院.jpg",
+      "modified": "Resized"
+    }
+  ],
+  "zafu": [
+    {
+      "src": "/assets/campuses/zafu/2.jpg",
+      "label": "East Lake at dusk",
+      "creator": "沈燕",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Zhejiang_Agriculture_and_Forestry_University_East_Lake_Dusk.jpg",
+      "title": "Zhejiang Agriculture and Forestry University East Lake Dusk.jpg",
+      "modified": "Resized"
+    },
+    {
+      "src": "/assets/campuses/zafu/3.jpg",
+      "label": "University library",
+      "creator": "沈燕",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Zhejiang_Agriculture_and_Forestry_University_Library_perspective_Photograph.jpg",
+      "title": "Zhejiang Agriculture and Forestry University Library perspective Photograph.jpg",
+      "modified": "Resized"
+    },
+    {
+      "src": "/assets/campuses/zafu/1.jpg",
+      "label": "Campus view",
+      "creator": "Yumeto",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:20250403_Zhejiang_Nonglin_Daxue.jpg",
+      "title": "20250403 Zhejiang Nonglin Daxue.jpg",
+      "modified": "Resized"
+    },
+    {
+      "src": "/assets/campuses/zafu/4.jpg",
+      "label": "Teaching practice base",
+      "creator": "Yumeto",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:20250403_Education_and_teaching_practice_base_in_the_Zhejiang_A%26F_University.jpg",
+      "title": "20250403 Education and teaching practice base in the Zhejiang A&F University.jpg",
+      "modified": "Resized"
+    }
+  ],
+  "cuz": [
+    {
+      "src": "/assets/campuses/cuz/2.jpg",
+      "label": "Teaching building",
+      "creator": "Mir7ror",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:The_third_teaching_building_of_Zhejiang_Institute_of_Communications.jpg",
+      "title": "The third teaching building of Zhejiang Institute of Communications.jpg",
+      "modified": "Resized"
+    },
+    {
+      "src": "/assets/campuses/cuz/1.jpg",
+      "label": "Campus buildings",
+      "creator": "Mir7ror",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Buildings_in_Zhejiang_Institute_of_Communications.jpg",
+      "title": "Buildings in Zhejiang Institute of Communications.jpg",
+      "modified": "Resized"
+    },
+    {
+      "src": "/assets/campuses/cuz/3.jpg",
+      "label": "Xiasha campus",
+      "creator": "Hdwhatley",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:ZUMC_Xiasha_campus.jpg",
+      "title": "ZUMC Xiasha campus.jpg",
+      "modified": "Resized"
+    }
+  ],
+  "seu": [
+    {
+      "src": "/assets/campuses/seu/2.jpg",
+      "label": "Campus view",
+      "creator": "FukaiNashi",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:A_place_in_Southeast_University.jpg",
+      "title": "A place in Southeast University.jpg",
+      "modified": "Resized"
+    },
+    {
+      "src": "/assets/campuses/seu/1.jpg",
+      "label": "University gate",
+      "creator": "FukaiNashi",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Southeast_University_Gate.jpg",
+      "title": "Southeast University Gate.jpg",
+      "modified": "Resized"
+    },
+    {
+      "src": "/assets/campuses/seu/3.jpg",
+      "label": "Mengfang Library",
+      "creator": "FukaiNashi",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Mengfang_Library.jpg",
+      "title": "Mengfang Library.jpg",
+      "modified": "Resized"
+    },
+    {
+      "src": "/assets/campuses/seu/4.jpg",
+      "label": "Nanjing campus",
+      "creator": "fading",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Southeast_University,_Nanjing,_China_-_panoramio.jpg",
+      "title": "Southeast University, Nanjing, China - panoramio.jpg",
+      "modified": "Resized"
+    }
+  ],
+  "hhu": [
+    {
+      "src": "/assets/campuses/hhu/1.jpg",
+      "label": "Jiangning campus",
+      "creator": "猫猫的日记本",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Hohai_University_Jiangning_Campus_01_2013-03.JPG",
+      "title": "Hohai University Jiangning Campus 01 2013-03.JPG",
+      "modified": "Resized"
+    },
+    {
+      "src": "/assets/campuses/hhu/2.jpg",
+      "label": "Jiangning campus",
+      "creator": "猫猫的日记本",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Hohai_University_Jiangning_Campus_02_2013-03.JPG",
+      "title": "Hohai University Jiangning Campus 02 2013-03.JPG",
+      "modified": "Resized"
+    },
+    {
+      "src": "/assets/campuses/hhu/3.jpg",
+      "label": "Student accommodation",
+      "creator": "东京村子",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:%E5%8D%97%E4%BA%AC%E5%B8%82%E6%B2%B3%E6%B5%B7%E5%A4%A7%E5%AD%A6%E6%B1%9F%E5%AE%81%E6%A0%A1%E5%8C%BA%E5%AD%A6%E7%94%9F%E5%AE%BF%E8%88%8D_-_panoramio.jpg",
+      "title": "南京市河海大学江宁校区学生宿舍 - panoramio.jpg",
+      "modified": "Resized"
+    },
+    {
+      "src": "/assets/campuses/hhu/4.jpg",
+      "label": "University library",
+      "creator": "Ralfno7",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:%E6%B2%B3%E6%B5%B7%E5%9B%BE%E4%B9%A6%E9%A6%861.jpg",
+      "title": "河海图书馆1.jpg",
+      "modified": "Resized"
+    },
+    {
+      "src": "/assets/campuses/hhu/5.jpg",
+      "label": "Teaching building",
+      "creator": "东京村子",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:%E5%8D%97%E4%BA%AC%E6%B2%B3%E6%B5%B7%E5%A4%A7%E5%AD%A6%E6%B1%9F%E5%AE%81%E6%A0%A1%E5%8C%BA%E6%96%B0%E6%95%99%E5%AD%A6%E6%A5%BC_-_panoramio.jpg",
+      "title": "南京河海大学江宁校区新教学楼 - panoramio.jpg",
+      "modified": "Resized"
+    }
+  ]
+}
