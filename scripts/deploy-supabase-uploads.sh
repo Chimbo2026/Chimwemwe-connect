@@ -7,14 +7,23 @@ if [[ ! -t 0 ]]; then
 fi
 echo "Open Supabase API Keys > Legacy API keys and copy the service_role key."
 echo "Enter it here. The key will be hidden and stored in Firebase Secret Manager."
-IFS= read -r -s -p "Supabase service_role key: " supabase_key
-printf '\n'
-if [[ "$supabase_key" != eyJ* ]]; then
+while true; do
+  if ! IFS= read -r -s -p "Supabase service_role key: " supabase_key; then
+    printf '\n'
+    exit 1
+  fi
+  printf '\n'
+  if [[ "$supabase_key" != eyJ* ]]; then
+    unset supabase_key
+    echo "Expected the legacy service_role key beginning with eyJ. Please try again."
+    continue
+  fi
+  if printf '%s' "$supabase_key" | node scripts/check-supabase-key.cjs; then
+    break
+  fi
   unset supabase_key
-  echo "Expected the legacy service_role key beginning with eyJ." >&2
-  exit 1
-fi
-printf '%s' "$supabase_key" | node scripts/check-supabase-key.cjs
+  echo "Nothing was deployed. Copy the service_role key and try again."
+done
 if command -v firebase >/dev/null 2>&1; then
   firebase_cmd=(firebase)
 else
