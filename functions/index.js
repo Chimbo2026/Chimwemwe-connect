@@ -111,24 +111,34 @@ exports.screenDocument = onCall({ maxInstances: 5, timeoutSeconds: 120 }, async 
 
 // Return screened bytes through the authenticated callable. Browser access to
 // Storage blobs otherwise depends on bucket CORS configuration.
-exports.downloadScreenedDocument = onCall({ maxInstances: 5, timeoutSeconds: 180, memory: '512MiB' }, async request => {
+// Supabase is private. Only these server functions receive its secret.
+const supabaseKey = defineSecret('SUPABASE_SECRET_KEY');
+const supabase = require('./supabase-storage');
+
+exports.downloadScreenedDocument = onCall({ secrets: [supabaseKey], maxInstances: 5, timeoutSeconds: 180, memory: '512MiB' }, async request => {
   if (request.auth?.token.admin !== true) throw new HttpsError('permission-denied', 'Administrator access required.');
   const path = request.data?.path;
+  if (!supabase.validLogicalPath(path)) throw new HttpsError('invalid-argument', 'Invalid document path.');
   try {
+    const record = (await db.doc('supabaseFiles/' + supabase.pathHash(path)).get()).data();
+    if (record) {
+      if (record.path !== path || record.status !== 'passed') return { status: record.status || 'review' };
+      const bytes = await supabase.download(record.objectPath, supabaseKey.value());
+      if (bytes.length < 1 || bytes.length > maxBytes || supabase.digest(bytes) !== record.sha256) throw new Error('Integrity check failed');
+      return { status: 'passed', content: bytes.toString('base64') };
+    }
+    // Existing Firebase uploads remain available through the original screening flow.
     const status = await screenFile(path);
     if (status !== 'passed') return { status };
     const [bytes] = await getStorage().bucket(bucketName).file(path).download();
     if (!bytes.length || bytes.length > maxBytes) throw new Error('Invalid file size');
     return { status, content: bytes.toString('base64') };
-  } catch (error) {
-    console.error('Screened download failed', { code: String(error.code || 'unknown') });
-    throw new HttpsError('unavailable', 'The file could not be screened or downloaded. Please retry.');
+  } catch {
+    throw new HttpsError('unavailable', 'The file could not be downloaded. Please retry.');
   }
 });
 
-// The server writes screened files to Storage so uploads do not depend on
-// cross-service Storage rules or browser access to the bucket.
-exports.submitDocumentFile = onCall({ maxInstances: 5, concurrency: 2, timeoutSeconds: 120, memory: '512MiB' }, async request => {
+exports.submitDocumentFile = onCall({ secrets: [supabaseKey], maxInstances: 5, concurrency: 2, timeoutSeconds: 120, memory: '512MiB' }, async request => {
   const { uploadId, filename, content } = request.data || {};
   if (!request.auth || request.auth.token.firebase?.sign_in_provider !== 'anonymous' ||
       typeof uploadId !== 'string' || !/^[a-f0-9-]{36}$/i.test(uploadId)) {
@@ -158,19 +168,18 @@ exports.submitDocumentFile = onCall({ maxInstances: 5, concurrency: 2, timeoutSe
     throw new HttpsError('unavailable', 'Antivirus scanning is temporarily unavailable. Please retry.');
   }
   const path = 'studentUploads/' + request.auth.uid + '/' + uploadId + '/' + filename;
-  const file = getStorage().bucket(bucketName).file(path);
-  const digest = createHash('sha256').update(bytes).digest('hex');
+  const sha256 = supabase.digest(bytes);
+  // Derive a stable folder date from the grant so retries use the same object.
+  const date = new Date(grant.expiresAt.toMillis() - 30 * 60 * 1000).toISOString().slice(0, 10);
+  const objectPath = date + '_' + uploadId + '/' + filename;
   try {
-    await file.save(bytes, { resumable: false, metadata: { contentType: type,
-      metadata: { scanStatus: status, scanVersion: '2', sha256: digest } },
-      preconditionOpts: { ifGenerationMatch: 0 } });
+    await supabase.upload(objectPath, bytes, type, supabaseKey.value(), maxBytes);
+    await db.doc('supabaseFiles/' + supabase.pathHash(path)).set({
+      path, objectPath, sha256, status
+    });
   } catch (error) {
-    if (Number(error.code) !== 412) {
-      console.error('Document storage failed', { code: String(error.code || 'unknown') });
-      throw new HttpsError('unavailable', 'Storage is temporarily unavailable. Please retry.');
-    }
-    const [metadata] = await file.getMetadata();
-    if (metadata.metadata?.sha256 !== digest) throw new HttpsError('already-exists', 'A different file already uses this name.');
+    if (error.code === 'CONTENT_MISMATCH') throw new HttpsError('already-exists', 'A different file already uses this name.');
+    throw new HttpsError('unavailable', 'Supabase storage is temporarily unavailable. Please retry.');
   }
   return { path, status };
 });
