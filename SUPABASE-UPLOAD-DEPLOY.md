@@ -4,9 +4,10 @@ The updated functions save newly screened uploads in the private Supabase
 student-documents bucket. Existing Firebase files remain available through the
 admin download flow. This change does not migrate old files.
 
-Create a fresh secret API key in the Supabase project. Revoke the key previously
-shared in chat once any services using it have been updated. Keep the new key
-out of chat, source control and browser code.
+This project’s Storage endpoint requires a JWT authorization header. In Supabase
+API Keys, use the legacy service_role key. Keep it out of chat, source control
+and browser code. Revoke previously exposed keys once their services are updated.
+Legacy key rotation can affect other services, so review dependencies first.
 
 Run `bash scripts/deploy-supabase-uploads.sh` from this project in Terminal.
 The script prompts privately for the key, stores it in Firebase Secret Manager

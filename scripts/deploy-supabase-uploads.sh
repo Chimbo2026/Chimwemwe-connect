@@ -5,21 +5,22 @@ if [[ ! -t 0 ]]; then
   echo "Run this script in Terminal so the secret can be entered privately." >&2
   exit 1
 fi
-echo "Create a NEW secret API key in the Chimwemwe Connect Supabase project."
+echo "Open Supabase API Keys > Legacy API keys and copy the service_role key."
 echo "Enter it here. The key will be hidden and stored in Firebase Secret Manager."
-IFS= read -r -s -p "Supabase secret key: " supabase_key
+IFS= read -r -s -p "Supabase service_role key: " supabase_key
 printf '\n'
-if [[ "$supabase_key" != sb_secret_* ]]; then
+if [[ "$supabase_key" != eyJ* ]]; then
   unset supabase_key
-  echo "Expected a Supabase secret key beginning with sb_secret_." >&2
+  echo "Expected the legacy service_role key beginning with eyJ." >&2
   exit 1
 fi
+printf '%s' "$supabase_key" | node scripts/check-supabase-key.cjs
 if command -v firebase >/dev/null 2>&1; then
   firebase_cmd=(firebase)
 else
   firebase_cmd=(npx --yes firebase-tools@16.0.1)
 fi
-printf '%s' "$supabase_key" | "${firebase_cmd[@]}" functions:secrets:set SUPABASE_SECRET_KEY --data-file=- --project chimwemwe-connect-e9ac7
+printf '%s' "$supabase_key" | "${firebase_cmd[@]}" functions:secrets:set SUPABASE_SECRET_KEY --data-file=- --non-interactive --project chimwemwe-connect-e9ac7
 unset supabase_key
 if [[ ! -d functions/node_modules ]]; then
   npm ci --prefix functions

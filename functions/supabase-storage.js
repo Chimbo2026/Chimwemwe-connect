@@ -12,8 +12,10 @@ function objectUrl(path, authenticated = false) {
   return base + (authenticated ? 'authenticated/' : '') + bucket + '/' + path.split('/').map(encodeURIComponent).join('/');
 }
 function headers(key) {
-  if (typeof key !== 'string' || !key.startsWith('sb_secret_')) throw new Error('Missing Supabase secret');
-  return { apikey: key };
+  if (typeof key !== 'string') throw new Error('Missing Supabase service role key');
+  const parts = key.split('.');
+  if (parts.length !== 3) throw new Error('A legacy service_role JWT is required');
+  return { apikey: key, Authorization: 'Bearer ' + key };
 }
 async function download(path, key, maxBytes = 15 * 1024 * 1024) {
   const response = await fetch(objectUrl(path, true), { headers: headers(key), redirect: 'error', signal: AbortSignal.timeout(60000) });
