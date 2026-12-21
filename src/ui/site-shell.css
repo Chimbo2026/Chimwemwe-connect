@@ -181,3 +181,10 @@ ol.application-progress li[data-state=current] strong,ol.application-progress li
 ol.application-progress li[data-state=upcoming] strong{color:#52676a}
 
 ol.application-progress li[data-state=recorded]::after,ol.application-progress li[data-state=previous]::after{border-color:#197447}
+
+.progress-notice.progress-action{background:#fff1d8;border:1px solid #d89b3d;color:#663b05;padding:16px;margin:14px 0}
+.progress-action p{margin:8px 0 12px;color:inherit}
+.progress-actions{display:flex;flex-wrap:wrap;gap:10px}
+.progress-actions a{display:inline-flex;align-items:center;justify-content:center;border:1px solid #98600e;border-radius:24px;padding:9px 15px;font-weight:650;text-decoration:none;color:#663b05;background:#fffaf0}
+.progress-actions a:first-child{background:#784507;color:white;border-color:#784507}
+.progress-actions a:hover,.progress-actions a:focus-visible{text-decoration:underline}

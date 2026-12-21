@@ -1,4 +1,5 @@
 import '../data/application-timeline.js';
+import '../data/company.js';
 
 export function renderApplicationProgress(host, history, current) {
   host.replaceChildren();
@@ -18,12 +19,35 @@ export function renderApplicationProgress(host, history, current) {
     list.append(item);
   }
   host.append(list);
-  if (current === 'Documents needed' || current === 'Closed') {
+  if (current === 'Documents needed') {
+    const notice = document.createElement('section');
+    notice.className = 'progress-notice progress-action';
+    const title = document.createElement('strong');
+    title.textContent = '⚠ Documents needed · Action required';
+    const copy = document.createElement('p');
+    copy.textContent = 'Upload the requested documents or contact admissions to confirm what is needed. An administrator will review them before updating your status.';
+    const actions = document.createElement('div');
+    actions.className = 'progress-actions';
+    const upload = document.createElement('a');
+    upload.href = '/?upload=1';
+    upload.textContent = 'Upload documents';
+    actions.append(upload);
+    const company = globalThis.ChimwemweCompany;
+    const phone = [company?.whatsapp, company?.publicSupportWhatsApp].find(value => /^\d{8,15}$/.test(value || ''));
+    if (phone) {
+      const contact = document.createElement('a');
+      contact.href = 'https://wa.me/' + phone + '?text=' + encodeURIComponent('Hi Chimwemwe Connect, my application needs documents. Please let me know what to upload.');
+      contact.target = '_blank';
+      contact.rel = 'noopener noreferrer';
+      contact.textContent = 'Contact us on WhatsApp ↗';
+      actions.append(contact);
+    }
+    notice.append(title, copy, actions);
+    host.prepend(notice);
+  } else if (current === 'Closed') {
     const notice = document.createElement('p');
     notice.className = 'progress-notice';
-    notice.textContent = current === 'Documents needed'
-      ? 'Action needed · Contact admissions for the required documents.'
-      : 'Application closed · Contact admissions if you need clarification.';
+    notice.textContent = 'Application closed · Contact admissions if you need clarification.';
     host.append(notice);
   }
 }
