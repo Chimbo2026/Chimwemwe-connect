@@ -35,3 +35,8 @@
 .campus-home-grid .overview-image{aspect-ratio:16/9;min-height:0;flex:none}
 @media(max-width:900px){.campus-home-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 @media(max-width:480px){.campus-home-grid .overview-card-body{padding:10px}.campus-home-grid .overview-card h3{font-size:1rem}}
+
+.home-stories-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:18px}
+.home-stories-grid:empty{display:none}
+#home-stories-message{color:#52676a}
+.hero h1{max-width:12ch}

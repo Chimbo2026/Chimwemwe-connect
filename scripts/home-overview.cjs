@@ -20,7 +20,8 @@ function budgetExample() {
 function overview() {
   return '<section class="home-overview" id="campus-preview"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Campus life</div><h2>Explore campus life</h2><p>See university grounds, libraries and student accommodation.</p></div><a class="overview-link" href="/campus-life#campuses">See all campus photos →</a></div>'+
     '<div class="overview-grid campus-home-grid">'+[['zafu',0],['hdu',1],['hzcu',2],['seu',2]].map(([k,i])=>photoCard(k,i,galleries[k][i].label)).join('')+'</div></div></section>'+
-    '<section class="home-overview" id="student-stories-preview"><div class="wrap"><div class="eyebrow">Student experiences</div><h2>Student stories</h2><p>Read approved student experiences of studying in China.</p><div class="overview-actions"><a class="overview-link" href="/student-stories">Explore student stories →</a><a class="overview-link" href="/offers#university-cost-cards">All universities →</a><a class="overview-link" href="/deadlines">View deadlines →</a></div></div></section>' +
+    '<section class="home-overview" id="student-stories-preview"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Student experiences</div><h2>Student stories</h2><p>Hear from students about studying in China.</p></div><a class="overview-link" href="/student-stories">Explore student stories →</a></div>'+
+    '<p id="home-stories-message" role="status">Loading student stories…</p><div id="home-stories" class="home-stories-grid"></div></div></section>' +
     '<section class="home-overview overview-tint" id="scholarships-costs"><div class="wrap overview-split"><div><div class="eyebrow">Plan your budget</div><h2>Scholarships and costs</h2><p>Compare tuition, accommodation and conditional awards for each university. Estimate your first-year budget before applying.</p></div>'+
     '<div>'+budgetExample()+'<div class="overview-actions"><a class="overview-link primary" href="/offers">Compare costs →</a><a class="overview-link" href="/scholarships">Explore scholarships →</a></div></div></div></section>' +
     '<section class="home-overview overview-tint" id="application-overview"><div class="wrap"><div class="eyebrow">Your application journey</div><h2>Three steps to get started</h2>'+
@@ -32,6 +33,7 @@ function renderHomeOverview(home) {
   if(!home.includes(marker)) throw Error('Home overview insertion point missing');
   return home.replace(marker,overview()+marker)
     .replace('href="/offers">Find my university','href="/find-university">Find my university')
+    .replace('</body>','<script type="module" src="/src/ui/home-stories.js"></script></body>')
     .replace('</head>','<link rel="stylesheet" href="/src/ui/home-overview.css?v='+cssVersion+'"><style>main > section:not(.hero):not(.home-overview), main > .stats {display:none!important}</style></head>');
 }
 module.exports={renderHomeOverview};

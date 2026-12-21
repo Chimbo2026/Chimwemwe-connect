@@ -138,3 +138,14 @@ body[data-shell-page=auth] > main { margin:32px auto; }
 .story-badge{display:inline-block;margin:12px 12px 0;padding:4px 10px;border-radius:999px;background:#d8ecdf;color:#19583d;font:650 .75rem system-ui,sans-serif}
 #story-card-preview{margin:14px 0}
 #story-card-preview .student-story-card{max-width:420px}
+
+/* Primary destinations stay visible on wide screens. Menu holds the full list. */
+.shell-primary-links{display:none}
+@media(min-width:1151px){
+  .shell-js .site-shell-header .shell-nav{flex-wrap:wrap;gap:14px}
+  .shell-js .site-shell-header .shell-primary-links{display:flex;align-items:center;gap:clamp(12px,1.6vw,24px);margin-left:auto}
+  .shell-primary-links a,.shell-primary-links button{font:650 15px/1.3 system-ui,sans-serif;color:#102c36;text-decoration:none}
+  .shell-primary-links a:hover,.shell-primary-links a[aria-current=page]{text-decoration:underline;text-underline-offset:4px}
+  .shell-primary-links .shell-apply{border:0;border-radius:24px;padding:11px 19px;background:#1e695b;color:white;cursor:pointer}
+  .shell-js .site-shell-header .shell-nav .shell-back{margin-left:0}
+}

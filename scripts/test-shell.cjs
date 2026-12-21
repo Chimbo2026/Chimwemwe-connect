@@ -22,6 +22,9 @@ for(const file of files(root)) {
   assert.equal((html.match(/<footer class="site-shell-footer"/g)||[]).length,1,file+' footer');
   assert.ok(html.includes('data-site-shell-styles'),file+' stylesheet');
   const header=html.match(/<header class="site-shell-header"[\s\S]*?<\/header>/)[0];
+  assert.ok(header.includes('shell-primary-links'),file+' primary navigation');
+  for(const href of ['/find-university','/scholarships','/campus-life','/student-stories'])
+    assert.ok(header.includes('href="'+href+'"'),file+' primary '+href);
   for(const href of [...header.matchAll(/href="([^"]+)"/g)].map(m=>m[1])) assert.ok(exists(href),file+' '+href);
 }
 for(const page of pages) {

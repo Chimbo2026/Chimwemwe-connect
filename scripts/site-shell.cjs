@@ -14,12 +14,15 @@ const nav = [
 ];
 function navigation(path, dialogs) {
   const links=nav.map(([label,href])=>'<a href="'+href+'"'+(path===href||path===href.replace(/\.html$/,'')?' aria-current="page"':'')+'>'+label+'</a>').join('');
+  const primary=[['Universities','/find-university'],['Scholarships','/scholarships'],['Campus life','/campus-life'],['Student stories','/student-stories']]
+    .map(([label,href])=>'<a href="'+href+'"'+(path===href?' aria-current="page"':'')+'>'+label+'</a>').join('');
+  const primaryApply=dialogs?'<button type="button" class="shell-apply js-apply-open">Apply</button>':'<a class="shell-apply" href="/?apply=1">Apply</a>';
   const backPath=path.startsWith('/universities/')?'/offers#university-cost-cards':'/';
   const back=['/','/index.html'].includes(path)?'':'<a class="shell-back" href="'+backPath+'" data-shell-back><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m7 7-7-7 7-7"/></svg><span>Back</span></a>';
   const apply=dialogs?'<button type="button" class="shell-apply js-apply-open">Apply</button>':'<a class="shell-apply" href="/?apply=1">Apply</a>';
   return '<header class="site-shell-header" id="site-top"><div class="shell-top"><div>'+announcementMarkup()+'<span>'+[dashboard(),parents(),'<label class="shell-currency" hidden>Currency <select id="site-currency"><option value="RMB">RMB</option><option value="USD">USD</option><option value="ZMW">ZMW</option></select></label>'].filter(Boolean).join(' · ')+'</span></div></div>'+
     '<nav class="shell-nav" aria-label="Main navigation"><a class="shell-brand" href="/"><span class="shell-mark" aria-hidden="true">中</span><span>CHIMWEMWE CONNECT<small>UNIVERSITY ADMISSIONS</small></span></a>'+
-    back+'<button type="button" class="menu-button" aria-expanded="false" aria-controls="navlinks">Menu</button><div id="navlinks" class="shell-nav-links">'+links+apply+'</div></nav><div class="shell-mobile-shortcuts" aria-label="Quick links"><a href="/find-university">Find universities</a><a href="/deadlines">Deadlines</a><a href="/student-dashboard">Dashboard</a></div></header>';
+    '<div class="shell-primary-links" aria-label="Quick navigation">'+primary+primaryApply+'</div>'+back+'<button type="button" class="menu-button" aria-expanded="false" aria-controls="navlinks">Menu</button><div id="navlinks" class="shell-nav-links">'+links+apply+'</div></nav><div class="shell-mobile-shortcuts" aria-label="Quick links"><a href="/find-university">Find universities</a><a href="/deadlines">Deadlines</a><a href="/student-dashboard">Dashboard</a></div></header>';
 }
 function footer(dialogs,path) {
   const admin=dialogs?'<button type="button" class="js-admin-open">Admin sign in</button>':'<a href="/?admin=1">Admin sign in</a>';
