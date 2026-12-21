@@ -19,7 +19,7 @@ function money(value) { return '¥'+value.toLocaleString('en-US'); }
 function renderPricing(config,company={}) {
   const model=['flat','tiered','onAdmission'].includes(config.model) && source(config.modelSource)?config.model:'request';
   const phone=/^\d{8,15}$/.test(company.whatsapp||'')?company.whatsapp:'';
-  let payment='', includes=null, refund=config.refundPolicy, tiersReady=false;
+  let payment='', includes=null, tiersReady=false;
   if(model==='flat') {
     payment=verified(config.flat.amountCny,amount)?'<p class="pricing-fee">Flat fee · '+money(config.flat.amountCny.value)+'</p>'+source(config.flat.amountCny):'<p class="pricing-pending">Flat fee awaiting confirmation.</p>';
     includes=config.flat.includes;
@@ -34,7 +34,7 @@ function renderPricing(config,company={}) {
     const a=config.onAdmission;
     payment=(verified(a.freeUntil,text)?'<p>Free until · '+escape(a.freeUntil.value)+'</p>'+source(a.freeUntil):'<p class="pricing-pending">Free period awaiting confirmation.</p>')+
       (verified(a.feeCny,amount)?'<p class="pricing-fee">Fee on admission · '+money(a.feeCny.value)+'</p>'+source(a.feeCny):'<p class="pricing-pending">Admission fee awaiting confirmation.</p>');
-    includes=a.includes; refund=a.refundPolicy;
+    includes=a.includes;
   } else {
     payment='<div class="pricing-request"><strong>Pricing on request — ask us on WhatsApp</strong>'+
       (phone?'<a class="pricing-contact" href="https://wa.me/'+phone+'" target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a>':
@@ -48,9 +48,7 @@ function renderPricing(config,company={}) {
       (model==='request'?'':source(config.modelSource))+'</section>'+
     '<section><h2>What is included</h2>'+coverage+'</section>'+
     '<section><h2>What is not included</h2>'+list(config.excluded,'Tuition, visa fees and flights are awaiting confirmation of exclusions.')+'</section>'+
-    '<section><h2>Refund policy</h2>'+paragraph(refund,'Refund terms are awaiting confirmation.')+'</section>'+
-    '<section><h2>How payment is made</h2><h3>Zambia</h3>'+paragraph(config.paymentZambia,'Payment instructions for Zambia are awaiting confirmation.')+
-      '<h3>Malawi</h3>'+paragraph(config.paymentMalawi,'Payment instructions for Malawi are awaiting confirmation.')+
-      '<p><a href="/payments">View tuition payment guidance</a></p></section></div>';
+    '<section><h2>University payments</h2><p>Pay university fees directly through the university’s verified payment channels.</p>'+
+      '<p><a href="/payments">View university payment guidance</a></p></section></div>';
 }
 module.exports={renderPricing};

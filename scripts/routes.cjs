@@ -129,7 +129,7 @@ function writeRoutes(out,rendered){
       write(route,metadata(base(html),'/'+route,title,description));
     }
   }
-  const payments=base(fs.readFileSync(path.join(__dirname,'../src/payments.html'),'utf8')).replace(/<p class="owner" data-payment="(\w+)"><\/p>/g,(_,key)=>'<p class="owner" data-payment="'+key+'">'+escape(company.payments[key]?.startsWith('TODO_OWNER_') ? 'Details are being confirmed. Request written instructions from the university before sending money.' : company.payments[key])+'</p>');
+  const payments=base(fs.readFileSync(path.join(__dirname,'../src/payments.html'),'utf8'));
   write('payments',metadata(payments,'/payments',titles.payments,'Tuition payment information for Zambia and Malawi.'));
   const share=base(fs.readFileSync(path.join(__dirname,'../src/share.html'),'utf8'));
   write('share',metadata(share,'/share','Parent summary','A printable university shortlist summary.'));
