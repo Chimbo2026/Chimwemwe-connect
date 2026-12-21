@@ -1,4 +1,4 @@
-import {renderApplicationProgress} from './timeline-view.js';
+import {renderApplicationProgress} from './timeline-view.js?v=documents-2';
 import {firebaseConfig} from '../data/firebase-config.js';
 const form=document.getElementById('reference-form'), output=document.getElementById('reference-result');
 const actions={

@@ -1,5 +1,5 @@
-import '../data/application-timeline.js';
-import '../data/company.js';
+import '../data/application-timeline.js?v=documents-2';
+import '../data/company.js?v=documents-2';
 
 export function renderApplicationProgress(host, history, current) {
   host.replaceChildren();
