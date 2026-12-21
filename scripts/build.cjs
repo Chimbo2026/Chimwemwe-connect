@@ -24,7 +24,7 @@ function renderIndex() {
     let result = render(templates[key][kind], u);
     if (kind === 'major') result = result.replace('</details>', '<p><a href="/universities/' + u.id + '">University details →</a></p></details>');
     if (kind === 'panel') {
-      const stamp = '<p class="fineprint">Verified ' + escapeHtml(u.verifiedOn) + ' · <a href="' + escapeHtml(u.sourceUrl) + '" target="_blank" rel="noopener noreferrer">Official notice ↗</a></p>';
+      const stamp = '<p class="fineprint">Verified ' + escapeHtml(u.verifiedOn) + '</p>';
       result = result.replace('</details></article>', stamp + '</details></article>');
     }
     return result;
@@ -67,6 +67,7 @@ function build() {
     }
   }
   annotateFiles(out);
+  require('./public-sources.cjs').cleanPublicSources(out);
   console.log('Built dist/index.html');
 }
 if (require.main === module) build();

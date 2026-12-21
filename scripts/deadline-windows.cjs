@@ -9,7 +9,7 @@ function deadlineCards(key) {
     if (!u) throw Error('Unknown deadline university');
     return '<article class="deadline-card"><h3><a href="/universities/'+esc(u.id)+'">'+esc(u.name)+'</a></h3><p>'+esc(e.intake)+'</p><ul>'+
       e.windows.map(w=>'<li><strong>'+esc(w.label)+'</strong> · '+esc(w.display)+' <span class="window-state" data-start-month="'+esc(w.startMonth)+'" data-end-month="'+esc(w.endMonth)+'">Listed window</span></li>').join('')+
-      '</ul><p>Exact closing days may differ. Confirm the current notice before applying.</p><small>Checked '+esc(e.verifiedOn)+' · <a href="'+esc(e.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Official notice ↗</a></small></article>';
+      '</ul><p>Exact closing days may differ. Confirm the current notice before applying.</p><small>Checked '+esc(e.verifiedOn)+'</small></article>';
   }).join('')+'</div>';
 }
 const assets='<link rel="stylesheet" href="/src/ui/deadline-windows.css"><script defer src="/src/data/deadline-windows.js"></script><script defer src="/src/ui/deadline-windows.js"></script>';

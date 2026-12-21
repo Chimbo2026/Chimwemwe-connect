@@ -13,7 +13,7 @@ assert.equal(windowState(window,'2026-10'),'upcoming');
 assert.equal(windowState(window,'2027-02'),'current');
 assert.equal(windowState(window,'2027-03'),'past');
 assert.equal(windowState(window,'invalid'),'unknown');
-assert.match(deadlineCards('seu'),/Official notice/);
+assert.match(deadlineCards('seu'),/Checked/);
 assert.match(deadlineCards('hdu'),/not listed/);
 assert.match(fs.readFileSync('dist/deadlines/index.html','utf8'),/data-start-month/);
 assert.match(fs.readFileSync('dist/universities/southeast/index.html','utf8'),/First batch/);

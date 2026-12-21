@@ -15,5 +15,5 @@ assert.match(read('deadlines/index.html'),/personal-deadline-form/);
 assert.equal((read('deadlines/index.html').match(/src="[^"]*data\/universities.js"/g)||[]).length,1);
 assert.match(read('student-dashboard/index.html'),/dash-next-action/);
 assert.match(read('student-dashboard/index.html'),/dash-recommendations/);
-assert.match(read('universities/hangzhou-dianzi/index.html'),/Official source/);
+assert.match(read('universities/hangzhou-dianzi/index.html'),/Information checked/);
 console.log('Study finder, deadlines, dashboard and source displays passed');

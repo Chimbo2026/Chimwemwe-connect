@@ -6,7 +6,7 @@ assert.equal(new Set(universities.map(u=>u.key)).size, universities.length);
 for (const u of universities) {
   if (u.year1.before) assert.ok(u.year1.before.min <= u.year1.before.max, u.key);
   if (u.year1.after) assert.ok(u.year1.after.min <= u.year1.after.max, u.key);
-  assert.ok(u.sourceUrl.startsWith('https://'), u.key);
+  assert.equal(u.sourceUrl, '', u.key);
 }
 const html = renderIndex();
 assert.ok(!html.includes('{{') && !html.includes('<!-- university:'), 'Unresolved template');

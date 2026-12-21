@@ -56,9 +56,9 @@ const records = [
       "medicalCheck": 460
     },
     "conditions": [],
-    "sourceUrl": "https://intedu.hdu.edu.cn/intedu_en/2026/0317/c13932a290327/page.htm",
+    "sourceUrl": "",
     "links": [
-      "https://intedu.hdu.edu.cn/intedu_en/2026/0317/c13932a290327/page.htm"
+      ""
     ],
     "verifiedOn": "2026-12-18",
     "monthsPerYear": 12,
@@ -158,10 +158,10 @@ const records = [
       "medicalCheck": null
     },
     "conditions": [],
-    "sourceUrl": "https://english.hzcu.edu.cn/Admission/Undergradute_Degree_Programs.htm",
+    "sourceUrl": "",
     "links": [
-      "https://english.hzcu.edu.cn/Admission/Undergradute_Degree_Programs.htm",
-      "https://english.hzcu.edu.cn/Admission/Scholarship.htm"
+      "",
+      ""
     ],
     "verifiedOn": "2026-12-18",
     "monthsPerYear": 12,
@@ -277,10 +277,10 @@ const records = [
       "medicalCheck": 500
     },
     "conditions": [],
-    "sourceUrl": "https://sie.zjgsu.edu.cn/gjen/2128/list.htm",
+    "sourceUrl": "",
     "links": [
-      "https://sie.zjgsu.edu.cn/gjen/2128/list.htm",
-      "https://sie.zjgsu.edu.cn/430/list.htm"
+      "",
+      ""
     ],
     "verifiedOn": "2026-12-18",
     "monthsPerYear": 12,
@@ -392,10 +392,10 @@ const records = [
       "medicalCheck": null
     },
     "conditions": [],
-    "sourceUrl": "https://admission.zstu.edu.cn/upfile/file/2026ZSTUAdmissionBrochure.pdf",
+    "sourceUrl": "",
     "links": [
-      "https://admission.zstu.edu.cn/upfile/file/2026ZSTUAdmissionBrochure.pdf",
-      "https://admission.zstu.edu.cn/En/ApplicationInfo/168?classid=32"
+      "",
+      ""
     ],
     "verifiedOn": "2026-12-18",
     "monthsPerYear": 12,
@@ -500,11 +500,11 @@ const records = [
       "medicalCheck": null
     },
     "conditions": [],
-    "sourceUrl": "https://gjjyxy.hznu.edu.cn/c/2026-03-04/3176261.shtml",
+    "sourceUrl": "",
     "links": [
-      "https://gjjyxy.hznu.edu.cn/c/2026-03-04/3176261.shtml",
-      "https://gjjyxy.hznu.edu.cn/upload/resources/file/2026/03/04/KA6XO3DBKVXDQPNYEQ5XWQVYK26XQ.pdf",
-      "https://gjjyxy.hznu.edu.cn/c/2026-03-04/2960590.shtml"
+      "",
+      "",
+      ""
     ],
     "verifiedOn": "2026-12-18",
     "monthsPerYear": 12,
@@ -604,10 +604,10 @@ const records = [
     "conditions": [
       "Conditional traditional-art sponsorship; annual assessment."
     ],
-    "sourceUrl": "https://iec.zafu.edu.cn/info/1008/6736.htm",
+    "sourceUrl": "",
     "links": [
-      "https://iec.zafu.edu.cn/info/1008/6736.htm",
-      "https://iec.zafu.edu.cn/info/1008/5288.htm"
+      "",
+      ""
     ],
     "verifiedOn": "2026-12-18",
     "monthsPerYear": 12,
@@ -758,9 +758,9 @@ const records = [
       "medicalCheck": null
     },
     "conditions": [],
-    "sourceUrl": "https://sie.cuz.edu.cn/info/1136/5491.htm",
+    "sourceUrl": "",
     "links": [
-      "https://sie.cuz.edu.cn/info/1136/5491.htm"
+      ""
     ],
     "verifiedOn": "2026-12-18",
     "monthsPerYear": 12,
@@ -857,9 +857,9 @@ const records = [
       "medicalCheck": null
     },
     "conditions": [],
-    "sourceUrl": "https://cis.seu.edu.cn/_upload/article/files/d6/b8/8818faaa4567a54a574886f4d74d/39cf1a05-ca81-4809-be8f-da1d642d9c7c.pdf",
+    "sourceUrl": "",
     "links": [
-      "https://cis.seu.edu.cn/_upload/article/files/d6/b8/8818faaa4567a54a574886f4d74d/39cf1a05-ca81-4809-be8f-da1d642d9c7c.pdf"
+      ""
     ],
     "verifiedOn": "2026-12-18",
     "monthsPerYear": 12,
@@ -1181,9 +1181,9 @@ const records = [
       "medicalCheck": null
     },
     "conditions": [],
-    "sourceUrl": "https://cie.hhu.edu.cn/2025/1009/c16489a308219/page.htm",
+    "sourceUrl": "",
     "links": [
-      "https://cie.hhu.edu.cn/2025/1009/c16489a308219/page.htm"
+      ""
     ],
     "verifiedOn": "2026-12-18",
     "monthsPerYear": 12,

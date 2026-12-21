@@ -104,7 +104,7 @@
     const next = new Date(date.value + 'T00:00:00Z'); next.setUTCDate(next.getUTCDate() + 1);
     const end = next.toISOString().slice(0, 10).replaceAll('-', '');
     const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
-    const source = ChimwemweData.universities.find(u => u.key === 'seu')?.sourceUrl || 'https://cis.seu.edu.cn/';
+    const source = '';
     const body = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Chimwemwe Connect//Planning//EN', 'BEGIN:VEVENT',
       'UID:seu-check-' + day + '@chimwemwe-connect', 'DTSTAMP:' + stamp, 'DTSTART;VALUE=DATE:' + day,
       'DTEND;VALUE=DATE:' + end, 'SUMMARY:Check Southeast University application window',

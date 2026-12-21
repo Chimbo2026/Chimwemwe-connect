@@ -59,7 +59,7 @@ function universityPage(u){
     '<section><h2>Tuition and accommodation</h2><table><tbody><tr><th>Tuition / year</th><td>'+escape(range(u.tuition))+'</td></tr><tr><th>Room / year</th><td>'+escape(range({min:u.dorm.minAnnual,max:u.dorm.maxAnnual}))+'</td></tr><tr><th>Year 1 before awards</th><td>'+escape(range(u.year1.before))+'</td></tr><tr><th>Year 1 after awards</th><td>'+escape(range(u.year1.after))+'</td></tr></tbody></table></section>'+
     '<section><h2>Awards and conditions</h2>'+awards+u.conditions.map(c=>'<p>'+escape(c)+'</p>').join('')+'<p>'+escape(u.notes)+'</p></section>'+
     '<section><h2>Separately listed fees</h2><table><tbody>'+extras+'</tbody></table></section>'+
-    '<aside class="sf-source"><strong>Official source</strong><p>Last checked · <time datetime="'+escape(u.verifiedOn)+'">'+escape(u.verifiedOn)+'</time></p><a href="'+escape(u.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Read university notice ↗</a><p>Confirm current program requirements before applying.</p></aside>'+
+    '<aside class="sf-source"><strong>Information checked</strong><p><time datetime="'+escape(u.verifiedOn)+'">'+escape(u.verifiedOn)+'</time></p><p>Confirm current program requirements with the university before applying.</p></aside>' +
     (phone?'<p><a class="handoff" href="https://wa.me/'+phone+'?text='+encodeURIComponent('Hi Chimwemwe Connect, I would like guidance on '+u.name+'.')+'" data-university-handoff="'+escape(u.id)+'" target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a></p>':'')+
     (u.key==='seu'?'<p><a href="/csca.html">CSCA guidance</a></p>':'')+
     '<p><a class="university-back" href="/offers#university-cost-cards">← Back to universities</a></p></div><script src="/src/ui/programs.js"></script><script src="/src/data/universities.js"></script><script src="/src/ui/track.js"></script><script src="/src/ui/campus-gallery.js"></script>';
@@ -104,7 +104,7 @@ function writeRoutes(out,rendered){
     if(fs.existsSync(file)) {
       let html=fs.readFileSync(file,'utf8');
       if(route==='student-stories') html=html.replace('<!-- approved-stories -->',require('./testimonials.cjs').renderTestimonials()+
-        '<section class="empty" id="our-sources"><h2>How we verify information</h2><p>University profiles link to official notices and show when they were checked. Requirements and dates can change. Confirm them with the university before applying or paying.</p><ul>'+
+        '<section class="empty" id="our-sources"><h2>How we verify information</h2><p>University profiles show when their information was checked. Requirements and dates can change. Confirm them with the university before applying or paying.</p><ul>'+
         universities.map(u=>'<li><a href="/universities/'+escape(u.id)+'">'+escape(u.name)+'</a> · checked '+escape(u.verifiedOn)+'</li>').join('')+
         '</ul></section>');
       write(route,metadata(base(html),'/'+route,title,description));

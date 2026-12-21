@@ -134,6 +134,7 @@ $('tracking-form').addEventListener('submit', async event => {
 
 function clearAdmin() {
   storyAdmin.clear();
+  $('research-links').replaceChildren();
   $('admin-applications').replaceChildren();
   $('admin-uploads').replaceChildren();
   $('admin-notifications').replaceChildren();
@@ -348,3 +349,25 @@ $('admin-reset').addEventListener('click', async () => {
 });
 $('admin-signout').addEventListener('click', () => signOut(auth));
 $('admin-refresh').addEventListener('click', () => { storyAdmin.load(); loadAdmin(); });
+
+$('research-load').addEventListener('click', async () => {
+  const host = $('research-links'), button = $('research-load');
+  button.disabled = true; host.textContent = 'Loading research links…';
+  try {
+    const result = await getDocs(collection(db, 'universityResearch'));
+    host.replaceChildren();
+    for (const source of result.docs.map(doc => doc.data()).sort((a, b) => a.name.localeCompare(b.name))) {
+      const row = document.createElement('p');
+      const title = document.createElement('strong'); title.textContent = source.name + ' · ' + source.verifiedOn;
+      row.append(title);
+      for (const [index, url] of source.links.entries()) {
+        if (!/^https:\/\//.test(url)) continue;
+        const link = document.createElement('a'); link.href = url; link.target = '_blank'; link.rel = 'noopener noreferrer';
+        link.textContent = 'Official notice ' + (index + 1) + ' ↗';
+        row.append(document.createTextNode(' · '), link);
+      }
+      host.append(row);
+    }
+  } catch { host.textContent = 'Research links are unavailable. Sign in with an administrator account and try again.'; }
+  finally { button.disabled = false; }
+});

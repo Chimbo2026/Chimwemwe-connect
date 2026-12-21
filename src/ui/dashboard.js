@@ -113,13 +113,8 @@
   function renderSource() {
     const host = $('dash-source'); host.replaceChildren();
     const u = current();
-    if (!u) { host.textContent = 'Select a university to see its official source.'; return; }
-    const languageHint = u.teachingLanguage === 'en' ? ' This university lists English-taught study.' :
-      u.teachingLanguage === 'zh' ? ' This university lists Chinese-taught study.' :
-      u.teachingLanguage === 'both' ? ' This university lists English and Chinese options.' : ' Confirm the teaching language for your program.';
-    host.append(document.createTextNode('Confirm ' + u.name + ' requirements with '));
-    const link = document.createElement('a'); link.href = u.sourceUrl; link.target = '_blank'; link.rel = 'noopener noreferrer';
-    link.textContent = 'the official university notice ↗'; host.append(link, document.createTextNode('.' + languageHint));
+    if (!u) { host.textContent = 'Select a university to plan your next steps.'; return; }
+    host.textContent = 'Information checked ' + u.verifiedOn + '. Confirm current requirements with the university.';
   }
   for (const field of [degree, university, language]) field.addEventListener('change', () => {
     save(); renderSource(); renderShortlist(); renderChecklist();
