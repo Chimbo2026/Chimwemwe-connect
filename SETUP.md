@@ -150,3 +150,5 @@ Hosting. The stories page shows a coming-soon message until approved entries exi
 ## Managing student stories
 
 Open the website footer and select Admin sign in. After signing in with an administrator account, use Student stories in the admissions dashboard. Enter the approved public name, country, university, program, intake and quote. Save draft to keep the story private. To publish, confirm written permission and enter its date, then select Publish story. Edit a published story and select Save as draft / unpublish to remove it from public view. Keep permission records securely outside the public story fields.
+
+Story editors can attach a JPG, PNG or WebP photo up to 10 MB. The editor resizes and re-encodes it before saving. Photo publication requires its own written-permission checkbox and the permission date. Use Preview story to check the card, and Feature this story to place it ahead of other stories. Keep the original permission record securely outside the public story.

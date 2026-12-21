@@ -123,3 +123,18 @@ body[data-shell-page=auth] > main { margin:32px auto; }
 @media(max-width:480px){
   .shell-js .site-shell-header .shell-nav .menu-button,.site-shell-header .shell-nav .shell-back{padding:8px 11px;font-size:14px}
 }
+
+/* Student story cards and editor preview */
+#story-photo-tools[hidden],#story-card-preview[hidden]{display:none!important}
+#story-photo-tools{gap:10px;justify-items:start}
+#story-photo-tools label,#story-admin-form input[type=checkbox]{accent-color:#1e695b}
+#published-stories{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:18px}
+.student-story-card{overflow:hidden;border:1px solid #c6d8ce;border-radius:18px;background:#fffefa;color:#102c36;position:relative}
+.student-story-card .story-portrait{display:block;width:100%;height:230px;object-fit:cover;object-position:center 35%;background:#e3eee7}
+.student-story-card .story-body{padding:20px}
+.student-story-card h3{font:600 1.45rem/1.2 Georgia,serif;margin:0 0 12px}
+.student-story-card blockquote{font:1.1rem/1.5 Georgia,serif;margin:0 0 14px;white-space:pre-wrap}
+.student-story-card .story-credit{font:600 .85rem/1.5 system-ui,sans-serif;color:#52676a;margin:0}
+.story-badge{display:inline-block;margin:12px 12px 0;padding:4px 10px;border-radius:999px;background:#d8ecdf;color:#19583d;font:650 .75rem system-ui,sans-serif}
+#story-card-preview{margin:14px 0}
+#story-card-preview .student-story-card{max-width:420px}

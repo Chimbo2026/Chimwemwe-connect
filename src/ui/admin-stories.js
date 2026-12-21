@@ -1,12 +1,47 @@
+import { prepareStoryPhoto, validStoryPhoto } from './story-photo.js';
+import { storyCard } from './story-card.js';
 import { collection, doc, getDocs, setDoc, serverTimestamp, Timestamp, limit, query } from 'https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js';
 
 export function setupStoryAdmin(db) {
   const $ = id => document.getElementById(id);
   const form = $('story-admin-form'), list = $('story-admin-list'), message = $('story-admin-message');
-  let editing = null, enabled = false, generation = 0;
+  let editing = null, enabled = false, generation = 0, photo = '', photoGeneration = 0, processing = false;
+  const file = $('story-photo-file'), tools = $('story-photo-tools'), preview = $('story-photo-preview');
+  function showPhoto() {
+    tools.hidden = !photo;
+    if (photo) preview.src = photo; else preview.removeAttribute('src');
+  }
+  function clearPhoto() {
+    photoGeneration++; processing = false; photo = ''; file.value = '';
+    form.elements.photoConsent.checked = false; showPhoto();
+  }
+  file.addEventListener('change', async () => {
+    const selected = file.files[0];
+    clearPhoto();
+    if (!selected) return;
+    const token = ++photoGeneration;
+    processing = true; message.textContent = 'Preparing photo…';
+    try {
+      const result = await prepareStoryPhoto(selected);
+      if (token !== photoGeneration) return;
+      photo = result; showPhoto(); message.textContent = 'Photo ready. Confirm permission before publishing.';
+    } catch (error) {
+      if (token === photoGeneration) message.textContent = error.message || 'Could not prepare this photo.';
+    } finally { if (token === photoGeneration) processing = false; }
+  });
+  $('story-photo-remove').onclick = clearPhoto;
+  $('story-preview-toggle').onclick = () => {
+    if (processing) { message.textContent = 'Please wait for the photo to finish processing.'; return; }
+    const values = Object.fromEntries(['name','country','university','program','intake','headline','quote'].map(key => [key, form.elements[key].value.trim()]));
+    values.photo = photo; values.featured = form.elements.featured.checked;
+    const host = $('story-card-preview');
+    host.replaceChildren(storyCard(values)); host.hidden = false;
+    host.scrollIntoView({block:'nearest'});
+  };
   function reset() {
     editing = null;
-    form.reset();
+    form.reset(); clearPhoto(); $('story-card-preview').hidden = true;
+    $('story-card-preview').replaceChildren();
     $('story-save').textContent = 'Save draft';
     $('story-cancel').hidden = true;
   }
@@ -15,7 +50,11 @@ export function setupStoryAdmin(db) {
   }
   function edit(id, data) {
     editing = id;
-    for (const key of ['name','country','university','program','intake','quote']) form.elements[key].value = data[key] || '';
+    for (const key of ['name','country','university','program','intake','headline','quote']) form.elements[key].value = data[key] || '';
+    clearPhoto(); photo = validStoryPhoto(data.photo) ? data.photo : ''; showPhoto();
+    form.elements.photoConsent.checked = data.photoConsent === true;
+    form.elements.featured.checked = data.featured === true;
+    $('story-card-preview').hidden = true;
     form.elements.consent.checked = data.consent === true;
     form.elements.consentDate.value = data.consentAt?.toDate().toISOString().slice(0,10) || '';
     $('story-cancel').hidden = false;
@@ -46,17 +85,23 @@ export function setupStoryAdmin(db) {
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (!enabled) return;
+    if (processing) { message.textContent = 'Please wait for the photo to finish processing.'; return; }
     const publish = event.submitter?.value === 'published';
     const fields = form.elements;
     const consent = fields.consent.checked;
+    if (publish && photo && !fields.photoConsent.checked) {
+      message.textContent = 'Confirm written permission for the photo before publishing.'; return;
+    }
     const date = fields.consentDate.value;
     const consentDate = date ? new Date(date + 'T00:00:00Z') : null;
-    if (publish && (!consent || !consentDate || !Number.isFinite(consentDate.getTime()) || consentDate > new Date())) {
+    if ((consentDate && (!Number.isFinite(consentDate.getTime()) || consentDate > new Date())) ||
+        (publish && (!consent || !consentDate))) {
       message.textContent = 'Confirm written permission and enter its date before publishing.'; return;
     }
     const data = Object.fromEntries(['name','country','university','program','intake','quote'].map(key => [key, fields[key].value.trim()]));
     if (Object.values(data).some(value => !value)) { message.textContent = 'Complete all story fields.'; return; }
-    Object.assign(data, {status:publish ? 'published' : 'draft', consent, consentAt:consent && consentDate ? Timestamp.fromDate(consentDate) : null, updatedAt:serverTimestamp()});
+    Object.assign(data, {headline:fields.headline.value.trim(), photo, photoConsent: Boolean(photo && fields.photoConsent.checked),
+      featured:fields.featured.checked, status:publish ? 'published' : 'draft', consent, consentAt:consent && consentDate ? Timestamp.fromDate(consentDate) : null, updatedAt:serverTimestamp()});
     const buttons = [...form.querySelectorAll('button')]; buttons.forEach(b => b.disabled = true);
     try {
       const ref = editing ? doc(db, 'studentStories', editing) : doc(collection(db, 'studentStories'));
