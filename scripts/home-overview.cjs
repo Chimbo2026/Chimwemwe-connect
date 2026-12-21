@@ -1,5 +1,8 @@
 const {universities} = require('../src/data/universities.js');
 const galleries = require('../src/data/campus-gallery.json');
+const fs = require('node:fs');
+const {createHash} = require('node:crypto');
+const cssVersion = createHash('sha256').update(fs.readFileSync(require.resolve('../src/ui/home-overview.css'))).digest('hex').slice(0,12);
 const esc = value => String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function photoCard(key, index, label) {
   const u=universities.find(x=>x.key===key), p=galleries[key][index];
@@ -29,6 +32,6 @@ function renderHomeOverview(home) {
   if(!home.includes(marker)) throw Error('Home overview insertion point missing');
   return home.replace(marker,overview()+marker)
     .replace('href="/offers">Find my university','href="/find-university">Find my university')
-    .replace('</head>','<link rel="stylesheet" href="/src/ui/home-overview.css"><style>main > section:not(.hero):not(.home-overview), main > .stats {display:none!important}</style></head>');
+    .replace('</head>','<link rel="stylesheet" href="/src/ui/home-overview.css?v='+cssVersion+'"><style>main > section:not(.hero):not(.home-overview), main > .stats {display:none!important}</style></head>');
 }
 module.exports={renderHomeOverview};

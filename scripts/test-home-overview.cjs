@@ -10,6 +10,9 @@ for(const link of ['/offers','/scholarships','/campus-life#campuses','/student-s
   assert.ok(html.includes('href="'+link+'"'));
 assert.ok(html.indexOf('id="campus-preview"') < html.indexOf('id="student-stories-preview"'));
 assert.ok(html.indexOf('id="student-stories-preview"') < html.indexOf('id="scholarships-costs"'));
+assert.match(html,/home-overview\.css\?v=[a-f0-9]{12}/);
+const css=fs.readFileSync('src/ui/home-overview.css','utf8');
+assert.ok(!/grid-(column|row):span/.test(css));
 assert.ok(html.includes('Example annual costs'));
 assert.ok(html.includes('Explore campus life') && html.includes('campus-home-grid'));
 assert.ok(!html.includes('Information you can check'));
