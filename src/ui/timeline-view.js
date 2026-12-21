@@ -1,16 +1,16 @@
-import '../data/application-timeline.js?v=documents-2';
-import '../data/company.js?v=documents-2';
+import '../data/application-timeline.js?v=documents-3';
+import '../data/company.js?v=documents-3';
 
 export function renderApplicationProgress(host, history, current) {
   host.replaceChildren();
   const list = document.createElement('ol');
   list.className = 'application-progress';
   list.setAttribute('aria-label', 'Application milestones');
-  const labels = { current: 'Current stage', recorded: 'Completed · recorded', previous: 'Previous stage · no separate record', upcoming: 'Upcoming' };
+  const labels = { current: 'Current stage', 'current-action': 'Current stage · action required', recorded: 'Completed · recorded', previous: 'Previous stage · no separate record', upcoming: 'Upcoming' };
   for (const step of globalThis.ChimTimeline.progress(history, current)) {
     const item = document.createElement('li');
     item.dataset.state = step.state;
-    if (step.state === 'current') item.setAttribute('aria-current', 'step');
+    if (step.state === 'current' || step.state === 'current-action') item.setAttribute('aria-current', 'step');
     const name = document.createElement('strong');
     name.textContent = step.status;
     const state = document.createElement('span');

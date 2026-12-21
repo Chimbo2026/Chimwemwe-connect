@@ -8,6 +8,9 @@ assert.equal(estimate({ tuition: u.tuition }, true, 0, 0), null);
 assert.equal(estimate(u, true, -1, 0), null);
 assert.deepEqual(progress([{ status: 'Received' }], 'Submitted to university').map(x => x.state),
   ['recorded', 'previous', 'current', 'upcoming']);
-assert.equal(progress([], 'Documents needed').some(x => x.state === 'current'), false);
+assert.deepEqual(progress([], 'Documents needed')[0], { status: 'Documents needed', state: 'current-action' });
+const actionSteps = progress([{status:'Received'}, {status:'In review'}, {status:'Documents needed'}], 'Documents needed');
+assert.equal(actionSteps[2].status, 'Documents needed');
+assert.equal(actionSteps[2].state, 'current-action');
 assert.equal(progress([], 'Closed').some(x => x.state === 'recorded'), false);
 console.log('Profile budget and tracker tests passed');

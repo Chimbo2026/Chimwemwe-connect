@@ -21,11 +21,21 @@
     const milestones = ['Received', 'In review', 'Submitted to university', 'Decision received'];
     const recorded = new Set((Array.isArray(history) ? history : []).map(e => e?.status));
     const index = milestones.indexOf(current);
-    return milestones.map((status, i) => ({
+    const steps = milestones.map((status, i) => ({
       status,
       state: status === current ? 'current' : recorded.has(status) ? 'recorded' :
         index >= 0 && i < index ? 'previous' : 'upcoming'
     }));
+    if (current === 'Documents needed') {
+      // Place the action after the most recent recorded milestone.
+      const log = Array.isArray(history) ? history : [];
+      const currentAt = log.findLastIndex(e => e?.status === current);
+      const prior = (currentAt >= 0 ? log.slice(0, currentAt) : log).reverse()
+        .find(e => milestones.includes(e?.status));
+      const after = prior ? milestones.indexOf(prior.status) + 1 : 0;
+      steps.splice(after, 0, { status: current, state: 'current-action' });
+    }
+    return steps;
   }
   return { statuses, guidance, events, progress };
 });

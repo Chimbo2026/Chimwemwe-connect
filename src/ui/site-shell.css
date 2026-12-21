@@ -188,3 +188,7 @@ ol.application-progress li[data-state=recorded]::after,ol.application-progress l
 .progress-actions a{display:inline-flex;align-items:center;justify-content:center;border:1px solid #98600e;border-radius:24px;padding:9px 15px;font-weight:650;text-decoration:none;color:#663b05;background:#fffaf0}
 .progress-actions a:first-child{background:#784507;color:white;border-color:#784507}
 .progress-actions a:hover,.progress-actions a:focus-visible{text-decoration:underline}
+
+ol.application-progress li[data-state=current-action]{background:#fff1d8;border:1px solid #d89b3d}
+ol.application-progress li[data-state=current-action]::before{content:"!";background:#925408;border-color:#925408;color:white;box-shadow:0 0 0 3px #f4d39b}
+ol.application-progress li[data-state=current-action] strong,ol.application-progress li[data-state=current-action] span{color:#663b05}
