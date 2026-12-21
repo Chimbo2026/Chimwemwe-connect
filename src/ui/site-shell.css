@@ -160,11 +160,24 @@ body[data-shell-page=auth] > main { margin:32px auto; }
 .budget-fields .budget-check{display:flex;align-items:center;gap:10px}
 #budget-result{margin-top:18px;padding:14px;background:#e3eee7;border-radius:12px}
 
-.application-progress{list-style:none;padding:0;margin:18px 0;display:grid;gap:0}
-.application-progress li{position:relative;padding:8px 0 15px 35px;display:grid;gap:1px}
-.application-progress li::before{content:"";position:absolute;left:2px;top:13px;width:16px;height:16px;border:2px solid #a8bfb5;border-radius:50%;background:#fffefa}
-.application-progress li:not(:last-child)::after{content:"";position:absolute;left:10px;top:32px;bottom:-10px;border-left:2px solid #cbd9d2}
-.application-progress li[data-state=recorded]::before,.application-progress li[data-state=current]::before{background:#1e695b;border-color:#1e695b}
-.application-progress li[data-state=current]::before{box-shadow:0 0 0 4px #d4e8dc}
-.application-progress li span{font-size:.85em;color:#52676a}
+ol.application-progress{list-style:none;padding:0;margin:18px 0;display:grid;gap:0}
+ol.application-progress li{position:relative;padding:8px 0 15px 35px;display:grid;gap:1px}
+ol.application-progress li::before{content:"";position:absolute;left:2px;top:13px;width:16px;height:16px;border:2px solid #a8bfb5;border-radius:50%;background:#fffefa}
+ol.application-progress li:not(:last-child)::after{content:"";position:absolute;left:10px;top:32px;bottom:-10px;border-left:2px solid #cbd9d2}
+ol.application-progress li[data-state=recorded]::before,ol.application-progress li[data-state=current]::before{background:#1e695b;border-color:#1e695b}
+ol.application-progress li[data-state=current]::before{box-shadow:0 0 0 4px #d4e8dc}
+ol.application-progress li span{font-size:.85em;color:#52676a}
 .progress-notice{padding:12px;background:#e3eee7;border-radius:10px}
+
+/* Application milestones use shape and text as well as colour. */
+ol.application-progress li{padding:10px 12px 12px 44px;min-height:64px;border-radius:10px}
+ol.application-progress li::before{box-sizing:border-box;display:grid;place-items:center;width:24px;height:24px;left:5px;top:13px;border:2px solid #879a96;background:#fffefa;color:#52676a;font:700 15px/1 system-ui,sans-serif;z-index:1;box-shadow:none}
+ol.application-progress li:not(:last-child)::after{left:16px;top:37px;bottom:-13px;border-color:#c0ceca}
+ol.application-progress li[data-state=recorded]::before,ol.application-progress li[data-state=previous]::before{content:"✓";background:#197447;border-color:#197447;color:white}
+ol.application-progress li[data-state=recorded] strong,ol.application-progress li[data-state=previous] strong{color:#17633d}
+ol.application-progress li[data-state=current]{background:#e6f0ff}
+ol.application-progress li[data-state=current]::before{content:"•";background:#2459a6;border-color:#2459a6;color:white;box-shadow:0 0 0 3px #c6d9f6}
+ol.application-progress li[data-state=current] strong,ol.application-progress li[data-state=current] span{color:#174a91}
+ol.application-progress li[data-state=upcoming] strong{color:#52676a}
+
+ol.application-progress li[data-state=recorded]::after,ol.application-progress li[data-state=previous]::after{border-color:#197447}

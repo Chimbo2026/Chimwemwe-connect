@@ -24,7 +24,7 @@
     return milestones.map((status, i) => ({
       status,
       state: status === current ? 'current' : recorded.has(status) ? 'recorded' :
-        index >= 0 && i < index ? 'unrecorded' : 'upcoming'
+        index >= 0 && i < index ? 'previous' : 'upcoming'
     }));
   }
   return { statuses, guidance, events, progress };

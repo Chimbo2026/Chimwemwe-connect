@@ -77,6 +77,14 @@
         ]
       },
       {
+        "source": "/src/ui/timeline-view.js",
+        "headers": [{"key": "Cache-Control", "value": "no-cache"}]
+      },
+      {
+        "source": "/src/data/application-timeline.js",
+        "headers": [{"key": "Cache-Control", "value": "no-cache"}]
+      },
+      {
         "source": "/src/ui/site-shell.js",
         "headers": [
           {

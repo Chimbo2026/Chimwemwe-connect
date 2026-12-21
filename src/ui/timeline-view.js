@@ -5,7 +5,7 @@ export function renderApplicationProgress(host, history, current) {
   const list = document.createElement('ol');
   list.className = 'application-progress';
   list.setAttribute('aria-label', 'Application milestones');
-  const labels = { current: 'Current status', recorded: 'Recorded', unrecorded: 'Not recorded', upcoming: 'Upcoming' };
+  const labels = { current: 'Current stage', recorded: 'Completed · recorded', previous: 'Previous stage · no separate record', upcoming: 'Upcoming' };
   for (const step of globalThis.ChimTimeline.progress(history, current)) {
     const item = document.createElement('li');
     item.dataset.state = step.state;
