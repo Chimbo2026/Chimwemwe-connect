@@ -149,3 +149,22 @@ body[data-shell-page=auth] > main { margin:32px auto; }
   .shell-primary-links .shell-apply{border:0;border-radius:24px;padding:11px 19px;background:#1e695b;color:white;cursor:pointer}
   .shell-js .site-shell-header .shell-nav .shell-back{margin-left:0}
 }
+
+.profile-shortcuts{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 24px}
+.profile-shortcuts a{display:inline-flex;align-items:center;padding:9px 17px;border:1px solid #a8bfb5;border-radius:24px;color:#175e51;text-decoration:none;font-weight:650;background:#fffefa}
+.profile-shortcuts a:hover,.profile-shortcuts a:focus-visible{background:#e3eee7;text-decoration:underline}
+#university-programs,#university-fees,#university-scholarships{scroll-margin-top:160px}
+.budget-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:14px}
+.budget-fields label{display:grid;gap:5px;font-weight:600}
+.budget-fields input:not([type=checkbox]),.budget-fields select{width:100%;padding:10px;border:1px solid #a6bcb2;border-radius:9px;background:white;color:inherit;font:inherit}
+.budget-fields .budget-check{display:flex;align-items:center;gap:10px}
+#budget-result{margin-top:18px;padding:14px;background:#e3eee7;border-radius:12px}
+
+.application-progress{list-style:none;padding:0;margin:18px 0;display:grid;gap:0}
+.application-progress li{position:relative;padding:8px 0 15px 35px;display:grid;gap:1px}
+.application-progress li::before{content:"";position:absolute;left:2px;top:13px;width:16px;height:16px;border:2px solid #a8bfb5;border-radius:50%;background:#fffefa}
+.application-progress li:not(:last-child)::after{content:"";position:absolute;left:10px;top:32px;bottom:-10px;border-left:2px solid #cbd9d2}
+.application-progress li[data-state=recorded]::before,.application-progress li[data-state=current]::before{background:#1e695b;border-color:#1e695b}
+.application-progress li[data-state=current]::before{box-shadow:0 0 0 4px #d4e8dc}
+.application-progress li span{font-size:.85em;color:#52676a}
+.progress-notice{padding:12px;background:#e3eee7;border-radius:10px}

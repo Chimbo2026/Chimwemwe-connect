@@ -25,7 +25,7 @@
 <form id="dash-track-form"><label class="field">Application reference<input id="dash-reference" type="text" maxlength="20" autocomplete="off" required></label>
 <div class="actions"><button type="submit">Check status</button><button class="secondary" id="dash-save-reference" type="button">Save reference on this device</button><button class="secondary" id="dash-clear-reference" type="button" hidden>Forget reference</button></div></form>
 <p class="muted">Your reference can open your status. Save it only on a private device.</p><p id="dash-track-result" role="status"></p>
-<div id="dash-timeline" hidden><h3>Application timeline</h3><p id="dash-timeline-guide"></p><ol id="dash-timeline-events"></ol><p class="muted">Only recorded status changes are shown. Dates use your device’s time zone.</p></div>
+<div id="dash-timeline" hidden><h3>Application timeline</h3><p id="dash-timeline-guide"></p><div id="dash-progress-steps"></div><h4>Recorded status history</h4><ol id="dash-timeline-events"></ol><p class="muted">Only recorded status changes are shown. Dates use your device’s time zone.</p></div>
 <div class="actions"><a class="action" id="dash-resume" href="/?apply=1">Start or resume application</a><a class="action secondary" href="/checklist">General checklist</a></div></section>
 <section><h2>Email updates</h2><p>Choose whether to receive emails when your application status changes. Use the email and reference from your submitted enquiry.</p>
 <form id="dash-notifications-form"><div class="grid"><label class="field">Application reference<input id="dash-notify-reference" type="text" maxlength="20" required autocomplete="off"></label>

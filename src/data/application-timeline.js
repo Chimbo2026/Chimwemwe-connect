@@ -17,5 +17,15 @@
     if (statuses.includes(current) && result.at(-1)?.status !== current) result.push({ status: current, at: updatedAt });
     return result;
   }
-  return { statuses, guidance, events };
+  function progress(history, current) {
+    const milestones = ['Received', 'In review', 'Submitted to university', 'Decision received'];
+    const recorded = new Set((Array.isArray(history) ? history : []).map(e => e?.status));
+    const index = milestones.indexOf(current);
+    return milestones.map((status, i) => ({
+      status,
+      state: status === current ? 'current' : recorded.has(status) ? 'recorded' :
+        index >= 0 && i < index ? 'unrecorded' : 'upcoming'
+    }));
+  }
+  return { statuses, guidance, events, progress };
 });
