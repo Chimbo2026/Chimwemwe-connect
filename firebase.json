@@ -77,6 +77,10 @@
         ]
       },
       {
+        "source": "/src/ui/reference-tracking.js",
+        "headers": [{"key": "Cache-Control", "value": "no-cache"}]
+      },
+      {
         "source": "/src/ui/timeline-view.js",
         "headers": [{"key": "Cache-Control", "value": "no-cache"}]
       },

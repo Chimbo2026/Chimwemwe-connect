@@ -1,3 +1,4 @@
+import {renderApplicationProgress} from './timeline-view.js';
 import {firebaseConfig} from '../data/firebase-config.js';
 const form=document.getElementById('reference-form'), output=document.getElementById('reference-result');
 const actions={
@@ -19,7 +20,13 @@ async function lookup(reference){
   }
   const {db,firestore}=database;
   const snapshot=await firestore.getDoc(firestore.doc(db,'tracking',reference));
-  return snapshot.exists()?snapshot.data():null;
+  if (!snapshot.exists()) return null;
+  let history=[];
+  try {
+    const log=await firestore.getDoc(firestore.doc(db,'statusHistory',reference));
+    history=log.data()?.events||[];
+  } catch {}
+  return {tracking:snapshot.data(),history};
 }
 form.addEventListener('submit',async event=>{
   event.preventDefault();
@@ -27,14 +34,18 @@ form.addEventListener('submit',async event=>{
   if(!/^[A-Za-z0-9]{20}$/.test(reference)){output.textContent='Enter the 20-character application reference.';return;}
   const button=form.querySelector('button');button.disabled=true;output.textContent='Checking status…';
   try {
-    const result=await lookup(reference);
-    if(!result){output.textContent='Reference not found. Check it and try again.';return;}
+    const found=await lookup(reference);
+    if(!found){output.textContent='Reference not found. Check it and try again.';return;}
+    const {tracking:result,history}=found;
     const stage=document.createElement('p'), date=document.createElement('p'), next=document.createElement('p');
     stage.textContent='Stage · '+result.status;
     const updated=result.updatedAt?.toDate?.();
     date.textContent='Last updated · '+(updated?updated.toLocaleDateString():'Unavailable');
     next.textContent='Next action · '+(actions[result.status]||'Contact admissions for guidance.');
-    output.replaceChildren(stage,date,next);
+    const progress=document.createElement('div');
+    renderApplicationProgress(progress,history,result.status);
+    output.replaceChildren(stage,date,progress);
+    if(result.status!=='Documents needed') output.append(next);
   } catch {output.textContent='Tracking is temporarily unavailable. Please try again later.';}
   finally {button.disabled=false;}
 });
