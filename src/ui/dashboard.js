@@ -36,14 +36,18 @@
     const ids = [...data.suggested(degree.value, language.value), ...c.optional.filter(id => data.optional.includes(id))];
     const result = data.progress(ids, c.checked);
     const next=ids.find(id=>!c.checked.includes(id));
-    $('dash-next-action').textContent=next?'Prepare '+data.items[next][0]+'. '+data.items[next][1]:
-      $('dash-draft-status').textContent.includes('Saved application draft')?'Resume your saved application draft.':
-      'Your selected documents are ready. Review the university requirements before applying.';
-    $('dash-next-link').href=next?'#dash-checklist':'/steps';
-    $('dash-next-link').textContent=next?'Review checklist →':'Review application steps →';
+    const draft = read('chimwemwe_application_draft_v1_student', null);
+    const activeDraft = Boolean(draft?.savedAt && Date.now() - draft.savedAt < 7 * 24 * 60 * 60 * 1000 && Number.isInteger(draft.step));
+    const [message, href, label] = ChimNextAction.nextAction({status:window.chimCurrentTrackingStatus, draft:activeDraft,
+      degree:degree.value, university:university.value, nextItem:next, items:data.items});
+    $('dash-next-action').textContent = message;
+    $('dash-next-link').href = href;
+    $('dash-next-link').textContent = label + ' →';
+    $('dash-next-progress').textContent = result.count + ' of ' + result.total + ' suggested items ready';
     $('dash-progress').value = result.percent;
     $('dash-progress-label').textContent = result.percent + '% ready · ' + result.count + ' of ' + result.total + ' selected items';
   }
+  window.addEventListener('chim-tracking-change', () => progress());
   function checkRow(id, checked, onChange, label, description) {
     const row = document.createElement('label'); row.className = 'check';
     const input = document.createElement('input'); input.type = 'checkbox'; input.checked = checked;

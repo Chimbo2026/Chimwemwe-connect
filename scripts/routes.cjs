@@ -13,6 +13,7 @@ const {renderCity}=require('./cities.cjs');
 const {renderGallery}=require('./campus-gallery.cjs');
 const {renderHomeOverview}=require('./home-overview.cjs');
 const studyFinder=require('./study-finder.cjs');
+const deadlines=require('./deadline-windows.cjs');
 const origin='https://chimwemwe-connect-e9ac7.web.app';
 const sections={majors:'majors',offers:'offers',deadlines:'deadlines',checklist:'documents','living-costs':'cities',faq:'faq',
   scholarships:'scholarships',graduate:'graduate',services:'services',steps:'steps'};
@@ -53,6 +54,7 @@ function universityPage(u){
   const extras=[['applicationFee','Application'],['insurance','Insurance'],['residencePermit','Residence permit'],['medicalCheck','Medical check']].map(([k,l])=>'<tr><th>'+l+'</th><td>'+money(u.extras[k])+'</td></tr>').join('');
   const body='<div data-university-page="'+escape(u.id)+'"><p class="university-crumb">'+escape(u.name)+'</p><h1>'+escape(u.name)+'</h1><p class="university-sub">'+escape(u.city)+', '+escape(u.province)+' · University profile · '+escape(u.field)+'</p>'+
     renderGallery(u)+
+    '<section><h2>Application deadlines</h2>'+deadlines.deadlineCards(u.key)+'</section>'+
     '<section id="university-programs"><h2>Programs</h2>'+renderPrograms(u)+'</section>' +
     '<section><h2>Tuition and accommodation</h2><table><tbody><tr><th>Tuition / year</th><td>'+escape(range(u.tuition))+'</td></tr><tr><th>Room / year</th><td>'+escape(range({min:u.dorm.minAnnual,max:u.dorm.maxAnnual}))+'</td></tr><tr><th>Year 1 before awards</th><td>'+escape(range(u.year1.before))+'</td></tr><tr><th>Year 1 after awards</th><td>'+escape(range(u.year1.after))+'</td></tr></tbody></table></section>'+
     '<section><h2>Awards and conditions</h2>'+awards+u.conditions.map(c=>'<p>'+escape(c)+'</p>').join('')+'<p>'+escape(u.notes)+'</p></section>'+
@@ -61,7 +63,7 @@ function universityPage(u){
     (phone?'<p><a class="handoff" href="https://wa.me/'+phone+'?text='+encodeURIComponent('Hi Chimwemwe Connect, I would like guidance on '+u.name+'.')+'" data-university-handoff="'+escape(u.id)+'" target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a></p>':'')+
     (u.key==='seu'?'<p><a href="/csca.html">CSCA guidance</a></p>':'')+
     '<p><a class="university-back" href="/offers#university-cost-cards">← Back to universities</a></p></div><script src="/src/ui/programs.js"></script><script src="/src/data/universities.js"></script><script src="/src/ui/track.js"></script><script src="/src/ui/campus-gallery.js"></script>';
-  return metadata(shell(body,'<link rel="stylesheet" href="/src/ui/campus-gallery.css"><link rel="stylesheet" href="/src/ui/study-finder.css">'),'/universities/'+u.id,u.name+' international tuition and scholarships '+siteFacts.intake,
+  return metadata(shell(body,'<link rel="stylesheet" href="/src/ui/campus-gallery.css"><link rel="stylesheet" href="/src/ui/study-finder.css">'+deadlines.assets),'/universities/'+u.id,u.name+' international tuition and scholarships '+siteFacts.intake,
     u.name+' in '+u.city+': tuition, accommodation, listed awards and application costs.');
 }
 function writeRoutes(out,rendered){
@@ -80,7 +82,12 @@ function writeRoutes(out,rendered){
   }
   for(const [route,id] of Object.entries(sections)) {
     let page=sectionPage(home,route,id);
-    if(route==='deadlines')page=page.replace('<div class="deadline-grid">',studyFinder.deadlineTool()+'<div class="deadline-grid">').replace('</head>',studyFinder.style+'\n</head>').replace('</body>',studyFinder.scripts+'\n</body>');
+    if(route==='deadlines') {
+      page=page.replace(/<section class="deadline-section" id="deadlines">[\s\S]*?<\/section>/,
+        '<section class="deadline-section" id="deadlines"><div class="wrap"><div class="eyebrow">Plan ahead</div><h1>Application deadlines</h1><p>Listed application windows from university notices. Dates vary by program.</p>'+
+        deadlines.deadlineCards()+studyFinder.deadlineTool()+'</div></section>');
+      page=page.replace('</head>',studyFinder.style+deadlines.assets+'\n</head>').replace('</body>',studyFinder.scripts+'\n</body>');
+    }
     write(route,page);
   }
   write('find-university',metadata(shell(studyFinder.finder(),studyFinder.style),'/find-university','Find your university','Explore universities by subject, language and budget.'));
@@ -96,8 +103,11 @@ function writeRoutes(out,rendered){
     const file=path.join(__dirname,'../src',route+'.html');
     if(fs.existsSync(file)) {
       let html=fs.readFileSync(file,'utf8');
-      if(route==='student-stories') html=html.replace('<!-- approved-stories -->',require('./testimonials.cjs').renderTestimonials() ||
-        '<section class="empty"><h2>Stories coming soon</h2><p>Student stories will appear here when students have given permission to publish them.</p><p>In the meantime, explore university profiles and application guidance.</p><a href="/steps">Read application steps →</a></section>');
+      if(route==='student-stories') html=html.replace('<!-- approved-stories -->',(require('./testimonials.cjs').renderTestimonials() ||
+        '<section class="empty"><h2>Student experiences</h2><p>Stories will be published when students have given permission. We only publish approved accounts.</p></section>')+
+        '<section class="empty" id="our-sources"><h2>How we verify information</h2><p>University profiles link to official notices and show when they were checked. Requirements and dates can change. Confirm them with the university before applying or paying.</p><ul>'+
+        universities.map(u=>'<li><a href="/universities/'+escape(u.id)+'">'+escape(u.name)+'</a> · checked '+escape(u.verifiedOn)+'</li>').join('')+
+        '</ul></section>');
       write(route,metadata(base(html),'/'+route,title,description));
     }
   }

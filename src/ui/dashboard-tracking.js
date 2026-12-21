@@ -30,12 +30,16 @@ $('dash-track-form').addEventListener('submit', async event => {
   event.preventDefault();
   const ref = $('dash-reference').value.trim();
   timeline.hidden = true;
+  window.chimCurrentTrackingStatus = null;
+  window.dispatchEvent(new Event('chim-tracking-change'));
   if (!validRef(ref)) { result.textContent = 'Enter the 20 character reference from your submission.'; return; }
   result.textContent = 'Checking application status…';
   try {
     const snapshot = await getDoc(doc(db, 'tracking', ref));
     if (!snapshot.exists()) { result.textContent = 'Reference not found. Check it and try again.'; return; }
     const tracking = snapshot.data();
+    window.chimCurrentTrackingStatus = tracking.status;
+    window.dispatchEvent(new Event('chim-tracking-change'));
     result.textContent = 'Application status: ' + tracking.status;
     let history = [];
     try {

@@ -1,0 +1,9 @@
+.deadline-cards{display:grid;gap:14px;margin:16px 0}
+.deadline-card{border:1px solid #c6d8ce;background:#fffefa;border-radius:16px;padding:18px;color:#102c36}
+.deadline-card h3,.deadline-card p{margin:0 0 8px}
+.deadline-card ul{padding-left:20px}
+.deadline-card li{margin:8px 0}
+.deadline-card small{color:#52676a}
+.window-state{display:inline-block;border-radius:20px;padding:3px 9px;background:#e7ece7;color:#405957;font-size:.75rem;font-weight:650}
+.window-state[data-state=current]{background:#d5ebde;color:#19583d}
+.window-state[data-state=upcoming]{background:#e1eaf3;color:#294f75}

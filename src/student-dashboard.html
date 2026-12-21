@@ -5,7 +5,8 @@
 </style></head><body>
 <header><a href="/">Chimwemwe Connect</a><a href="/offers">Universities</a><a href="/deadlines">Deadlines</a></header>
 <main><h1>My student dashboard</h1><p class="muted">Plan your application, keep a shortlist and track your preparation on this device.</p>
-<section><h2>My study plan</h2>
+<section id="dash-next-panel"><p class="muted">Your personalized guide</p><h2>Your next action</h2><p id="dash-next-action" role="status"></p><a id="dash-next-link" class="action" href="/student-dashboard#dash-plan">Set study plan</a><p id="dash-next-progress" class="muted"></p></section>
+<section id="dash-plan"><h2>My study plan</h2>
 <div class="grid">
 <label class="field">Degree level<select id="dash-degree"><option value="">Select degree</option><option>Bachelor’s</option><option>Master’s</option><option>PhD</option><option>Language study</option></select></label>
 <label class="field">Target university<select id="dash-university"><option value="">Select university</option></select></label>
@@ -14,7 +15,7 @@
 <div class="actions"><button class="secondary" id="dash-shortlist" type="button">Add to shortlist</button><a class="action secondary" href="/offers">Explore universities</a></div>
 <h3>Saved shortlist</h3><div id="dash-saved-list"></div></section>
 <section><h2>Suggested programs</h2><div id="dash-recommendations"></div></section>
-<section id="dash-next-panel"><h2>Your next action</h2><p id="dash-next-action" role="status"></p><a id="dash-next-link" class="action secondary" href="/checklist">Open checklist →</a></section>
+
 <section><h2>Preparation progress</h2><p id="dash-progress-label" class="status" aria-live="polite"></p><progress id="dash-progress" max="100" value="0" aria-label="Preparation progress"></progress>
 <p class="muted">Suggested items change with your degree and language. Confirm each requirement with your university. Check an item when it is ready.</p>
 <div id="dash-checklist"></div>
@@ -32,5 +33,5 @@
 <div class="actions"><button type="submit" value="enable">Enable email updates</button><button class="secondary" type="submit" value="disable">Stop email updates</button></div></form>
 <p id="dash-notify-result" role="status" class="muted"></p></section>
 <section><h2>Device storage</h2><p class="muted">Your study plan and checklist stay in this browser. Clearing browser data removes them. Application drafts and shortlists have their own controls.</p><button class="secondary" id="dash-reset" type="button">Clear dashboard data</button><p id="dash-reset-message" role="status"></p></section>
-</main><link rel="stylesheet" href="/src/ui/study-finder.css"><script src="/src/data/study-finder.js"></script><script defer src="/src/ui/study-finder.js"></script><script src="/src/data/universities.js"></script><script src="/src/data/dashboard.js"></script><script src="/src/ui/dashboard.js"></script><script src="/src/data/application-timeline.js"></script><script type="module" src="/src/ui/dashboard-tracking.js"></script>
+</main><link rel="stylesheet" href="/src/ui/study-finder.css"><script src="/src/data/study-finder.js"></script><script defer src="/src/ui/study-finder.js"></script><script src="/src/data/universities.js"></script><script src="/src/data/dashboard.js"></script><script src="/src/data/next-action.js"></script><script src="/src/ui/dashboard.js"></script><script src="/src/data/application-timeline.js"></script><script type="module" src="/src/ui/dashboard-tracking.js"></script>
 </body></html>
