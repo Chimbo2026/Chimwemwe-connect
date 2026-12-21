@@ -5,24 +5,24 @@ if [[ ! -t 0 ]]; then
   echo "Run this script in Terminal so the secret can be entered privately." >&2
   exit 1
 fi
-echo "Open Supabase API Keys > Legacy API keys and copy the service_role key."
+echo "Open Supabase API Keys and copy a secret key."
 echo "Enter it here. The key will be hidden and stored in Firebase Secret Manager."
 while true; do
-  if ! IFS= read -r -s -p "Supabase service_role key: " supabase_key; then
+  if ! IFS= read -r -s -p "Supabase secret key: " supabase_key; then
     printf '\n'
     exit 1
   fi
   printf '\n'
-  if [[ "$supabase_key" != eyJ* ]]; then
+  if [[ "$supabase_key" != sb_secret_* && "$supabase_key" != eyJ* ]]; then
     unset supabase_key
-    echo "Expected the legacy service_role key beginning with eyJ. Please try again."
+    echo "Expected a secret key beginning with sb_secret_. Please try again."
     continue
   fi
   if printf '%s' "$supabase_key" | node scripts/check-supabase-key.cjs; then
     break
   fi
   unset supabase_key
-  echo "Nothing was deployed. Copy the service_role key and try again."
+  echo "Nothing was deployed. Copy the secret key and try again."
 done
 if command -v firebase >/dev/null 2>&1; then
   firebase_cmd=(firebase)
