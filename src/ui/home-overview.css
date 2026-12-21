@@ -32,8 +32,6 @@
 .overview-budget dd{margin:0;font-weight:650}
 @media(max-width:720px){.overview-budget{min-width:0}}
 .campus-home-grid{grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch}
-.campus-home-grid .overview-card:last-child{grid-column:span 2}
-.campus-home-grid .overview-card:first-child{grid-column:span 2;grid-row:span 2}
-.campus-home-grid .overview-card:first-child .overview-image{aspect-ratio:16/9;flex:1;min-height:200px}
-.campus-home-grid .overview-card:not(:first-child) .overview-image{aspect-ratio:16/8}
-@media(max-width:720px){.campus-home-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.campus-home-grid .overview-card:first-child{grid-column:span 2;grid-row:auto}.campus-home-grid .overview-card:last-child{grid-column:span 2}.campus-home-grid .overview-card-body{padding:10px}.campus-home-grid .overview-card h3{font-size:1rem}}
+.campus-home-grid .overview-image{aspect-ratio:16/9;min-height:0;flex:none}
+@media(max-width:900px){.campus-home-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+@media(max-width:480px){.campus-home-grid .overview-card-body{padding:10px}.campus-home-grid .overview-card h3{font-size:1rem}}
