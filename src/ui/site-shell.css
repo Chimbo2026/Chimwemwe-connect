@@ -192,3 +192,16 @@ ol.application-progress li[data-state=recorded]::after,ol.application-progress l
 ol.application-progress li[data-state=current-action]{background:#fff1d8;border:1px solid #d89b3d}
 ol.application-progress li[data-state=current-action]::before{content:"!";background:#925408;border-color:#925408;color:white;box-shadow:0 0 0 3px #f4d39b}
 ol.application-progress li[data-state=current-action] strong,ol.application-progress li[data-state=current-action] span{color:#663b05}
+
+.decision-card{background:#f1e9fc;border:1px solid #a785cc;border-radius:14px;padding:16px;margin:14px 0;color:#503276}
+.decision-card strong{font-size:1.1em}
+.decision-card p{margin:8px 0;color:inherit}
+.decision-card details{margin:12px 0}
+.decision-card summary{cursor:pointer;font-weight:650}
+.decision-card a{display:inline-flex;border:1px solid currentColor;border-radius:24px;padding:8px 15px;color:inherit;font-weight:650}
+.decision-card[data-outcome=offer]{border-left:5px solid #197447}
+.decision-card[data-outcome=conditional],.decision-card[data-outcome=waitlisted]{border-left:5px solid #a3640e}
+.decision-card[data-outcome=unsuccessful]{border-left:5px solid #a23b3b}
+.admin-decision-fields:not([hidden]){display:grid;gap:10px;margin-top:12px}
+.admin-decision-fields label{display:grid;gap:5px}
+.admin-decision-fields textarea{width:100%;padding:8px;border:1px solid #a6bcb2;border-radius:8px;font:inherit}

@@ -1,4 +1,4 @@
-import {renderApplicationProgress} from './timeline-view.js?v=documents-3';
+import {renderApplicationProgress} from './timeline-view.js?v=decisions-4';
 import {firebaseConfig} from '../data/firebase-config.js';
 const form=document.getElementById('reference-form'), output=document.getElementById('reference-result');
 const actions={
@@ -43,7 +43,7 @@ form.addEventListener('submit',async event=>{
     date.textContent='Last updated · '+(updated?updated.toLocaleDateString():'Unavailable');
     next.textContent='Next action · '+(actions[result.status]||'Contact admissions for guidance.');
     const progress=document.createElement('div');
-    renderApplicationProgress(progress,history,result.status);
+    renderApplicationProgress(progress,history,result.status,result);
     output.replaceChildren(stage,date,progress);
     if(result.status!=='Documents needed') output.append(next);
   } catch {output.textContent='Tracking is temporarily unavailable. Please try again later.';}

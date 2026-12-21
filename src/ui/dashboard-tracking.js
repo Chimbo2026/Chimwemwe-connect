@@ -1,7 +1,7 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js';
 import { getFirestore, doc, getDoc } from 'https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js';
 import { getFunctions, httpsCallable } from 'https://www.gstatic.com/firebasejs/11.1.0/firebase-functions.js';
-import { renderApplicationProgress } from './timeline-view.js';
+import { renderApplicationProgress } from './timeline-view.js?v=decisions-4';
 import { firebaseConfig } from '../data/firebase-config.js';
 const app = initializeApp(firebaseConfig, 'student-dashboard');
 const db = getFirestore(app);
@@ -16,7 +16,7 @@ function dateLabel(value) {
 }
 function showTimeline(history, tracking) {
   const model = window.ChimTimeline;
-  renderApplicationProgress($('dash-progress-steps'), history, tracking.status);
+  renderApplicationProgress($('dash-progress-steps'), history, tracking.status, tracking);
   $('dash-timeline-guide').textContent = model.guidance[tracking.status] || 'Contact admissions for the next step.';
   const list = $('dash-timeline-events');
   list.replaceChildren();

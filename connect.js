@@ -1,4 +1,5 @@
-import { renderApplicationProgress } from './src/ui/timeline-view.js';
+import { renderApplicationProgress } from './src/ui/timeline-view.js?v=decisions-4';
+import { decisionOutcomes } from './src/ui/decision-card.js?v=decisions-4';
 import { setupStoryAdmin } from './src/ui/admin-stories.js';
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js';
 import { getAuth, signInWithEmailAndPassword, signInAnonymously, signOut, onAuthStateChanged, sendPasswordResetEmail } from 'https://www.gstatic.com/firebasejs/11.1.0/firebase-auth.js';
@@ -105,13 +106,13 @@ $('tracking-form').addEventListener('submit', async event => {
     const card = element('div', '', 'track-card');
     card.append(element('p', `Current status: ${currentStatus}`, 'track-status-head'));
     const progress = element('div', '');
-    renderApplicationProgress(progress, [], currentStatus);
+    renderApplicationProgress(progress, [], currentStatus, result.data());
     card.append(progress);
     output.replaceChildren(card);
     try {
       const history = await getDoc(doc(db, 'statusHistory', id));
       const events = history.data()?.events || [];
-      renderApplicationProgress(progress, events, currentStatus);
+      renderApplicationProgress(progress, events, currentStatus, result.data());
       if (events.length) {
         const list = element('ul', '', 'track-history-list');
         for (const item of events) list.append(element('li', item.status + (item.at?.toDate ? ' · ' + item.at.toDate().toLocaleString() : '')));
@@ -192,6 +193,12 @@ async function loadAdmin() {
       const batch = await Promise.all(applications.slice(i, i + 20).map(entry => getDoc(doc(db, 'tracking', entry.id))));
       batch.forEach(entry => tracks.set(entry.id, entry));
     }
+    const decisions = new Map();
+    const decisionRefs = applications.filter(entry => tracks.get(entry.id)?.data()?.status === 'Decision received');
+    for (let i = 0; i < decisionRefs.length; i += 20) {
+      const batch = await Promise.all(decisionRefs.slice(i, i + 20).map(entry => getDoc(doc(db, 'applicationDecisions', entry.id))));
+      batch.forEach(entry => decisions.set(entry.id, entry.exists() ? entry.data() : {}));
+    }
     const list = $('admin-applications');
     list.replaceChildren();
     for (const entry of applications) {
@@ -217,14 +224,40 @@ async function loadAdmin() {
       const select = element('select');
       select.setAttribute('aria-label', `Status for ${entry.id}`);
       for (const status of statuses) select.add(new Option(status, status));
-      select.value = track.exists() ? track.data().status : 'Received';
+      const trackingData = track.exists() ? track.data() : {};
+      const decisionData = decisions.get(entry.id) || {};
+      select.value = trackingData.status || 'Received';
+      const decisionFields = element('div', '', 'admin-decision-fields');
+      const outcomeLabel = element('label', 'University decision outcome');
+      const outcome = element('select');
+      outcome.add(new Option('Not specified', ''));
+      for (const value of decisionOutcomes) outcome.add(new Option(value, value));
+      outcome.value = decisionData.outcome || '';
+      outcomeLabel.append(outcome);
+      const messageLabel = element('label', 'Private admissions note (optional)');
+      const message = element('textarea');
+      message.maxLength = 240;
+      message.rows = 3;
+      message.value = decisionData.message || '';
+      messageLabel.append(message);
+      decisionFields.append(outcomeLabel, messageLabel, element('p', 'Admin only. Share the outcome with the student through your approved private channel.'));
+      const updateDecisionFields = () => { decisionFields.hidden = select.value !== 'Decision received'; };
+      select.addEventListener('change', updateDecisionFields);
+      updateDecisionFields();
       card.dataset.status = select.value;
       const save = element('button', 'Save status', 'button');
       save.type = 'button';
       save.addEventListener('click', async () => {
         save.disabled = true;
         try {
-          await setDoc(trackRef, { status: select.value, updatedAt: serverTimestamp() });
+          const batch = writeBatch(db);
+          batch.set(trackRef, { status: select.value, updatedAt: serverTimestamp() });
+          if (select.value === 'Decision received') {
+            batch.set(doc(db, 'applicationDecisions', entry.id), {
+              outcome: outcome.value, message: message.value.trim(), updatedAt: serverTimestamp()
+            });
+          }
+          await batch.commit();
           card.dataset.status = select.value;
           updateAdminView();
           save.textContent = 'Saved';
@@ -233,7 +266,7 @@ async function loadAdmin() {
         finally { save.disabled = false; }
       });
       const controls = element('div', '', 'admin-controls');
-      controls.append(select, save); card.append(controls); list.append(card);
+      controls.append(select, save); card.append(controls, decisionFields); list.append(card);
     }
     if (!applications.length) list.append(element('p', 'No applications yet.'));
     const uploadList = $('admin-uploads');

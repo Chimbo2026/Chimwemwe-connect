@@ -4,6 +4,6 @@ function renderTrack(){
     '<input id="reference-number" name="reference" required minlength="20" maxlength="20" pattern="[A-Za-z0-9]{20}" autocomplete="off" spellcheck="false">'+
     '<button type="submit">Check status</button></form><div id="reference-result" role="status" aria-live="polite"></div>'+
     '<noscript><p>JavaScript is needed to check the current status.</p></noscript></section>'+
-    '<script type="module" src="/src/ui/reference-tracking.js?v=documents-3"></script>';
+    '<script type="module" src="/src/ui/reference-tracking.js?v=decisions-4"></script>';
 }
 module.exports={renderTrack};

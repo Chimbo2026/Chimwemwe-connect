@@ -1,7 +1,8 @@
 import '../data/application-timeline.js?v=documents-3';
+import { renderDecisionCard } from './decision-card.js?v=decisions-4';
 import '../data/company.js?v=documents-3';
 
-export function renderApplicationProgress(host, history, current) {
+export function renderApplicationProgress(host, history, current, tracking = {}) {
   host.replaceChildren();
   const list = document.createElement('ol');
   list.className = 'application-progress';
@@ -19,6 +20,7 @@ export function renderApplicationProgress(host, history, current) {
     list.append(item);
   }
   host.append(list);
+  if (current === 'Decision received') host.prepend(renderDecisionCard(tracking));
   if (current === 'Documents needed') {
     const notice = document.createElement('section');
     notice.className = 'progress-notice progress-action';
