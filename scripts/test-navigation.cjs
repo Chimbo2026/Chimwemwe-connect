@@ -38,33 +38,38 @@ for (const file of pages) {
   }
 }
 
-// Back restores browser history and closes menus on cached pages.
-const code = fs.readFileSync(path.join(__dirname,'../src/ui/site-shell.js'),'utf8');
-function page(href, referrer, length=2) {
-  const listeners = {}, menu = {addEventListener(){},getAttribute(){return 'false';},setAttribute(k,v){this[k]=v;}}, links = {querySelectorAll(){return [];},classList:{remove(v){links.removed=v;}}};
-  const location = {href, origin, pathname:new URL(href).pathname, replace(value){this.replaced=value;}};
-  const history = {length, back(){this.called=true;}};
-  const document = {
-    referrer, documentElement:{classList:{add(){}}},
-    getElementById(id){return id==='navlinks'?links:null;},
-    querySelector(selector){return selector==='[data-shell-back]'?{addEventListener(type,fn){listeners.back=fn;}}:selector.includes('.menu-button')?menu:null;},
-    addEventListener(type,fn){listeners[type]=fn;}
-  };
-  const window = {addEventListener(type,fn){listeners[type]=fn;}};
-  vm.runInNewContext(code,{document,location,history,window,URL,URLSearchParams});
-  return {listeners,location,history,menu,links};
+// Back uses the recorded same-tab origin and a real fallback for direct visits.
+const code=fs.readFileSync(path.join(__dirname,'../src/ui/site-shell.js'),'utf8');
+function page(href, state=null, pending=null, type='navigate') {
+  const listeners={}, menu={addEventListener(){},setAttribute(k,v){this[k]=v;}};
+  const links={querySelectorAll(){return [];},classList:{remove(v){links.removed=v;}}};
+  const location={href,origin:new URL(href).origin,pathname:new URL(href).pathname,replace(v){this.replaced=v;}};
+  const history={length:3,state,replaceState(v){this.state=v;},go(n){this.steps=n;}};
+  const sessionStorage={getItem(){return pending?JSON.stringify(pending):null;},removeItem(){},setItem(){}};
+  const back={addEventListener(type,fn){listeners.back=fn;},href:origin+'/'};
+  const document={documentElement:{classList:{add(){}}},getElementById(id){return id==='navlinks'?links:null;},
+    querySelector(sel){return sel.includes('.menu-button')?menu:null;},
+    querySelectorAll(sel){return sel==='[data-shell-back]'?[back]:[];},
+    addEventListener(type,fn){listeners[type]=fn;}};
+  const window={addEventListener(type,fn){listeners[type]=fn;}};
+  vm.runInNewContext(code,{document,location,history,window,sessionStorage,performance:{getEntriesByType(){return [{type}];}},URL,URLSearchParams});
+  return {listeners,location,history,menu,links,back};
 }
-const event=()=>({button:0,preventDefault(){this.prevented=true;}});
-const source=page(origin+'/universities/southeast',origin+'/offers');
-source.listeners.back(event());
-assert.equal(source.history.called,true);
+const event=target=>({button:0,currentTarget:target,preventDefault(){this.prevented=true;}});
+const source=page(origin+'/universities/southeast',null,{from:origin+'/offers',to:origin+'/universities/southeast',time:Date.now()});
+assert.equal(source.history.state.chimFrom,origin+'/offers');
+source.listeners.back(event(source.back));
+assert.equal(source.history.steps,-1);
 assert.equal(source.links.removed,'open');
 source.listeners.pageshow();
 assert.equal(source.menu['aria-expanded'],'false');
-const direct=page(origin+'/universities/southeast','',1);
-direct.listeners.back(event());
-assert.equal(direct.location.replaced,'/offers#university-cost-cards');
-const external=page(origin+'/checklist','https://example.org/');
-external.listeners.back(event());
-assert.equal(external.location.replaced,'/');
+source.history.state=null;
+source.listeners.hashchange();
+assert.equal(source.history.state.chimDepth,1);
+source.listeners.back(event(source.back));
+assert.equal(source.history.steps,-2);
+const direct=page(origin+'/universities/southeast');
+direct.back.href=origin+'/offers#university-cost-cards';
+direct.listeners.back(event(direct.back));
+assert.equal(direct.location.replaced,origin+'/offers#university-cost-cards');
 console.log('Navigation audit passed for '+pages.length+' pages and '+count+' internal links and assets');

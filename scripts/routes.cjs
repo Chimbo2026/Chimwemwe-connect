@@ -32,17 +32,36 @@ function metadata(html,route,title,description){
 function base(html){return html.replace('<head>','<head>\n<base href="/">');}
 function rewriteLinks(html){
   for(const [id,url] of Object.entries(legacy)) html=html.split('href="#'+id+'"').join('href="'+url+'"');
-  for(const u of universities) html=html.replace('href="/universities/'+u.id+'" data-offer-link="'+u.key+'"','href="/universities/'+u.id+'"');
+  // Use real destinations for detail links, including new-tab navigation.
+  html=html.replace(/<a\b[^>]*\bdata-offer-link="([^"]+)"[^>]*>/g,(tag,key)=>{
+    const u=universities.find(item=>item.key===key);
+    if(!u) throw Error('Unknown university link '+key);
+    return tag.replace(/\bhref="[^"]*"/,'href="/universities/'+u.id+'"').replace(/\sdata-offer-link="[^"]*"/,'');
+  });
   return html;
 }
 function redirectScript(){
   return '<script>if(location.pathname==="/"||location.pathname==="/index.html"){const routes='+JSON.stringify(legacy)+';const path=routes[location.hash.slice(1)];if(path){location.replace(path+location.search);}}</script>';
 }
 function sectionPage(home,route,id){
-  // Keep the shared application dialogs and controls available to the existing handlers.
-  const keep=route==='deadlines'?'#deadlines,.timeline':'#'+id;
-  const css='<style>main > section:not('+keep+') { display:none!important; }'+(route==='campus-life'?'main > .stats { display:none!important; }':'')+'</style>';
-  return metadata(home.replace('</head>',css+'</head>'),'/'+route,titles[route],titles[route]+' for studying in China with Chimwemwe Connect.');
+  // Put the destination in the main landmark. Shared handlers still need
+  // their controls, which remain outside the main in an inert support region.
+  const main=home.match(/<main>([\s\S]*?)<\/main>/);
+  if(!main) throw Error('Missing main content');
+  let remaining=main[1];
+  function take(re,label) {
+    const found=remaining.match(re);
+    if(!found) throw Error('Missing section '+label);
+    remaining=remaining.replace(found[0],'');
+    return found[0];
+  }
+  let content=take(new RegExp('<section\\b[^>]*\\bid="'+id+'"[^>]*>[\\s\\S]*?<\\/section>'),id);
+  if(route==='deadlines') content+=take(/<section class="timeline"[\s\S]*?<\/section>/,'timeline');
+  const dialogs=[];
+  remaining=remaining.replace(/<dialog\b[\s\S]*?<\/dialog>/g,dialog=>{dialogs.push(dialog);return '';});
+  const replacement='<main>'+content+'</main>'+dialogs.join('')+
+    '<div hidden inert data-page-support>'+remaining+'</div>';
+  return metadata(home.replace(main[0],replacement).replace('</head>','<style>[data-page-support]{display:none!important}</style></head>'),'/'+route,titles[route],titles[route]+' for studying in China with Chimwemwe Connect.');
 }
 const pageStyle='<style>*{box-sizing:border-box}body{margin:0;background:#f5f4ee;color:#102c36;font:18px/1.55 system-ui,sans-serif}main,nav{max-width:820px;margin:auto;padding:20px}h1,h2{font-family:Georgia,serif;line-height:1.15}h1{font-size:clamp(32px,7vw,48px)}section,table{background:#fffefa;border:1px solid #cbd9d2;border-radius:16px;margin:18px 0;padding:18px}a{color:#176458}table{width:100%;border-collapse:separate;border-spacing:0}td,th{text-align:left;padding:8px;overflow-wrap:anywhere}button,.handoff{background:#1e695b;color:white;border:0;border-radius:24px;padding:12px 20px;font:inherit}small{overflow-wrap:anywhere}[hidden]{display:none!important}</style>';
 function shell(body,head=''){
@@ -62,15 +81,15 @@ function universityPage(u){
     '<aside class="sf-source"><strong>Information checked</strong><p><time datetime="'+escape(u.verifiedOn)+'">'+escape(u.verifiedOn)+'</time></p><p>Confirm current program requirements with the university before applying.</p></aside>' +
     (phone?'<p><a class="handoff" href="https://wa.me/'+phone+'?text='+encodeURIComponent('Hi Chimwemwe Connect, I would like guidance on '+u.name+'.')+'" data-university-handoff="'+escape(u.id)+'" target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a></p>':'')+
     (u.key==='seu'?'<p><a href="/csca.html">CSCA guidance</a></p>':'')+
-    '<p><a class="university-back" href="/offers#university-cost-cards">← Back to universities</a></p></div><script src="/src/ui/programs.js"></script><script src="/src/data/universities.js"></script><script src="/src/ui/track.js"></script><script src="/src/ui/campus-gallery.js"></script>';
+    '<p><a class="university-back" data-shell-back href="/offers#university-cost-cards">← Back to universities</a></p></div><script src="/src/ui/programs.js"></script><script src="/src/data/universities.js"></script><script src="/src/ui/track.js"></script><script src="/src/ui/campus-gallery.js"></script>';
   return metadata(shell(body,'<link rel="stylesheet" href="/src/ui/campus-gallery.css"><link rel="stylesheet" href="/src/ui/study-finder.css">'+deadlines.assets),'/universities/'+u.id,u.name+' international tuition and scholarships '+siteFacts.intake,
     u.name+' in '+u.city+': tuition, accommodation, listed awards and application costs.');
 }
 function writeRoutes(out,rendered){
   function write(route,html){const dir=path.join(out,route);fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,'index.html'),applyShell(html,'/'+route));}
   rendered=rendered.replace('<div class="city-grid">','<p><a href="/cities/hangzhou.html">Hangzhou</a> · <a href="/cities/nanjing.html">Nanjing</a></p><div class="city-grid">');
-  const home=base(rewriteLinks(rendered)).replace('<div class="faq-list">','<p><a href="/visa">Student visa guide →</a></p><div class="faq-list">').replace('</head>',redirectScript()+'</head>');
-  fs.writeFileSync(path.join(out,'index.html'),applyShell(metadata(renderHomeOverview(home),'/','University admissions in China','Explore university programs, scholarships and application planning in China.'),'/'));
+  const home=base(rewriteLinks(rendered)).replace('<div class="faq-list">','<p><a href="/visa">Student visa guide →</a></p><div class="faq-list">');
+  fs.writeFileSync(path.join(out,'index.html'),applyShell(metadata(renderHomeOverview(home).replace('</head>',redirectScript()+'</head>'),'/','University admissions in China','Explore university programs, scholarships and application planning in China.'),'/'));
   for(const page of pages) {
     const route='/'+page.file.replace(/\.html$/,'');
     const file=path.join(out,page.file);
