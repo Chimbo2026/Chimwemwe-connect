@@ -40,62 +40,39 @@ if(announcement && announcementData){
   }
 }
 
-// Remember the page a visitor left, including its section and scroll position.
-// Hosting may redirect /page.html to /page and /index.html to /.
-const pageKey = url => url.origin + url.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '').replace(/\/$/, '') + url.search;
-const storageKey = 'chim-navigation-return';
-function readReturn() {
-  try { return JSON.parse(sessionStorage.getItem(storageKey) || 'null'); } catch { return null; }
-}
-function saveReturn(value) {
-  try { sessionStorage.setItem(storageKey, JSON.stringify(value)); } catch {}
-}
-function localUrl(value) {
-  try {
-    const url = new URL(value, location.href);
-    return url.origin === location.origin && /^https?:$/.test(url.protocol) ? url : null;
-  } catch { return null; }
-}
-const pendingReturn = readReturn();
-let returnTarget = history.state?.chimReturn || null;
-if (!returnTarget && pendingReturn && pendingReturn.to === pageKey(new URL(location.href))) {
-  returnTarget = pendingReturn.from;
-  saveReturn(null);
-}
-if (!returnTarget && document.referrer) {
-  const ref = localUrl(document.referrer);
-  if (ref && pageKey(ref) !== pageKey(new URL(location.href))) returnTarget = ref.href;
-}
-if (returnTarget && localUrl(returnTarget)) {
-  try { history.replaceState({ ...history.state, chimReturn: returnTarget }, ''); } catch {}
+
+// Close the menu before leaving and when restoring a page from the back/forward cache.
+function closeShellMenu() {
+  const menu = document.querySelector('.site-shell-header .menu-button');
+  const links = document.getElementById('navlinks');
+  menu?.setAttribute('aria-expanded', 'false');
+  links?.classList.remove('open');
 }
 document.addEventListener('click', event => {
-  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  const link = event.target.closest('a[href]');
-  if (!link || link.hasAttribute('data-shell-back') || link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
-  const destination = localUrl(link.href);
-  if (destination && pageKey(destination) !== pageKey(new URL(location.href))) {
-    saveReturn({ to: pageKey(destination), from: location.href });
-  }
+  if (event.target.closest('a[href]')) closeShellMenu();
 }, true);
+window.addEventListener('pagehide', closeShellMenu);
+window.addEventListener('pageshow', closeShellMenu);
 
-// Prefer the actual originating page and skip intermediate section entries.
+function sameSiteReferrer() {
+  try {
+    const ref = new URL(document.referrer);
+    return ref.origin === location.origin && ref.href !== location.href ? ref : null;
+  } catch { return null; }
+}
+function fallbackBackPath(path) {
+  if (path.startsWith('/universities/')) return '/offers#university-cost-cards';
+  if (path === '/student-stories') return '/';
+  return '/';
+}
 document.querySelector('[data-shell-back]')?.addEventListener('click', event => {
   if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
-  const target = returnTarget && localUrl(returnTarget);
-  if (!target || pageKey(target) === pageKey(new URL(location.href))) {
-    location.replace('/');
+  closeShellMenu();
+  // Native history restores the originating section and scroll position.
+  if (sameSiteReferrer() && history.length > 1) {
+    history.back();
     return;
   }
-  if (window.navigation?.entries) {
-    const current = window.navigation.currentEntry;
-    const entries = window.navigation.entries();
-    const entry = entries.filter(item => item.index < current.index && item.url === target.href).at(-1);
-    if (entry) {
-      window.navigation.traverseTo(entry.key).finished.catch(() => location.replace(target.href));
-      return;
-    }
-  }
-  location.replace(target.href);
+  location.replace(fallbackBackPath(location.pathname));
 });

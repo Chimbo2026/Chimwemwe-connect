@@ -1176,6 +1176,29 @@ Kind regards,
           <label class="apply-field">Documents<select id="admin-document-filter"><option value="">All applications</option><option value="yes">Uploads linked</option><option value="no">No linked uploads</option></select></label>
         </div>
         <p id="admin-filter-count" role="status" aria-live="polite"></p>
+        <section aria-labelledby="story-admin-title">
+          <h3 id="story-admin-title">Student stories</h3>
+          <p>Add a story using only details the student has agreed to make public. Saving a draft keeps it private.</p>
+          <form id="story-admin-form">
+            <div class="apply-fields">
+              <label class="apply-field wide">Public display name<input name="name" maxlength="120" required></label>
+              <label class="apply-field">Country<input name="country" maxlength="80" required></label>
+              <label class="apply-field">University<input name="university" maxlength="160" required></label>
+              <label class="apply-field">Program<input name="program" maxlength="160" required></label>
+              <label class="apply-field">Intake<input name="intake" maxlength="80" required></label>
+              <label class="apply-field wide">Student’s approved quote<textarea name="quote" maxlength="2000" required></textarea></label>
+              <label class="apply-field wide"><span><input type="checkbox" name="consent"> Student gave written permission to publish these details and quote</span></label>
+              <label class="apply-field">Permission date<input type="date" name="consentDate"></label>
+            </div>
+            <div class="admin-controls">
+              <button class="button secondary" id="story-save" type="submit" value="draft">Save draft</button>
+              <button class="button" type="submit" value="published">Publish story</button>
+              <button class="button secondary" id="story-cancel" type="button" hidden>Cancel edit</button>
+            </div>
+          </form>
+          <p id="story-admin-message" role="status"></p>
+          <div id="story-admin-list"></div>
+        </section>
         <h3>Admissions inbox</h3><div id="admin-notifications"></div>
         <h3>Applications</h3><div id="admin-applications"></div>
         <h3>Document uploads</h3><div id="admin-uploads"></div>
@@ -1995,6 +2018,6 @@ Kind regards,
       document.querySelector('.js-apply-open')?.click();
     }
   </script>
-  <script type="module" src="./connect.js?v=20261217-upload"></script>
+  <script type="module" src="./connect.js?v=20261221-stories"></script>
 </body>
 </html>

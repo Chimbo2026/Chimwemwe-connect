@@ -261,6 +261,27 @@ service cloud.firestore {
       allow list, write: if false;
     }
 
+    // Only administrators can manage stories. Public queries must select published stories.
+    function validStudentStory(data) {
+      return data.keys().hasOnly(['name', 'country', 'university', 'program', 'intake', 'quote',
+                                   'status', 'consent', 'consentAt', 'updatedAt']) &&
+        data.keys().hasAll(['name', 'country', 'university', 'program', 'intake', 'quote',
+                            'status', 'consent', 'consentAt', 'updatedAt']) &&
+        validStringLength(data.name, 1, 120) && validStringLength(data.country, 1, 80) &&
+        validStringLength(data.university, 1, 160) && validStringLength(data.program, 1, 160) &&
+        validStringLength(data.intake, 1, 80) && validStringLength(data.quote, 1, 2000) &&
+        data.status in ['draft', 'published'] && data.consent is bool &&
+        (data.consentAt == null || (data.consentAt is timestamp && data.consentAt <= request.time)) &&
+        (data.status == 'draft' || (data.consent == true && data.consentAt is timestamp)) &&
+        data.updatedAt == request.time;
+    }
+
+    match /studentStories/{id} {
+      allow read: if isAdmin() || resource.data.status == 'published';
+      allow create, update: if isAdmin() && validStudentStory(request.resource.data);
+      allow delete: if false;
+    }
+
     // Default deny for all other collections and subcollections
     match /{document=**} {
       allow read, write: if false;

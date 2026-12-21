@@ -103,8 +103,7 @@ function writeRoutes(out,rendered){
     const file=path.join(__dirname,'../src',route+'.html');
     if(fs.existsSync(file)) {
       let html=fs.readFileSync(file,'utf8');
-      if(route==='student-stories') html=html.replace('<!-- approved-stories -->',(require('./testimonials.cjs').renderTestimonials() ||
-        '<section class="empty"><h2>Student experiences</h2><p>Stories will be published when students have given permission. We only publish approved accounts.</p></section>')+
+      if(route==='student-stories') html=html.replace('<!-- approved-stories -->',require('./testimonials.cjs').renderTestimonials()+
         '<section class="empty" id="our-sources"><h2>How we verify information</h2><p>University profiles link to official notices and show when they were checked. Requirements and dates can change. Confirm them with the university before applying or paying.</p><ul>'+
         universities.map(u=>'<li><a href="/universities/'+escape(u.id)+'">'+escape(u.name)+'</a> · checked '+escape(u.verifiedOn)+'</li>').join('')+
         '</ul></section>');

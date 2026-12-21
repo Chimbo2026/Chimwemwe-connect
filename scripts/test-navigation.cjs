@@ -38,28 +38,33 @@ for (const file of pages) {
   }
 }
 
-// Exercise a Hosting redirect from /track.html to /track with a section as the origin.
+// Back restores browser history and closes menus on cached pages.
 const code = fs.readFileSync(path.join(__dirname,'../src/ui/site-shell.js'),'utf8');
-const storage = new Map();
-function page(href, referrer='') {
-  const listeners = {};
-  const location = {href, origin, replace(value){this.replaced=value;}};
-  const history = {state:null, replaceState(value){this.state=value;}};
-  const back = {addEventListener(type,fn){listeners.back=fn;}};
+function page(href, referrer, length=2) {
+  const listeners = {}, menu = {addEventListener(){},getAttribute(){return 'false';},setAttribute(k,v){this[k]=v;}}, links = {querySelectorAll(){return [];},classList:{remove(v){links.removed=v;}}};
+  const location = {href, origin, pathname:new URL(href).pathname, replace(value){this.replaced=value;}};
+  const history = {length, back(){this.called=true;}};
   const document = {
-    documentElement:{classList:{add(){}}}, referrer,
-    getElementById(){return null;},
-    querySelector(selector){return selector==='[data-shell-back]' ? back : null;},
+    referrer, documentElement:{classList:{add(){}}},
+    getElementById(id){return id==='navlinks'?links:null;},
+    querySelector(selector){return selector==='[data-shell-back]'?{addEventListener(type,fn){listeners.back=fn;}}:selector.includes('.menu-button')?menu:null;},
     addEventListener(type,fn){listeners[type]=fn;}
   };
-  const sessionStorage = {getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)};
-  vm.runInNewContext(code,{document,location,history,sessionStorage,localStorage:sessionStorage,window:{},URL,URLSearchParams});
-  return {listeners,location,history};
+  const window = {addEventListener(type,fn){listeners[type]=fn;}};
+  vm.runInNewContext(code,{document,location,history,window,URL,URLSearchParams});
+  return {listeners,location,history,menu,links};
 }
-const source = page(origin+'/offers#university-cost-cards');
-source.listeners.click({button:0,target:{closest(){return {href:origin+'/track.html',hasAttribute(){return false;}};}}});
-const destination = page(origin+'/track',origin+'/offers');
-assert.equal(destination.history.state.chimReturn,origin+'/offers#university-cost-cards');
-destination.listeners.back({button:0,preventDefault(){}});
-assert.equal(destination.location.replaced,origin+'/offers#university-cost-cards');
+const event=()=>({button:0,preventDefault(){this.prevented=true;}});
+const source=page(origin+'/universities/southeast',origin+'/offers');
+source.listeners.back(event());
+assert.equal(source.history.called,true);
+assert.equal(source.links.removed,'open');
+source.listeners.pageshow();
+assert.equal(source.menu['aria-expanded'],'false');
+const direct=page(origin+'/universities/southeast','',1);
+direct.listeners.back(event());
+assert.equal(direct.location.replaced,'/offers#university-cost-cards');
+const external=page(origin+'/checklist','https://example.org/');
+external.listeners.back(event());
+assert.equal(external.location.replaced,'/');
 console.log('Navigation audit passed for '+pages.length+' pages and '+count+' internal links and assets');

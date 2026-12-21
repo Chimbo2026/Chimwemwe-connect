@@ -1,3 +1,4 @@
+import { setupStoryAdmin } from './src/ui/admin-stories.js';
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js';
 import { getAuth, signInWithEmailAndPassword, signInAnonymously, signOut, onAuthStateChanged, sendPasswordResetEmail } from 'https://www.gstatic.com/firebasejs/11.1.0/firebase-auth.js';
 import { getFirestore, collection, doc, writeBatch, serverTimestamp, getDoc, getDocs, query, orderBy, limit, startAfter, setDoc } from 'https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js';
@@ -18,6 +19,7 @@ if (DOCUMENT_UPLOADS_ENABLED) {
   document.getElementById('upload-submit-btn').disabled = false;
 }
 const db = getFirestore(app);
+const storyAdmin = setupStoryAdmin(db);
 const auth = getAuth(app);
 // Keep anonymous upload sessions separate from administrator sign-in.
 const uploadApp = initializeApp(config, 'document-upload');
@@ -131,6 +133,7 @@ $('tracking-form').addEventListener('submit', async event => {
 });
 
 function clearAdmin() {
+  storyAdmin.clear();
   $('admin-applications').replaceChildren();
   $('admin-uploads').replaceChildren();
   $('admin-notifications').replaceChildren();
@@ -317,6 +320,7 @@ onAuthStateChanged(auth, async user => {
     if (token.claims.admin !== true) { await signOut(auth); $('admin-message').textContent = 'This account does not have administrator access.'; return; }
     $('admin-login').hidden = true;
     $('admin-content').hidden = false;
+    storyAdmin.load();
     await loadAdmin();
   } catch { $('admin-message').textContent = 'Unable to verify administrator access.'; }
 });
@@ -343,4 +347,4 @@ $('admin-reset').addEventListener('click', async () => {
   } finally { button.disabled = false; }
 });
 $('admin-signout').addEventListener('click', () => signOut(auth));
-$('admin-refresh').addEventListener('click', loadAdmin);
+$('admin-refresh').addEventListener('click', () => { storyAdmin.load(); loadAdmin(); });

@@ -146,3 +146,7 @@ any photo first. Add an entry to `src/data/testimonials.json` with name, country
 university, program, intake, quote and consentOn (YYYY-MM-DD). An optional photo
 must be a local /assets/ path with permission for publication. Rebuild and deploy
 Hosting. The stories page shows a coming-soon message until approved entries exist.
+
+## Managing student stories
+
+Open the website footer and select Admin sign in. After signing in with an administrator account, use Student stories in the admissions dashboard. Enter the approved public name, country, university, program, intake and quote. Save draft to keep the story private. To publish, confirm written permission and enter its date, then select Publish story. Edit a published story and select Save as draft / unpublish to remove it from public view. Keep permission records securely outside the public story fields.

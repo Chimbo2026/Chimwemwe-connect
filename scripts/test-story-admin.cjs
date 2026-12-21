@@ -1,0 +1,13 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const read = path => fs.readFileSync(path, 'utf8');
+const home = read('dist/index.html');
+const stories = read('dist/student-stories/index.html');
+for (const id of ['story-admin-form','story-admin-list','story-admin-message']) assert.ok(home.includes('id="'+id+'"'));
+assert.ok(stories.includes('id="published-stories"') && stories.includes('/src/ui/student-stories.js'));
+const rules = read('firestore.rules');
+assert.match(rules,/match \/studentStories\/\{id\}\s*\{\s*allow read: if isAdmin\(\) \|\| resource.data.status == 'published'/);
+assert.match(rules,/allow create, update: if isAdmin\(\) && validStudentStory/);
+assert.match(rules,/data.status == 'draft' \|\| \(data.consent == true && data.consentAt is timestamp\)/);
+assert.match(read('src/ui/student-stories.js'),/where\('status', '==', 'published'\)/);
+console.log('Story management and publication safeguards passed');
