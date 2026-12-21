@@ -7,6 +7,8 @@ const CHIMWEMWE_COMPANY = {
   contactRole: 'TODO_OWNER_CONTACT_ROLE',
   // Handoff buttons stay hidden until a verified international number is supplied.
   whatsapp: 'TODO_OWNER_WHATSAPP_NUMBER',
+  // Public support number already used on the site's 404 page.
+  publicSupportWhatsApp: '8613123905978',
   email: 'TODO_OWNER_EMAIL',
   whoWeAre: 'TODO_OWNER_WHO_WE_ARE'
   // Pricing is maintained in src/data/pricing.json.

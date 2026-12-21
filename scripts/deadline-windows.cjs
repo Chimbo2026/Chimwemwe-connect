@@ -1,9 +1,17 @@
 const entries = require('../src/data/deadline-windows.json');
+const company = require('../src/data/company.js');
 const {universities} = require('../src/data/universities.js');
 const esc = v => String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function deadlineCards(key) {
   const matches = entries.filter(e=>!key || e.university===key);
-  if (!matches.length) return '<p>Dates for this intake are not listed here. Check the university’s official notice.</p>';
+  if (!matches.length) {
+    const phone = company.whatsapp && /^\d{8,15}$/.test(company.whatsapp) ? company.whatsapp : company.publicSupportWhatsApp;
+    const university = universities.find(u => u.key === key);
+    const message = 'Hi Chimwemwe Connect, could you help me confirm the application deadlines' +
+      (university ? ' for ' + university.name : '') + ' for this intake?';
+    const link = /^\d{8,15}$/.test(phone || '') ? ' <a href="https://wa.me/' + phone + '?text=' + esc(encodeURIComponent(message)) + '" target="_blank" rel="noopener noreferrer">Ask Chimwemwe Connect on WhatsApp ↗</a>' : '';
+    return '<p>Dates for this intake are not listed here.' + link + '</p>';
+  }
   return '<div class="deadline-cards">'+matches.map(e=>{
     const u=universities.find(x=>x.key===e.university);
     if (!u) throw Error('Unknown deadline university');

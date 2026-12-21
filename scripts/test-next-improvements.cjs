@@ -15,6 +15,8 @@ assert.equal(windowState(window,'2027-03'),'past');
 assert.equal(windowState(window,'invalid'),'unknown');
 assert.match(deadlineCards('seu'),/Checked/);
 assert.match(deadlineCards('hdu'),/not listed/);
+assert.match(deadlineCards('hdu'),/https:\/\/wa.me\/8613123905978\?text=/);
+assert.doesNotMatch(deadlineCards('seu'),/Ask Chimwemwe Connect on WhatsApp/);
 assert.match(fs.readFileSync('dist/deadlines/index.html','utf8'),/data-start-month/);
 assert.match(fs.readFileSync('dist/universities/southeast/index.html','utf8'),/First batch/);
 assert.match(fs.readFileSync('dist/student-stories/index.html','utf8'),/our-sources/);
