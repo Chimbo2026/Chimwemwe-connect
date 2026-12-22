@@ -395,6 +395,36 @@
     .upload-progress-text { display:flex; justify-content:space-between; font-size:.76rem; font-weight:700; color:var(--green); margin-bottom:6px; }
     .upload-error { display:none; margin-top:12px; padding:11px 14px; border:1px solid #e6b29e; border-radius:12px; background:#fdf3ef; color:#8f3216; font-size:.78rem; font-weight:600; }
     .upload-error.visible { display:block; }
+    .wiz-pills { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:14px; }
+    .wiz-pill { padding:6px 12px; border:1px solid var(--line); border-radius:999px; background:white; color:var(--muted); font:700 .73rem var(--sans); }
+    .wiz-pill.active { border-color:var(--green); background:var(--green); color:white; }
+    .wiz-pill.done { border-color:#9dbca9; background:#e6f2ec; color:#155548; }
+    .wiz-stage-bar { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin:14px 0; text-align:center; font-size:.72rem; }
+    .wiz-stage { padding:9px 8px; border:1px solid var(--line); border-radius:11px; background:white; color:var(--muted); font-weight:650; }
+    .wiz-stage.done { background:var(--green); border-color:var(--green); color:white; }
+    .wiz-stage.current { background:#e6f2ec; border-color:var(--green); color:#155548; }
+    .arrival-section { background:#fbfaf6; border-top:1px solid var(--line); }
+    .arrival-grid { display:grid; grid-template-columns:1.05fr .95fr; gap:20px; align-items:stretch; }
+    .arrival-kit-card { padding:28px; border:1px solid var(--line); border-radius:20px; background:var(--white); display:flex; flex-direction:column; gap:14px; }
+    .arrival-kit-card h3 { margin:4px 0 0; font:500 1.65rem/1.12 var(--serif); }
+    .arrival-steps { display:grid; gap:10px; }
+    .arrival-step { display:grid; grid-template-columns:auto 1fr; gap:12px; align-items:start; padding:14px; border:1px solid #e7ece6; border-radius:14px; background:#f8faf7; }
+    .arrival-num { padding:4px 9px; border-radius:8px; background:#e6f2ec; color:var(--green); font-size:.72rem; font-weight:800; }
+    .arrival-step strong { display:block; font-size:.88rem; color:var(--ink); }
+    .arrival-step span { display:block; margin-top:3px; color:var(--muted); font-size:.79rem; }
+    .callback-card { padding:28px; border-radius:20px; background:var(--ink); color:white; display:flex; flex-direction:column; justify-content:space-between; gap:18px; }
+    .callback-card .eyebrow { color:#b9ddc9; }
+    .callback-card h3 { margin:8px 0 6px; font:500 1.7rem/1.12 var(--serif); color:white; }
+    .callback-card p { margin:0; color:#c3d4d4; font-size:.84rem; }
+    .callback-slots { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+    .callback-slot { min-height:42px; padding:9px 12px; border:1px solid #ffffff38; border-radius:12px; background:#ffffff14; color:white; font:650 .78rem var(--sans); cursor:pointer; transition:background .15s, border-color .15s; }
+    .callback-slot:hover { background:#ffffff24; }
+    .callback-slot[aria-pressed="true"] { background:var(--green); border-color:#b9ddc9; }
+    .callback-footer { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding:14px; border:1px solid #ffffff26; border-radius:14px; background:#ffffff12; font-size:.78rem; }
+    .callback-footer strong { display:block; color:white; }
+    .callback-footer span { color:#b9ddc9; font-size:.74rem; }
+    .callback-cta { display:inline-flex; align-items:center; justify-content:center; padding:10px 16px; border-radius:999px; background:var(--orange); color:white!important; text-decoration:none; font:700 .78rem var(--sans); white-space:nowrap; }
+    .callback-cta:hover { background:#cf6a37; }
     .docs-cta-row { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
     .wa-float { position:fixed; right:20px; bottom:20px; z-index:20; display:inline-flex; align-items:center; gap:8px; padding:12px 18px; border-radius:999px; background:#1e695b; color:white!important; text-decoration:none; font:700 .8rem var(--sans); box-shadow:0 12px 30px #102c3638; transition:transform .18s, background .18s; }
     .wa-float:hover { transform:translateY(-2px); background:#155548; }
@@ -448,7 +478,8 @@
       .section-head p { margin-top:15px; }
       .deadline-main { min-height:255px; padding:25px; }
       .deadline-main h3 { font-size:2.2rem; }
-      .scholarship-grid,.offer-grid,.offer-compare-grid,.city-grid,.packages-grid,.matcher-controls,.matcher-results,.calc-grid,.calc-inputs,.grad-grid,.campus-grid { grid-template-columns:1fr; }
+      .scholarship-grid,.offer-grid,.offer-compare-grid,.city-grid,.packages-grid,.matcher-controls,.matcher-results,.calc-grid,.calc-inputs,.grad-grid,.campus-grid,.arrival-grid { grid-template-columns:1fr; }
+      .wiz-stage-bar { grid-template-columns:1fr 1fr; }
       .matcher-head { display:block; }
       .matcher-head p { margin-top:8px; }
       .city-costs { grid-template-columns:1fr; }
@@ -1019,6 +1050,40 @@ Kind regards,
         </div>
       </div>
     </section>
+    <section class="arrival-section" id="arrival-kit">
+      <div class="wrap">
+        <div class="arrival-grid">
+          <article class="arrival-kit-card">
+            <div>
+              <div class="eyebrow">Post-admission guide</div>
+              <h3>Accepted? Your China Arrival Kit.</h3>
+            </div>
+            <div class="arrival-steps">
+              <div class="arrival-step"><span class="arrival-num">01</span><div><strong>JW201 / JW202 &amp; X1 Visa</strong><span>Confirm your embassy appointment checklist, passport validity (6+ months), and convert your X1 visa to a residence permit within 30 days of landing.</span></div></div>
+              <div class="arrival-step"><span class="arrival-num">02</span><div><strong>WeChat Pay &amp; Alipay Setup</strong><span>Install WeChat and Alipay and link a Visa or Mastercard before flying so you can pay for metro rides, campus canteens and taxis on day one.</span></div></div>
+              <div class="arrival-step"><span class="arrival-num">03</span><div><strong>Airport SIM, Dorm &amp; 24-Hour Registration</strong><span>Pick up a Chinese SIM card at the airport, check into your dorm or hotel, and complete mandatory 24-hour local police registration.</span></div></div>
+            </div>
+          </article>
+          <article class="callback-card" id="parent-callback">
+            <div>
+              <div class="eyebrow">For parents &amp; sponsors</div>
+              <h3>Book a Free 15-Min Advisor Call</h3>
+              <p>Prefer speaking with a real admissions advisor before uploading documents? Pick a preferred time slot and start a WhatsApp callback request.</p>
+            </div>
+            <div class="callback-slots" role="group" aria-label="Preferred callback time">
+              <button class="callback-slot" type="button" data-callback-slot="Today · 16:00 (China time)" aria-pressed="true">Today · 16:00</button>
+              <button class="callback-slot" type="button" data-callback-slot="Tomorrow · 10:00 (China time)" aria-pressed="false">Tomorrow · 10:00</button>
+              <button class="callback-slot" type="button" data-callback-slot="Tomorrow · 15:00 (China time)" aria-pressed="false">Tomorrow · 15:00</button>
+              <button class="callback-slot" type="button" data-callback-slot="This Weekend (flexible)" aria-pressed="false">Weekend Call</button>
+            </div>
+            <div class="callback-footer">
+              <div><strong>WhatsApp &amp; WeChat Support</strong><span id="callback-selected-note">Selected: Today · 16:00 (China time)</span></div>
+              <a class="callback-cta" id="callback-cta" href="https://wa.me/8613123905978?text=Hello%20Chimwemwe%20Connect%2C%20I%20would%20like%20to%20book%20a%20free%2015-minute%20parent%2Fstudent%20advisor%20call%20for%3A%20Today%20%C2%B7%2016%3A00%20(China%20time)." target="_blank" rel="noopener">Request Call ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
     <section class="faq-section" id="faq">
       <div class="wrap">
         <div class="section-head"><div><div class="eyebrow">Common questions</div><h2>Answers before you apply.</h2></div><p>Quick clarity on English-taught programs, scholarship renewals, visas and living in China.</p></div>
@@ -1040,6 +1105,11 @@ Kind regards,
       <div class="apply-tabs" role="group" aria-label="Application type"><button type="button" data-apply-type="student" aria-pressed="true">♧ &nbsp; Apply as a Student</button><button type="button" data-apply-type="partner" aria-pressed="false">↔ &nbsp; Apply as a Partner</button></div>
       <div class="apply-shortlist-banner" id="apply-shortlist-banner" hidden><strong>Included from your shortlist</strong><span id="apply-shortlist-names"></span></div>
       <form id="apply-form" novalidate>
+        <div class="wiz-pills" aria-hidden="true">
+          <span class="wiz-pill active" data-wiz-pill="0">1. Profile</span>
+          <span class="wiz-pill" data-wiz-pill="1">2. Documents (optional)</span>
+          <span class="wiz-pill" data-wiz-pill="2">3. Review &amp; Submit</span>
+        </div>
         <div class="application-progress" aria-live="polite"><span id="application-step-label">Step 1 of 3</span><progress id="application-progress" max="3" value="1" aria-label="Application progress"></progress></div>
         <h3 class="application-step-title" id="application-step-title" tabindex="-1">Personal details</h3>
         <div id="student-fields">
@@ -1053,7 +1123,19 @@ Kind regards,
           <label class="apply-field wide">Preferred Field / Major<input name="major" placeholder="Artificial Intelligence"></label>
           </div>
           <div class="apply-fields" data-application-step="1" hidden>
-          <div class="apply-field wide"><div class="upload-inline"><div><strong>Application documents</strong><span class="upload-paused">Document uploads are temporarily paused while secure storage is configured. You can still submit your enquiry.</span><span class="uploads-available">Upload your passport, transcripts, medical form or CV here.</span></div><button class="button secondary js-upload-open" type="button">Upload PDFs <span aria-hidden="true">&nbsp;↑</span></button></div></div>
+          <div class="apply-field wide"><div class="upload-inline"><div><strong>Attach documents right here (optional)</strong><span class="upload-paused">Document uploads are temporarily paused while secure storage is configured. You can still submit your enquiry.</span><span class="uploads-available">Add whatever you have ready today—no need to re-type your details. Or skip and upload later using your Reference ID.</span></div></div></div>
+          <div class="apply-field wide uploads-available">
+            <span>Passport Copy (PDF / JPG / PNG · max 15 MB)</span>
+            <div class="file-drop"><input type="file" id="apply-file-passport" accept=".pdf,.jpg,.jpeg,.png,.webp" hidden><button class="file-add" type="button" data-apply-file-picker="apply-file-passport">＋ Add passport</button><div class="file-meta" id="apply-meta-passport" aria-live="polite"></div></div>
+          </div>
+          <div class="apply-field wide uploads-available">
+            <span>Academic Certificates &amp; Transcripts (up to 5 files · max 15 MB each)</span>
+            <div class="file-drop"><input type="file" id="apply-file-transcripts" accept=".pdf,.jpg,.jpeg,.png,.webp,.doc,.docx" multiple hidden><button class="file-add" type="button" data-apply-file-picker="apply-file-transcripts">＋ Add certificate or transcript</button><div class="file-meta" id="apply-meta-transcripts" aria-live="polite"></div></div>
+          </div>
+          <div class="apply-field wide uploads-available">
+            <span>Medical Form, Resume &amp; Other Documents (up to 5 files · max 15 MB each)</span>
+            <div class="file-drop"><input type="file" id="apply-file-other" accept=".pdf,.jpg,.jpeg,.png,.webp,.doc,.docx" multiple hidden><button class="file-add" type="button" data-apply-file-picker="apply-file-other">＋ Add other document</button><div class="file-meta" id="apply-meta-other" aria-live="polite"></div></div>
+          </div>
           <label class="apply-field wide">Or paste a Documents Folder Link (optional)<input name="documentsUrl" type="url" placeholder="https://drive.google.com/drive/folders/..." pattern="https://.*"></label>
           <label class="apply-field wide">Detailed Reason for Reaching Out<textarea name="goals" placeholder="Tell us about your goals, background and any questions you have."></textarea></label>
           </div>
@@ -1072,8 +1154,13 @@ Kind regards,
         </div>
         <div id="application-review-step" hidden>
           <pre class="application-review" id="application-review"></pre>
-          <label class="consent-line"><input id="application-consent" type="checkbox" required> I agree to share my application details with Chimwemwe Connect for admissions support.</label>
-          <p class="apply-privacy">Your enquiry and optional documents link are shared with Chimwemwe Connect admissions for application support. Never include passwords or bank details.</p>
+          <div class="upload-progress" id="apply-upload-progress">
+            <div class="upload-progress-text"><span id="apply-upload-progress-label">Uploading attached documents…</span><span id="apply-upload-progress-pct">0%</span></div>
+            <div class="progress-track"><div class="progress-fill" id="apply-upload-progress-fill"></div></div>
+          </div>
+          <div class="upload-error" id="apply-upload-error" role="alert"></div>
+          <label class="consent-line"><input id="application-consent" type="checkbox" required> I agree to share my application details and any attached documents with Chimwemwe Connect for admissions support.</label>
+          <p class="apply-privacy">Your enquiry and optional documents are shared with Chimwemwe Connect admissions for application support. Never include passwords or bank details.</p>
         </div>
         <div class="application-step-actions">
           <button class="button secondary" id="application-back" type="button" hidden>Save and Back</button>
@@ -1082,7 +1169,7 @@ Kind regards,
         </div>
         <p class="application-draft-note" id="application-draft-note" role="status">Drafts are restored for 7 days on this device. Files and consent are not saved. Avoid saving on shared devices.</p>
       </form>
-      <div class="apply-result" id="apply-result" role="status" aria-live="polite"><h3 id="apply-result-title">Application submitted</h3><p id="apply-result-copy">Your enquiry has been received by Chimwemwe Connect.</p><pre id="apply-summary"></pre><div class="apply-result-actions"><a class="result-btn wa-btn" id="wa-send-summary" data-whatsapp hidden target="_blank" rel="noopener">Send on WhatsApp ↗</a><button id="save-reference-dashboard" type="button" hidden>Save to my dashboard</button><button class="js-upload-open" type="button">Upload Documents ↑</button><button class="js-track-open" id="result-track" type="button" hidden>Track application</button><button type="button" id="copy-summary">Copy summary</button></div></div>
+      <div class="apply-result" id="apply-result" role="status" aria-live="polite"><h3 id="apply-result-title">Application submitted</h3><p id="apply-result-copy">Your enquiry has been received by Chimwemwe Connect.</p><div class="wiz-stage-bar" id="apply-stage-bar" hidden><div class="wiz-stage done">1. Received ✓</div><div class="wiz-stage current">2. Screening</div><div class="wiz-stage">3. Submitted</div><div class="wiz-stage">4. Offer &amp; Visa</div></div><pre id="apply-summary"></pre><div class="apply-result-actions"><a class="result-btn wa-btn" id="wa-send-summary" data-whatsapp hidden target="_blank" rel="noopener">Send on WhatsApp ↗</a><button id="save-reference-dashboard" type="button" hidden>Save to my dashboard</button><button class="js-upload-open" type="button">Upload more documents ↑</button><button class="js-track-open" id="result-track" type="button" hidden>Track application</button><button type="button" id="copy-summary">Copy summary</button></div></div>
     </div>
   </dialog>
   <dialog class="apply-dialog" id="upload-dialog" aria-labelledby="upload-title">
@@ -1677,18 +1764,28 @@ Kind regards,
       reviewStep.hidden = step !== 2;
       stepLabel.textContent = 'Step ' + (step + 1) + ' of 3';
       stepProgress.value = step + 1;
-      stepTitle.textContent = [applicationType === 'student' ? 'Personal details' : 'Organization details', 'Supporting information', 'Review and submit'][step];
+      document.querySelectorAll('[data-wiz-pill]').forEach(pill => {
+        const idx = Number(pill.dataset.wizPill);
+        pill.classList.toggle('active', idx === step);
+        pill.classList.toggle('done', idx < step);
+      });
+      stepTitle.textContent = [applicationType === 'student' ? 'Personal details' : 'Organization details', applicationType === 'student' ? 'Documents & goals (optional)' : 'Supporting information', 'Review and submit'][step];
       backStep.hidden = step === 0;
       nextStep.hidden = step === 2;
       document.getElementById('apply-submit-btn').hidden = step !== 2;
       if (step === 2) {
-        document.getElementById('application-review').textContent = [...draftFields(applicationType)]
-          .filter(field => field.name !== 'phoneCode' && field.value.trim())
+        const lines = [...draftFields(applicationType)]
+          .filter(field => field.name !== 'phoneCode' && field.type !== 'file' && field.value.trim())
           .map(field => {
             const label = field.closest('label')?.firstChild?.textContent.trim() || field.name;
             const value = field.name === 'phone' ? activeFields().querySelector('[name="phoneCode"]').value + ' ' + field.value : field.value;
             return label + ': ' + value;
-          }).join('\n');
+          });
+        if (applicationType === 'student' && typeof getApplyAttachedFiles === 'function') {
+          const attached = getApplyAttachedFiles();
+          lines.push('Attached documents: ' + (attached.length ? attached.map(f => f.prefix + ' — ' + f.file.name).join(', ') : 'None (you can upload later)'));
+        }
+        document.getElementById('application-review').textContent = lines.join('\n');
       }
       if (focus) {
         stepTitle.focus({ preventScroll: true });
@@ -1789,6 +1886,11 @@ Kind regards,
           };
 
       document.getElementById('save-reference-dashboard').hidden = true;
+      document.getElementById('apply-stage-bar').hidden = true;
+      const applyUploadErr = document.getElementById('apply-upload-error');
+      const applyUploadProg = document.getElementById('apply-upload-progress');
+      applyUploadErr.classList.remove('visible');
+      applyUploadProg.classList.remove('visible');
       applySubmitBtn.disabled = true;
       applySubmitBtn.textContent = 'Submitting…';
       let finalSummary = summary;
@@ -1796,9 +1898,41 @@ Kind regards,
         if (!window.__submitChimwemweApplication) throw new Error('Submission service unavailable');
         const refId = await window.__submitChimwemweApplication(payload);
         try { localStorage.removeItem(draftKey(applicationType)); } catch {}
-        applyResultTitle.textContent = 'Application submitted ✓';
-        applyResultCopy.textContent = `Application received. Keep reference ${refId} to track your status.`;
         latestApplicationRef = refId;
+        const attachedQueue = !partnerMode && typeof getApplyAttachedFiles === 'function' ? getApplyAttachedFiles() : [];
+        let uploadedNote = '';
+        if (attachedQueue.length > 0 && window.__requestChimwemweUpload && window.__uploadChimwemweFile && window.__recordChimwemweUpload) {
+          applySubmitBtn.textContent = 'Uploading files…';
+          applyUploadProg.classList.add('visible');
+          document.getElementById('apply-upload-progress-fill').style.width = '5%';
+          document.getElementById('apply-upload-progress-pct').textContent = '0%';
+          try {
+            const filenames = attachedQueue.map(({ prefix, file }, i) => `${i}_${prefix}_${file.name.replace(/[^a-zA-Z0-9._-]+/g, '_')}`);
+            const folder = await window.__requestChimwemweUpload(filenames);
+            const paths = [];
+            for (let i = 0; i < attachedQueue.length; i++) {
+              const { file } = attachedQueue[i];
+              document.getElementById('apply-upload-progress-label').textContent = `Uploading ${i + 1} of ${attachedQueue.length}: ${file.name}`;
+              paths.push(await window.__uploadChimwemweFile(folder, filenames[i], file));
+              const pct = Math.round(((i + 1) / attachedQueue.length) * 100);
+              document.getElementById('apply-upload-progress-fill').style.width = `${pct}%`;
+              document.getElementById('apply-upload-progress-pct').textContent = `${pct}%`;
+            }
+            const targetSummary = [payload.major, shortlisted].filter(Boolean).join(' · ');
+            await window.__recordChimwemweUpload(folder, { name: payload.fullName, contact: payload.phone || payload.email, target: targetSummary, reference: refId }, paths);
+            uploadedNote = `\nAttached files uploaded (${attachedQueue.length}): ${attachedQueue.map(f => f.file.name).join(', ')}`;
+            clearApplyAttachedFiles();
+          } catch (uploadErr) {
+            console.error('Inline document upload error:', uploadErr);
+            applyUploadErr.textContent = 'Your application was saved, but the attached files could not upload right now. You can upload them anytime using Reference ' + refId + '.';
+            applyUploadErr.classList.add('visible');
+          } finally {
+            applyUploadProg.classList.remove('visible');
+          }
+        }
+        applyResultTitle.textContent = uploadedNote ? 'Application & documents submitted ✓' : 'Application submitted ✓';
+        applyResultCopy.textContent = `Application received. Keep reference ${refId} to track your status.`;
+        document.getElementById('apply-stage-bar').hidden = partnerMode;
         const dashboardButton = document.getElementById('save-reference-dashboard');
         dashboardButton.hidden = partnerMode;
         dashboardButton.textContent = 'Save reference on this device';
@@ -1810,7 +1944,7 @@ Kind regards,
         };
         document.getElementById('result-track').dataset.reference = refId;
         document.getElementById('result-track').hidden = false;
-        finalSummary = `Reference ID: ${refId}\n\n${summary}`;
+        finalSummary = `Reference ID: ${refId}\n\n${summary}${uploadedNote}`;
       } catch (err) {
         document.getElementById('result-track').hidden = true;
         console.error('Application submission error:', err);
@@ -1843,6 +1977,86 @@ Kind regards,
     const uploadSubmitBtn = document.getElementById('upload-submit-btn');
     let latestApplicationRef = '';
     let pendingUpload = null;
+    const applyFileInputs = [
+      { id: 'apply-file-passport', meta: 'apply-meta-passport', prefix: 'passport', max: 1 },
+      { id: 'apply-file-transcripts', meta: 'apply-meta-transcripts', prefix: 'transcripts', max: 5 },
+      { id: 'apply-file-other', meta: 'apply-meta-other', prefix: 'other', max: 5 }
+    ];
+    function renderApplyFileSelection(cfg, message = '') {
+      const meta = document.getElementById(cfg.meta);
+      const add = document.querySelector('[data-apply-file-picker="' + cfg.id + '"]');
+      if (!meta || !add) return;
+      meta.replaceChildren();
+      const count = document.createElement('div');
+      count.textContent = cfg.selected.length + ' of ' + cfg.max + ' selected';
+      meta.append(count);
+      cfg.selected.forEach((file, index) => {
+        const row = document.createElement('div');
+        row.className = 'file-selection';
+        const name = document.createElement('span');
+        name.textContent = file.name + ' (' + (file.size / 1048576).toFixed(2) + ' MB)';
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.className = 'file-remove';
+        remove.textContent = 'Remove';
+        remove.addEventListener('click', () => {
+          cfg.selected.splice(index, 1);
+          renderApplyFileSelection(cfg);
+          add.focus();
+        });
+        row.append(name, remove);
+        meta.append(row);
+      });
+      if (message) {
+        const warning = document.createElement('div');
+        warning.className = 'file-warning';
+        warning.textContent = message;
+        meta.append(warning);
+      }
+      add.disabled = cfg.selected.length >= cfg.max;
+    }
+    applyFileInputs.forEach(cfg => {
+      cfg.selected = [];
+      const input = document.getElementById(cfg.id);
+      const add = document.querySelector('[data-apply-file-picker="' + cfg.id + '"]');
+      if (!input || !add) return;
+      add.addEventListener('click', () => input.click());
+      input.addEventListener('change', () => {
+        const accepted = input.accept.split(',').map(ext => ext.trim().toLowerCase());
+        const warnings = [];
+        for (const file of input.files) {
+          const extension = '.' + file.name.split('.').pop().toLowerCase();
+          if (!accepted.includes(extension)) { warnings.push(file.name + ' has an unsupported format.'); continue; }
+          if (file.size > MAX_FILE_BYTES) { warnings.push(file.name + ' exceeds 15 MB.'); continue; }
+          if (cfg.selected.some(existing => existing.name === file.name && existing.size === file.size && existing.lastModified === file.lastModified)) continue;
+          if (cfg.selected.length >= cfg.max) { warnings.push('Only ' + cfg.max + ' file(s) allowed in this category.'); break; }
+          cfg.selected.push(file);
+        }
+        input.value = '';
+        renderApplyFileSelection(cfg, warnings.join(' '));
+      });
+      renderApplyFileSelection(cfg);
+    });
+    function getApplyAttachedFiles() {
+      const queue = [];
+      for (const cfg of applyFileInputs) {
+        for (const file of cfg.selected) queue.push({ prefix: cfg.prefix, file });
+      }
+      return queue;
+    }
+    function clearApplyAttachedFiles() {
+      applyFileInputs.forEach(cfg => { cfg.selected = []; renderApplyFileSelection(cfg); });
+    }
+
+    document.querySelectorAll('[data-callback-slot]').forEach(btn => btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-callback-slot]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+      const slot = btn.dataset.callbackSlot;
+      document.getElementById('callback-selected-note').textContent = 'Selected: ' + slot;
+      const msg = `Hello Chimwemwe Connect, I would like to book a free 15-minute parent/student advisor call for: ${slot}.`;
+      const cta = document.getElementById('callback-cta');
+      cta.href = window.chimwemweWhatsAppUrl?.(msg) || ('https://wa.me/8613123905978?text=' + encodeURIComponent(msg));
+    }));
+
     const fileInputs = [
       { id: 'file-passport', meta: 'meta-passport', prefix: 'passport', max: 1 },
       { id: 'file-transcripts', meta: 'meta-transcripts', prefix: 'transcripts', max: 5 },
